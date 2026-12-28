@@ -2,7 +2,7 @@
 Live: https://human-cell-brain.ablit.workers.dev (one file, runs on the visitor's computer, sends nothing).
 
 - Build: `python build.py` (needs zig). Publish: `npx wrangler deploy` (Worker `human-cell-brain`, folder `dist`; `dist/_headers` holds the safety rules).
-- Test: `node test.js` or one of `bucket cell wiring links tasks choice maze pole fear block sleep eyes body talk speed`. `pole` and `talk` take minutes.
+- Test: `node test.js` or one of `bucket worker cell wiring links tasks choice maze pole fear block sleep eyes body talk speed`. `pole` and `talk` take minutes.
 - `human.js` is made by `../neuron/export.py`, `cell_truth.json` by `../neuron/truth.py`.
 
 | File | What |

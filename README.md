@@ -13,7 +13,7 @@ Talk to it, praise or scold it, teach it answers, give it candy, let it sleep. E
 | My estimates | links between brain areas, link strength, how strongly the body steers it |
 | Stand-ins | cells outside the cortex are cortex cells |
 | Not real | it does not understand language, it does not think like a person, it is not alive |
-| It learns in its links | What you teach it grows as links from the cells that fire to a team of answer cells. Those get no push from outside. Cut the learned links: 50 of 52 first lessons become 2 of 52 |
+| It learns in its links | What you teach it grows as links from the cells that fire to a team of answer cells. Those get no push from outside. Cut the learned links and the lessons are gone: from 48 right answers of 52 to none |
 | Not in the links | fear, moods and long games use a simpler layer on top. The first wiring between layers and areas stays as it is |
 
 ## Can it learn anything?
@@ -31,7 +31,7 @@ It can be put on any task with numbers in, a choice out, and "right" or "wrong".
 So it learns patterns, not rules it could carry over to new sums. `node test.js tasks` repeats this table.
 
 ## Do simple cells beat human cells?
-You can pick either kind on the page. A simple cell is a leaky bucket: it fills, it leaks, it fires when full. Both kinds got the same links, tasks and tries, and each its own best strength. Six different brains per line, 200 tries where it is praised or scolded:
+You can pick either kind on the page. A simple cell is a leaky bucket: it fills, it leaks, it fires when full. Both kinds got the same links, tasks and tries, and each its own best settings: strength of the links, and how far listening quiets the cells around. Six different brains per line, 200 tries where it is praised or scolded:
 
 | Task | Human cells | Simple cells | Clear winner |
 |---|---|---|---|
@@ -46,7 +46,7 @@ You can pick either kind on the page. A simple cell is a leaky bucket: it fills,
 | the same talk, but 40000 simple cells against 10000 human ones | 92.3% ± 3.2 | 92.9% ± 3.1 | even |
 | Speed: time for one living second, 10000 cells | 933.2 ms ± 107 | 49.5 ms ± 5.1 | simple |
 
-**Simple cells win at most of it.** They are about 20 times faster and as good or a little better at single tasks. With the same number of cells, human cells are better at talking while awake, but four times as many simple cells draw level and are still faster. Human cells are there because they are close to the real thing, not because they are smarter here.
+**Simple cells are the better deal.** They are about 20 times faster and as good or a little better at all six single tasks and at keeping patterns. With the same number of cells, human cells are better at talking while awake, but four times as many simple cells draw level and are still faster. Human cells are there because they are close to the real thing, not because they are smarter here.
 
 `node test.js race` repeats this table.
 

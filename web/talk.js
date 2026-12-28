@@ -18,9 +18,9 @@ who are you|i am a small brain
 what are you|{n} cells, pretending to be a brain
 what is your name|i have no name. give me one?
 how old are you|i was born when you opened this page
-are you human|no. my cells copy real human cells. i am very small
+are you human|no. my cells {made}. i am very small
 are you alive|no, i am numbers. but i do learn
-are you real|my cells are copied from real ones. i am small
+are you real|my cells {made}. i am small
 are you smart|not yet. teach me!
 can you think|a little. {n} cells is not much
 can you learn|yes! press teach
@@ -65,7 +65,7 @@ class Talker{
   phrase(t){t=String(t).trim().slice(0,140);let i=this.words.findIndex(w=>w.t===t);if(i<0){if(this.words.length<this.max-1){i=this.words.length;this.words.push({t,use:0});this.b.actions=this.words.length}
       else{i=this.keep;for(let k=this.keep;k<this.words.length;k++)if(this.words[k].use<this.words[i].use)i=k;for(const w of["go","nogo","fear","safe","skill"])this.b[w].fill(0,i*this.b.R,(i+1)*this.b.R);this.b.shown=this.b.shown.filter(s=>s[1]!==i);this.words[i]={t,use:0}}}this.words[i].use=++this.clock||(this.clock=1);return i}      // full: the longest unused answer is forgotten
   teach(q,a,rate=.7){if(!clean(q).length||!String(a).trim())return false;const i=this.phrase(a);this.b.show(this.sense(q),i,rate);if(rate>.6)this.b.show(this.sense(q),i,rate);return true}
-  fill(t){const n=this.body.needs,need=Object.entries({candy:n.hunger,water:n.thirst,sleep:n.tired,"a hug":Math.max(n.lonely,n.fear,.3)}).sort((a,b)=>b[1]-a[1])[0][0];return t.replaceAll("{feel}",this.body.feeling).replaceAll("{need}",need).replaceAll("{n}",this.b.n.toLocaleString("en"))}
+  fill(t){const n=this.body.needs,need=Object.entries({candy:n.hunger,water:n.thirst,sleep:n.tired,"a hug":Math.max(n.lonely,n.fear,.3)}).sort((a,b)=>b[1]-a[1])[0][0];return t.replaceAll("{made}",this.b.cell==="simple"?"are only simple buckets":"copy real human cells").replaceAll("{feel}",this.body.feeling).replaceAll("{need}",need).replaceAll("{n}",this.b.n.toLocaleString("en"))}
   noise(){const f=this.body.feeling,r=a=>a[this.b.rnd()*a.length|0];return r({scared:["waaah!","eek!","no no!"],hurting:["ow ow ow!","waaah!"],sleepy:["*yawn*","mmm... zzz"],hungry:["waah! *looks at your hands*","mmm? food?"],thirsty:["*smacks lips*"],lonely:["*reaches for you*","mama?"],happy:["hehe!","aaah!","ba ba ba!"],sad:["*sniff*","waah..."],loved:["mmmm.","hehe."],calm:["ba?","da da","ooh?","gu gu","hm?"]}[f])}
   // someone says something. listening quiets the cells around (attention); simple cells do better without that, each kind has its best setting
   say(text){const ws=clean(text),cues={};for(const w of ws){const c=WORD[w]||WORD[w.replace(/s$/,"")];if(c&&this.has(c))cues[c]=1}if(ws.includes("not")||ws.includes("no"))for(const c in cues)delete cues[c];
@@ -111,4 +111,4 @@ if(typeof importScripts==="function"&&typeof document==="undefined"){let T=null,
     else if(!T)return;else if(m.t==="say")post({t:"said",...T.say(m.text)});else if(m.t==="react")post({t:"did",what:"react",g:m.g,ok:T.react(m.g)});else if(m.t==="teach")post({t:"taught",ok:T.teach(m.q,m.a),q:m.q,a:m.a});
     else if(m.t==="give"){if(m.cue==="water"){T.drink();post({t:"given",cue:"water",like:.3,reflex:"",feeling:T.body.feeling})}else post({t:"given",cue:m.cue,...T.give(m.cue)})}
     else if(m.t==="look")post({t:"looked",...T.see(m.a,m.z)});else if(m.t==="sleep"){T.sleep(m.on);post({t:"sleep",on:m.on})}
-    else if(m.t==="game"){game=m.on?{b:new Brain({n:2000,cell:m.cell||"human",senses:4,actions:2,ms:30,seed:1+Math.random()*1e6|0}),x:0,v:0,o:.03,w:0,k:0,log:[],tries:0,fast:false}:null}else if(m.t==="fast"&&game)game.fast=m.on}catch(e){post({t:"error",m:String(e&&e.message||e)})}}}
+    else if(m.t==="game"){game=m.on?{b:new Brain({n:2000,cell:m.cell||(T&&T.b.cell)||"human",senses:4,actions:2,ms:30,seed:1+Math.random()*1e6|0}),x:0,v:0,o:.03,w:0,k:0,log:[],tries:0,fast:false}:null}else if(m.t==="fast"&&game)game.fast=m.on}catch(e){post({t:"error",m:String(e&&e.message||e)})}}}

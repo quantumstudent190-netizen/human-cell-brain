@@ -52,9 +52,13 @@ footer{border-top:1.5px solid var(--line);padding:28px clamp(16px,4vw,56px) 44px
 /* the other way in: motion off, no 3D card, or too little room */
 .plain #film{height:auto!important}.plain #stage{position:relative;height:auto;overflow:visible;padding-top:64px}.plain #sky{position:relative;display:block;height:46vh;min-height:240px}.plain.dark3d #sky{display:none}
 .plain .scene{position:static;width:auto;max-width:640px;margin:0 auto;padding:36px 16px;opacity:1!important;transform:none!important}.plain .scene>*{pointer-events:auto}.plain #near,.plain #hint{display:none}.plain.hinting #now{display:inline}.plain #live{position:static;padding:8px 16px}.plain header{background:var(--ground)}
+/* coming from and going to Lemwright: the pages glide sideways, as if they lay side by side */
+#in{position:absolute}@media(prefers-reduced-motion:no-preference){#in:target~*{animation:come .5s cubic-bezier(.16,.8,.3,1) both}body.go>*{animation:leave .38s cubic-bezier(.5,0,.75,.6) both}body.go::after{content:"";position:fixed;inset:0;z-index:99;background:#1c120f;animation:sheet .38s cubic-bezier(.5,0,.75,.6) both}}
+@keyframes come{from{transform:translateX(40vw);opacity:0}}@keyframes leave{to{transform:translateX(40vw)}}@keyframes sheet{from{transform:translateX(-100%)}}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}}
 </style></head><body>
-<header><b>A small brain</b><a href="#talk">Talk</a><a href="#teach">Teach</a><a class="far" href="#size">Size</a><a href="#real">How real is it?</a></header>
+<i id="in"></i>
+<header><b>A small brain</b><a class="far home" referrerpolicy="origin" href="https://lemwright.pages.dev/#ours">Lemwright</a><a href="#talk">Talk</a><a href="#teach">Teach</a><a class="far" href="#size">Size</a><a href="#real">How real is it?</a></header>
 <main>
 <div id="film"><div id="stage">
 <canvas id="sky" role="img" aria-label="Every dot is one cell of the brain. Orange dots are firing now. Drag to turn, tap to ask which part a cell belongs to."></canvas>
@@ -86,11 +90,11 @@ footer{border-top:1.5px solid var(--line);padding:28px clamp(16px,4vw,56px) 44px
  <div><dt>Real</dt><dd>12 cell models fitted to living human cortex cells, with ten kinds of gates each and their whole branch tree. Alone, they fire about 13 to 34 percent off the real cells.</dd></div>
  <div><dt>From animals</dt><dd>Who links to whom between the six layers of the cortex.</dd></div>
  <div><dt>Estimates</dt><dd>The links between areas, how strong links are, and how much the body steers it. Cells outside the cortex are cortex cells used as stand-ins.</dd></div>
- <div><dt>How it learns</dt><dd><!-- LINKS-LINE -->When you teach it, new links grow from the cells that fire to a team of answer cells. If that team fires, it says that answer. Cut those links and nearly all lessons are gone: 50 of 52 first lessons become 2. Fear and moods use a simpler layer on top.<!-- /LINKS-LINE --></dd></div>
+ <div><dt>How it learns</dt><dd><!-- LINKS-LINE -->When you teach it, new links grow from the cells that fire to a team of answer cells. If that team fires, it says that answer. Cut those links and its lessons are gone: from 48 right answers of 52 to none. Fear and moods use a simpler layer on top.<!-- /LINKS-LINE --></dd></div>
  <div><dt>Not real</dt><dd>It does not understand language, and it does not suffer or live. It learns patterns, not rules: asked for a sum it was never told, it fails.</dd></div></dl></section>
 <section class="two"><div><h2>What it was born with</h2><p class="soft">Likes and fears that studies found in people, most of them in babies, some in animals.</p></div><details><summary id="bornN">Show the list</summary><table><tbody id="inborn"></tbody></table></details></section>
 </div></main>
-<footer><p>Free, and the source is open to read. Not for sale. Cells: <a href="https://celltypes.brain-map.org" rel="noreferrer">Allen Cell Types Database, Allen Institute for Brain Science</a>, 2015. Layer wiring: Potjans and Diesmann, 2014.</p><a href="https://github.com/quantumstudent190-netizen/human-cell-brain" rel="noreferrer">Source on GitHub</a><a href="#talk">Back to the talk</a></footer>
+<footer><p>Free, and the source is open to read. Not for sale. Cells: <a href="https://celltypes.brain-map.org" rel="noreferrer">Allen Cell Types Database, Allen Institute for Brain Science</a>, 2015. Layer wiring: Potjans and Diesmann, 2014.</p><a href="https://github.com/quantumstudent190-netizen/human-cell-brain" rel="noreferrer">Source on GitHub</a><a class="home" referrerpolicy="origin" href="https://lemwright.pages.dev/#ours">More from Lemwright</a><a href="#talk">Back to the talk</a></footer>
 <script id="engine" type="text/plain">/*ENGINE*/</script>
 <script>
 "use strict";
@@ -222,5 +226,6 @@ let then=0;function play(t){requestAnimationFrame(play);const dt=Math.min(.1,(t-
  const dark=step>0&&P>4.4&&P<5.6&&scrollY<=end+2;$("stage").classList.toggle("night",dark);head.classList.toggle("night",dark);head.classList.toggle("solid",!step||scrollY>end+innerHeight-head.offsetHeight-8);
  if(!step||scrollY<end+innerHeight)sky.draw(t)}
 addEventListener("resize",fit);let due=0;const seen=new ResizeObserver(()=>{cancelAnimationFrame(due);due=requestAnimationFrame(fit)});scenes.forEach(s=>[...s.children].forEach(k=>seen.observe(k)));calm.addEventListener("change",()=>location.reload());
-lock(true);guess();fit();if(location.hash&&!frozen)go(location.hash.slice(1),true);requestAnimationFrame(play);send({t:"bench"});
+lock(true);guess();fit();for(const a of document.querySelectorAll(".home"))a.addEventListener("click",e=>{if(a.dataset.now||calm.matches||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();document.body.classList.add("go");setTimeout(()=>{a.dataset.now=1;a.click();delete a.dataset.now},380)});addEventListener("pageshow",e=>{if(e.persisted)document.body.classList.remove("go")});
+if(location.hash&&location.hash!=="#in"&&!frozen)go(location.hash.slice(1),true);requestAnimationFrame(play);send({t:"bench"});
 </script></body></html>
