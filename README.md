@@ -13,7 +13,42 @@ Talk to it, praise or scold it, teach it answers, give it candy, let it sleep. E
 | My estimates | links between brain areas, link strength, how strongly the body steers it |
 | Stand-ins | cells outside the cortex are cortex cells |
 | Not real | it does not understand language, it does not think like a person, it is not alive |
-| Not yet | the links between the cells do not learn. Learning sits in a layer on top |
+| It learns in its links | What you teach it grows as links from the cells that fire to a team of answer cells. Those get no push from outside. Cut the learned links: 50 of 52 first lessons become 2 of 52 |
+| Not in the links | fear, moods and long games use a simpler layer on top. The first wiring between layers and areas stays as it is |
+
+## Can it learn anything?
+It can be put on any task with numbers in, a choice out, and "right" or "wrong". One setting for all, 500 tries each, 3,000 cells:
+
+| Task | Right | Guessing |
+|---|---|---|
+| Is the number of ons among three switches odd | 99% | 50% |
+| Which of two amounts is bigger | 98% | 50% |
+| Which way does a point lie | 89% | 25% |
+| Read a digit from 0 to 5 with 10% wrong dots | 99% | 16% |
+| Remember what it saw one step ago (with short memory on) | 96% | 33% |
+| Add two numbers whose sum it was never told | **0%** | 11% |
+
+So it learns patterns, not rules it could carry over to new sums. `node test.js tasks` repeats this table.
+
+## Do simple cells beat human cells?
+You can pick either kind on the page. A simple cell is a leaky bucket: it fills, it leaks, it fires when full. Both kinds got the same links, tasks and tries, and each its own best strength. Six different brains per line, 200 tries where it is praised or scolded:
+
+| Task | Human cells | Simple cells | Clear winner |
+|---|---|---|---|
+| three different switches: is the number of ons odd | 99.2% ± 1.3 | 100% ± 0 | even |
+| which of two amounts is bigger | 98.6% ± 0.8 | 100% ± 0 | simple |
+| which way does a point lie (4 ways) | 92% ± 2.7 | 97.3% ± 1.2 | simple |
+| read a digit 0 to 5 drawn with 10% wrong dots | 98.4% ± 1 | 99.4% ± 0.8 | even |
+| add two numbers from 0 to 4, sums it was never told | 0.4% ± 0.5 | 0% ± 0 | even |
+| remember what it saw one step ago | 98.2% ± 1.8 | 100% ± 0 | even |
+| keep 30 patterns after hearing each once | 92.8% ± 3.3 | 100% ± 0 | simple |
+| talk: give the taught answer while awake | 92.3% ± 3.2 | 74% ± 2 | human |
+| the same talk, but 40000 simple cells against 10000 human ones | 92.3% ± 3.2 | 92.9% ± 3.1 | even |
+| Speed: time for one living second, 10000 cells | 933.2 ms ± 107 | 49.5 ms ± 5.1 | simple |
+
+**Simple cells win at most of it.** They are about 20 times faster and as good or a little better at single tasks. With the same number of cells, human cells are better at talking while awake, but four times as many simple cells draw level and are still faster. Human cells are there because they are close to the real thing, not because they are smarter here.
+
+`node test.js race` repeats this table.
 
 ## What is inside
 | Folder | What |
