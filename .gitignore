@@ -1,0 +1,15 @@
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/web
+!/neuron
+__pycache__
+.wrangler
+/web/dist/index.html
+/neuron/build
+/neuron/human-neuron-status*
+/neuron/data/cells
+/neuron/data/raw
+/neuron/data/*.json
+/neuron/data/lif*

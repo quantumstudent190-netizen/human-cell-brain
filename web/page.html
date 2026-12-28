@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A small brain of human cells</title>
+<meta name="description" content="Talk to a small brain made with detailed models of real human brain cells. It runs on your own computer.">
+<style>
+:root{--bg:#07090d;--panel:#0d1118e8;--ink:#f1ece0;--soft:#a9a698;--line:#262c37;--hot:#ff8a5c;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%}body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1,h2{font-family:Georgia,"Iowan Old Style",serif;font-weight:400;margin:0;text-wrap:balance}h1{font-size:28px;line-height:1.15}h2{font-size:19px}p{margin:0}small,.soft{color:var(--soft);font-size:14px}
+button,input,select{font:inherit;color:inherit}button{min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:#141a24;cursor:pointer;transition:background .2s ease-out,border-color .2s ease-out}button:hover{background:#1c2431;border-color:#3b4557}button:disabled{opacity:.45;cursor:default}
+.main{background:var(--hot);border-color:var(--hot);color:#1b0d06;font-weight:600}.main:hover{background:#ffa27d}:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+input[type=text]{width:100%;min-width:0;min-height:44px;padding:8px 12px;border:1px solid #3b4557;border-radius:8px;background:#0a0e14}input[type=range]{width:100%;accent-color:var(--hot);min-height:32px}
+#sky{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#app{position:relative;display:grid;grid-template-columns:minmax(300px,390px) 1fr minmax(260px,310px);height:100vh;height:100dvh;pointer-events:none}
+.side{pointer-events:auto;background:var(--panel);padding:20px;display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto}.side.l{border-right:1px solid var(--line)}.side.r{border-left:1px solid var(--line)}
+#talk{flex:1;min-height:140px;overflow:auto;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}.me,.it{max-width:88%;padding:7px 12px;border-radius:12px}.me{align-self:flex-end;background:#1d2735}.it{align-self:flex-start;background:#2a1b15}.note{color:var(--soft);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>input{flex:1 1 140px}form{display:flex;gap:8px}
+.mid{align-self:end;justify-self:center;padding:0 16px 18px;text-align:center;pointer-events:none}.mid p{text-shadow:0 0 8px #07090d}
+.bar{display:grid;grid-template-columns:88px 1fr;gap:10px;align-items:center;font-size:14px}.bar i{display:block;height:6px;border-radius:3px;background:#1d2430;overflow:hidden}.bar i::before{content:"";display:block;height:100%;width:100%;background:var(--ink);transform-origin:0 0;transform:scaleX(var(--v,0));transition:transform .4s ease-out}
+.num{font-variant-numeric:tabular-nums}#draw{background:#f1ece0;border-radius:8px;width:128px;height:128px;touch-action:none;cursor:crosshair}#pole{width:100%;height:120px;display:block;background:#0a0e14;border-radius:8px}
+details{border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;min-height:32px}table{border-collapse:collapse;font-size:14px;width:100%}td{padding:4px 6px 4px 0;vertical-align:top;border-top:1px solid var(--line)}
+@media(max-width:1000px){#app{display:block;height:auto;padding-top:44vh;padding-top:44dvh}#sky{height:44vh;height:44dvh}.side{border:0!important;background:var(--bg);overflow:visible}#talk{max-height:46vh;flex:none}.mid{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="sky" aria-label="Every dot is one cell of the brain. Bright dots are firing now. Drag to turn."></canvas>
+<div id="app">
+<section class="side l"><div><h1>A small brain of human cells</h1><p class="soft">Each dot is one simulated cell. All follow 12 detailed models of real human cells. It runs on your computer. Nothing you type is sent anywhere.</p></div>
+<div id="talk" role="log" aria-live="polite"><p class="note">Measuring your computer...</p></div>
+<div class="row" id="judge"><button id="good" disabled>Good answer</button><button id="bad" disabled>Bad answer</button><button id="lesson" disabled>Teach an answer</button></div>
+<form id="teach" hidden><input type="text" id="answer" maxlength="140" aria-label="The right answer" placeholder="It should have said..."><button class="main">Teach</button></form>
+<form id="say"><input type="text" id="text" maxlength="200" autocomplete="off" aria-label="Say something" placeholder="Say hello" disabled><button class="main" id="send" disabled>Say</button></form></section>
+<div class="mid"><p class="num" id="now"></p></div>
+<section class="side r"><div><h2 id="mood">Waking up</h2><small class="num" id="vital"></small></div>
+<div id="needs"></div>
+<div class="row" id="gifts"></div><div class="row"><select id="any" aria-label="Anything it was born to feel" style="flex:1 1 140px;min-width:0;min-height:40px;background:#141a24;border:1px solid var(--line);border-radius:8px"></select><button id="anyGo" disabled>Let it feel this</button></div>
+<details open><summary>Size and speed</summary><label for="size" id="sizeL"></label><input type="range" id="size" min="0" max="100" value="50"><p class="soft num" id="guess" aria-live="polite"></p><label class="soft"><input type="checkbox" id="baby"> Newborn: no first lessons, age 0</label><p style="margin-top:8px"><button id="make" class="main">Build this brain</button></p></details>
+<details><summary>Draw something for it</summary><p class="soft">People like round shapes a bit more than sharp ones. This brain is born with that.</p><canvas id="draw" width="64" height="64" aria-label="Drawing field"></canvas><div class="row"><button id="show">Show it</button><button id="wipe">Clear</button></div><p id="seen" class="soft"></p></details>
+<details id="gameD"><summary>Watch it learn a game</summary><p class="soft">A second small brain must keep the pole up. Falling hurts. It knows no rules.</p><canvas id="pole" width="560" height="240" aria-label="Pole game"></canvas><p class="soft num" id="score"></p><button id="fast">Faster</button></details>
+<details><summary>What it was born with</summary><table id="inborn"></table></details>
+<details><summary>How real is this?</summary><div class="soft"><p><b>Real:</b> 12 cell models fitted to living human cortex cells, with ten kinds of gates each and their whole branch tree. Alone, they fire within about 13 to 34 percent of the real cells.</p><p><b>How it learns:</b> words pick which cells get a push. The cells that then fire are the thought. Learning changes a separate layer that ties those firing cells to answers. The links between the cells do not change, and so far they do not make the answers better.</p><p><b>From animals:</b> who links to whom between the six layers.</p><p><b>Estimates:</b> links between areas, link strength, how strongly the body steers it. Cells outside the cortex are cortex cells used as stand-ins.</p><p><b>Not real:</b> it does not understand language and it does not suffer or live. It links word patterns to answers. A human brain has 86 billion cells.</p><p>Cells: <a style="color:inherit" href="https://celltypes.brain-map.org" rel="noreferrer">Allen Cell Types Database</a>, Allen Institute, 2015. Not for sale. Layer wiring: Potjans and Diesmann, 2014.</p></div></details></section>
+</div>
+<script id="engine" type="text/plain">/*ENGINE*/</script>
+<script>
+"use strict";const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e},fmt=n=>Math.round(n).toLocaleString("en"),still=matchMedia("(prefers-reduced-motion: reduce)");
+let W;try{W=new Worker(URL.createObjectURL(new Blob([$("engine").textContent],{type:"text/javascript"})))}catch(e){}
+let beat=0,ns=[[2000,60],[20000,60]],lastQ="",alive=false,N=0,cost=0;const send=o=>W&&W.postMessage(o);
+const note=(t,c="note")=>{const b=$("talk"),p=el("p",t,c);b.append(p);while(b.children.length>200)b.firstChild.remove();b.scrollTop=b.scrollHeight;return p};
+// size and speed
+const sizes=[1000,2000,5000,10000,20000,30000,50000,100000,200000,500000,1000000],size=()=>sizes[Math.round(+$("size").value/100*(sizes.length-1))];
+const time=s=>s<90?s.toFixed(s<10?1:0)+" seconds":s<5400?(s/60).toFixed(0)+" minutes":s<172800?(s/3600).toFixed(0)+" hours":s<63072000?fmt(s/86400)+" days":fmt(s/31536000)+" years";
+function guess(){const n=size(),a=ns[ns.length-1][1]*(n>20000?1.15:1),r=n*1000*a/1e9;$("sizeL").textContent=fmt(n)+" cells, "+fmt(n*50)+" links";$("guess").textContent=(r<1?`Your computer can run it about ${(1/r).toFixed(r<.1?0:1)} times faster than real life.`:`One second of its life would take your computer about ${time(r)}.`)+` Memory: ${fmt(Math.max(2,n*158/1e6))} MB. All 86 billion human cells: ${time(86e9*1000*a/1e9)} for one second.`;$("size").setAttribute("aria-valuetext",fmt(n)+" cells")}
+$("size").oninput=guess;const lock=b=>{for(const i of["text","send","good","bad","lesson"])$(i).disabled=b;for(const x of $("gifts").children)x.disabled=b;$("show").disabled=$("anyGo").disabled=b};
+function make(){alive=false;beat=0;lock(true);$("make").disabled=true;N=size();note($("baby").checked?`Building ${fmt(N)} cells...`:`Building ${fmt(N)} cells and giving the first lessons. This takes up to about ${time(Math.max(1,4160*N*ns[ns.length-1][1]*1.15/1e9))}.`);send({t:"new",n:N,fan:50,born:$("baby").checked?"newborn":"toddler"})}$("make").onclick=make;
+// gifts
+const G=[["Candy","sweet"],["Water","water"],["Hug","warm_touch"],["Bitter food","bitter"],["Loud bang","loud"],["Snake","snake"]];for(const[t,c]of G){const b=el("button",t);b.disabled=true;b.onclick=()=>send({t:"give",cue:c});$("gifts").append(b)}
+$("anyGo").onclick=()=>send({t:"give",cue:$("any").value});const bed=el("button","Sleep");bed.disabled=true;bed.onclick=()=>send({t:"sleep",on:bed.textContent==="Sleep"});$("gifts").append(bed);
+const bars={};for(const k of["hunger","thirst","tired","lonely","pain","fear"]){const d=el("div",null,"bar");bars[k]=el("i");d.append(el("span",k[0].toUpperCase()+k.slice(1)),bars[k]);$("needs").append(d)}
+// talk
+$("say").onsubmit=e=>{e.preventDefault();const t=$("text").value.trim();if(!t||!alive)return;note(t,"me");lastQ=t;$("text").value="";send({t:"say",text:t})};
+$("good").onclick=()=>send({t:"react",g:1});$("bad").onclick=()=>send({t:"react",g:-1});$("lesson").onclick=()=>{if(!lastQ)return note("Say something first. Then teach the answer.");$("teach").hidden=!$("teach").hidden;if(!$("teach").hidden)$("answer").focus()};
+$("teach").onsubmit=e=>{e.preventDefault();const a=$("answer").value.trim();if(!a)return;send({t:"teach",q:lastQ,a});$("answer").value="";$("teach").hidden=true;$("text").focus()};
+const mood=t=>{$("mood").textContent=t};
+if(!W)note("This browser cannot run it. Try a current Chrome, Edge, Firefox or Safari.");else{W.onerror=e=>{note("The brain stopped: "+(e.message||"unknown fault"));lock(true);$("make").disabled=false};W.onmessage=({data:m})=>{
+ if(m.t==="bench"){ns=m.r;const a=ns[ns.length-1][1];let k=0;sizes.forEach((n,i)=>{if(n<=30000&&n*a/1e6<.6)k=i});$("size").value=k/(sizes.length-1)*100;guess();for(const[c,l,p,s,,age]of m.inborn){const r=el("tr");const op=el("option",c.replaceAll("_"," "));op.value=c;$("any").append(op);r.append(el("td",c.replaceAll("_"," ")),el("td",l>0?"likes":"avoids"),el("td",(age?`from ${age<1?Math.round(age*12)+" months":age+" years"}. `:"")+p+". "+s));$("inborn").append(r)}make()}
+ else if(m.t==="ready"){sky.load(m.P,m.n);alive=true;lock(false);$("make").disabled=false;note(`Awake after ${(m.took/1000).toFixed(1)} seconds. Talk to it, give it things, teach it.`)}
+ else if(m.t==="tick"){sky.fire(m.glow);const s=m.state,n=s.needs;cost=m.cost;for(const k in bars)bars[k].style.setProperty("--v",Math.min(1,n[k]).toFixed(3));mood(s.asleep?"Asleep":"It feels "+s.feeling);bed.textContent=s.asleep?"Wake up":"Sleep";$("vital").textContent=`Heart ${s.heart}, breath ${s.breath} a minute, ${s.temp.toFixed(1)} °C. Knows ${s.words} answers.`;$("now").textContent=`${fmt(N)} cells, each firing about ${(beat+=.05*(m.rate-beat)).toFixed(1)} times a second. ${cost<1?(1/cost).toFixed(1)+" times faster than real life":cost.toFixed(1)+" times slower than real life"}.`}
+ else if(m.t==="said")note(m.text,"it");else if(m.t==="taught")note(m.ok?`Lesson: "${m.q}" → "${m.a}"`:"That lesson was empty.");
+ else if(m.t==="did")note(m.ok?(m.g>0?"It feels praised.":"It feels scolded."):"It has not said anything yet.");
+ else if(m.t==="given")note(m.like==null?"Nothing happened.":(m.like>0?"It likes that.":"It does not like that.")+(m.reflex?` Reflex: ${m.reflex}.`:""));
+ else if(m.t==="sleep")note(m.on?"It sleeps and plays its lessons again. Bad memories stay a little.":"It is awake.");else if(m.t==="woke")note("It slept enough and woke up.");
+ else if(m.t==="looked")$("seen").textContent=m.round+m.symmetry+m.face===0?"It sees nothing.":`Round ${Math.round(m.round*100)}%, even ${Math.round(m.symmetry*100)}%, face ${Math.round(m.face*100)}%. ${m.like>.2?"It likes it.":m.like>0?"It is fine with it.":"It does not like it."}`;
+ else if(m.t==="game")pole(m);else if(m.t==="error"){note("Fault: "+m.m+(N>2e5?" Try fewer cells.":""));$("make").disabled=false}};send({t:"bench"})}
+guess();
+// drawing
+{const c=$("draw"),g=c.getContext("2d",{willReadFrequently:true});let on=false;g.lineWidth=2.5;g.lineCap="round";g.strokeStyle="#07090d";const at=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)/r.width*64,(e.clientY-r.top)/r.height*64]};c.onpointerdown=e=>{on=true;c.setPointerCapture(e.pointerId);g.beginPath();g.moveTo(...at(e))};c.onpointermove=e=>{if(on){g.lineTo(...at(e));g.stroke()}};c.onpointerup=c.onpointercancel=()=>{on=false};$("wipe").onclick=()=>{g.clearRect(0,0,64,64);$("seen").textContent=""};
+ $("show").onclick=()=>{const d=g.getImageData(0,0,64,64).data,a=new Float32Array(4096);for(let i=0;i<4096;i++)a[i]=d[i*4+3]/255;send({t:"look",a,z:64})}}
+// game
+let quick=false;$("gameD").ontoggle=()=>{send({t:"game",on:$("gameD").open});quick=false;$("fast").textContent="Faster"};$("fast").onclick=()=>{quick=!quick;$("fast").textContent=quick?"Slower":"Faster";send({t:"fast",on:quick})};
+function pole(m){const c=$("pole"),g=c.getContext("2d"),X=280+m.x/2.4*240;g.clearRect(0,0,560,240);g.strokeStyle="#262c37";g.lineWidth=2;g.beginPath();g.moveTo(20,150);g.lineTo(540,150);g.stroke();g.fillStyle="#f1ece0";g.fillRect(X-26,138,52,18);g.strokeStyle="#ff8a5c";g.lineWidth=7;g.lineCap="round";g.beginPath();g.moveTo(X,138);g.lineTo(X+115*Math.sin(m.o),138-115*Math.cos(m.o));g.stroke();g.lineWidth=2;g.strokeStyle="#a9a698";g.beginPath();m.log.forEach((v,i)=>g[i?"lineTo":"moveTo"](20+i/Math.max(1,m.log.length-1)*520,236-v/200*70));g.stroke();const l=m.log.slice(-10);$("score").textContent=l.length?`Try ${m.tries}. The last ${l.length} tries lasted ${fmt(l.reduce((a,b)=>a+b)/l.length)} steps on average. 200 is the most.`:"First try."}
+// the picture
+const sky=(()=>{const c=$("sky"),g=c.getContext("webgl2",{antialias:false,alpha:false});if(!g){note("Your browser cannot draw the dots. The brain works anyway.");return{load(){},fire(){}}}
+ const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(o));return o},p=g.createProgram();
+ g.attachShader(p,sh(g.VERTEX_SHADER,`#version 300 es
+ layout(location=0)in vec4 a;layout(location=1)in float f;uniform vec4 r;uniform vec4 q;uniform vec3 k[12];out vec3 c;out float h;
+ void main(){vec3 p=a.xyz;p.xz=mat2(r.x,-r.y,r.y,r.x)*p.xz;p.yz=mat2(r.z,r.w,-r.w,r.z)*p.yz;float d=3.2-p.z;float l=fract(a.w);h=f;c=mix(k[int(a.w)]*(.25+.75*l)*(.45+.55*smoothstep(-1.,1.,p.z)),vec3(1.,.86,.7),f*.85);gl_Position=vec4((p.x+q.z*d)*q.x,(p.y+.14)*q.x*q.y,(d-1.)/4.-.5,1.);gl_Position.xy/=d;gl_PointSize=max(1.,q.w*(1.+1.8*f)*3.2/d);}`));
+ g.attachShader(p,sh(g.FRAGMENT_SHADER,`#version 300 es
+ precision mediump float;in vec3 c;in float h;out vec4 o;uniform float b;void main(){float d=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.2,d);o=vec4(c*a*(b+h*1.1),1.);}`));g.linkProgram(p);g.useProgram(p);const u=n=>g.getUniformLocation(p,n);
+ const col=["#7f9cc9","#8fb0a5","#b39bc4","#c4a98a","#7c8fb0","#8cc0b0","#c78f7a","#d0706a","#c9c08a","#c98fae","#9aa0a8","#b98d6a"].flatMap(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255));g.uniform3fv(u("k"),col);
+ const A=g.createBuffer(),B=g.createBuffer();let n=0,yaw=.7,tilt=.12,zoom=1,drag=null,spin=true,seen=0,fade=null;g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE);g.clearColor(.0275,.035,.051,1);
+ c.onpointerdown=e=>{drag=[e.clientX,e.clientY];spin=false;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.006;tilt=Math.max(-1.4,Math.min(1.4,tilt+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY]};c.onpointerup=c.onpointercancel=()=>{drag=null};c.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(.5,Math.min(4,zoom*Math.exp(-e.deltaY*.001)))},{passive:false});
+ let was=0;const draw=t=>{requestAnimationFrame(draw);const dt=Math.min(.05,(t-was)/1000);was=t;const s=Math.min(2,devicePixelRatio||1),w=c.clientWidth*s|0,h=c.clientHeight*s|0;if(c.width!==w||c.height!==h){c.width=w;c.height=h;g.viewport(0,0,w,h)}if(spin&&!still.matches)yaw+=dt*.12;g.clear(g.COLOR_BUFFER_BIT);if(!n)return;
+  const wide=innerWidth>1000,k=3.3*zoom*(wide?Math.min(1,(w/s-700)/h*s*.9):Math.min(1,w/h*.95)),pt=Math.max(1,Math.min(7,3.4*Math.cbrt(20000/n)))*s*Math.sqrt(zoom);g.uniform4f(u("r"),Math.cos(yaw),Math.sin(yaw),Math.cos(tilt),Math.sin(tilt));g.uniform4f(u("q"),k*h/w,w/h,wide?40/(w/s)*w/h/3.3:0,pt);g.uniform1f(u("b"),Math.min(.75,.75*Math.cbrt(30000/n)));g.drawArrays(g.POINTS,0,n)};requestAnimationFrame(draw);
+ return{load(P,k){n=0;g.bindBuffer(g.ARRAY_BUFFER,A);g.bufferData(g.ARRAY_BUFFER,P,g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,4,g.FLOAT,false,0,0);g.bindBuffer(g.ARRAY_BUFFER,B);g.bufferData(g.ARRAY_BUFFER,k,g.DYNAMIC_DRAW);g.enableVertexAttribArray(1);g.vertexAttribPointer(1,1,g.UNSIGNED_BYTE,true,0,0);n=k},fire(o){if(o.length!==n)return;g.bindBuffer(g.ARRAY_BUFFER,B);g.bufferSubData(g.ARRAY_BUFFER,0,o);window.__fired=o.reduce((a,v)=>a+(v>200),0)}}})();
+</script></body></html>
