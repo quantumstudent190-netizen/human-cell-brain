@@ -13,7 +13,7 @@ Talk to it, praise or scold it, teach it answers, give it candy, let it sleep. E
 | My estimates | links between brain areas, link strength, how strongly the body steers it |
 | Stand-ins | cells outside the cortex are cortex cells |
 | Not real | it does not understand language, it does not think like a person, it is not alive |
-| It learns in its links | What you teach it grows as links from the cells that fire to a team of answer cells. Those get no push from outside. Cut the learned links and the lessons are gone: from 48 right answers of 52 to none |
+| It learns in its links | What you teach it grows as links from the cells that fire to a team of answer cells. Those get no push from outside. Cut the learned links and the lessons are gone: from 48 right answers of 52 (human cells) to none |
 | Not in the links | fear, moods and long games use a simpler layer on top. The first wiring between layers and areas stays as it is |
 
 ## Can it learn anything?
