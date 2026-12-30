@@ -51,6 +51,6 @@ itself is not part of the result.
 4. Parts by others
 
 Files that carry a license of their own stay under the license of their makers.
-The numbers in web/human.js and web/cell_truth.json are made from the Allen Cell Types Database of the Allen Institute
+The numbers in web/human.js, web/cell_truth.json and neuron/data/proof.txt are made from the Allen Cell Types Database of the Allen Institute
 (2015, https://celltypes.brain-map.org). They stay under the terms of the Allen Institute (https://alleninstitute.org/legal/terms-of-use),
 which allow no commercial use without its permission. This license gives you no right to them beyond those terms.
