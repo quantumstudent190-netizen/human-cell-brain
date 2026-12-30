@@ -5,6 +5,7 @@
   "observability": {
     "enabled": true
   },
+  "main": "server.js",
   "assets": {
     "directory": "dist"
   }

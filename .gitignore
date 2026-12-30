@@ -4,6 +4,7 @@
 !/LICENSE
 !/web
 !/neuron
+!/.github
 __pycache__
 .wrangler
 /web/dist/index.html

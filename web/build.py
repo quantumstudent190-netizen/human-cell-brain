@@ -6,5 +6,5 @@ subprocess.run("zig cc -target wasm32-freestanding -mcpu=generic+simd128 -O3 -ff
 b = (H/"cells.wasm").read_bytes(); (H/"cells.wasm").unlink(); assert not re.search(rb"(?i)users|/home/|[a-z]:[\\/]", b), "a folder name of this PC is inside the engine"
 W("engine.js", re.sub(r'const WASM="[^"]*"', f'const WASM="{base64.b64encode(b).decode()}"', R("engine.js"), count=1)); print(len(b), "bytes of WebAssembly")
 if (H/"page.html").exists():
-    code = R("data.js")+R("human.js")+R("engine.js")+R("talk.js"); assert "</script" not in code.lower()
+    code = R("data.js")+R("human.js")+R("engine.js")+R("talk.js").replace("//MEMORY\n",R("memory.js")); assert "</script" not in code.lower()
     (H/"dist").mkdir(exist_ok=True); W("dist/index.html", R("page.html").replace("/*ENGINE*/", code)); print((H/"dist/index.html").stat().st_size, "bytes page")

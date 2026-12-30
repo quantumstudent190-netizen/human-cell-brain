@@ -61,7 +61,9 @@ class Brain{
     // The answer cells: every action has its own team of cells elsewhere in the cortex. They get no push from outside: only learned links can make them fire.
     const own=new Set(this.id);if(!this.pool.length)POPS.forEach((g,k)=>{if(/^(frontal|parietal).*E$/.test(g[0]))for(let i=c.start[k];i<c.start[k+1]&&this.pool.length<4096;i++)if(!own.has(i))this.pool.push(i)});
     this.id.forEach((i,k)=>{c.slot[i]=k});this.teams=[];if(this.forgets){this.firm=F32(c.gain.length).fill(1);this.when=F32(c.gain.length)}}
-  team(a){return this.teams[a]||(this.teams[a]=Array.from({length:TEAM},(_,k)=>this.pool[hash(a*TEAM+k,this.seed+77)%this.pool.length]))}
+  team(a){return this.teams[a]||(this.teams[a]=Array.from({length:TEAM},(_,k)=>this.pool[hash(a*TEAM+k,this.seed+77+7919*((this.turn||(this.turn={}))[a]||0))%this.pool.length]))}
+  // another answer takes this place: it gets a fresh team, so links to the old answer do not lead to the new one
+  renew(a){this.team(a);this.turn[a]=(this.turn[a]||0)+1;delete this.teams[a]}
   // what the learned links bring to each answer cell when these cells fire
   drive(p){if(p.m&&p.age===this.age)return p.m;p.age=this.age;return p.m=this.sums(p)}
   sums(p){const{to,gain}=this.cells,m=new Map;for(let k=0;k<p.i.length;k++)for(let l=p.i[k]*LINKS,e=l+LINKS;l<e&&to[l]>=0;l++)m.set(to[l],(m.get(to[l])||0)+gain[l]/this.push*p.f[k]);return m}
