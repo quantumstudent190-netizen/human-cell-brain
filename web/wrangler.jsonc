@@ -1,12 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "human-cell-brain",
-  "compatibility_date": "2026-12-17",
-  "observability": {
-    "enabled": true
-  },
   "main": "server.js",
-  "assets": {
-    "directory": "dist"
-  }
+  "compatibility_date": "2026-12-17",
+  // no logs: they would hold visitors' addresses
+  "observability": {"enabled": false},
+  "assets": {"directory": "dist"},
+  "d1_databases": [{"binding": "DB", "database_name": "human-cell-brain", "database_id": "d0489125-f330-48e4-8269-adf2c493001b"}]
 }
