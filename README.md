@@ -1,5 +1,5 @@
 # Human Cell Brain
-A small brain to talk to, wired after the human one. It thinks with fast evolved cells, or with detailed models of real human brain cells: you pick. The brain runs in your browser, on your own computer. Its big memory is on the net and grows every day.
+A small brain to talk to, wired after the human one. It thinks with fast evolved cells, or with detailed models of real human brain cells: you pick. The brain runs in your browser, on your own computer. Its big memory is on the net, and a robot renews it every day.
 
 **Try it:** https://human-cell-brain.ablit.workers.dev
 
@@ -13,7 +13,7 @@ Talk to it, praise or scold it, teach it answers, read to it, give it candy, let
 | My estimates | links between brain areas, link strength, how strongly the body steers it |
 | Stand-ins | cells outside the cortex are cortex cells |
 | Not real | it does not understand language, it does not think like a person, it is not alive |
-| It learns in its links | What you teach it grows as links from the cells that fire to a team of answer cells. Those get no push from outside. Cut the learned links and the lessons are gone: from 47 right answers of 52 to none |
+| It learns in its links | What you teach it grows as links from the cells that fire to a team of answer cells. Those get no push from outside. Cut the learned links and the lessons are gone: from 51 right answers of 52 to none |
 | Not in the links | fear, moods and long games use a simpler layer on top. The first wiring between layers and areas stays as it is |
 
 ## How it learns
@@ -67,40 +67,45 @@ It can be put on any task with numbers in, a choice out, and "right" or "wrong".
 So it learns patterns, not rules it could carry over to new sums. `node test.js tasks` repeats this table.
 
 ## Which cell is best?
-Three kinds were raced. The page offers the human cell and the evolved one.
+Four kinds were raced. The page offers the human cell and the evolved one.
 
 - **Human:** the detailed model of a real cell.
 - **Simple:** a leaky bucket. It fills, it leaks, it fires when full.
-- **Evolved (the standard):** the simple cell after 16 generations of evolution in the computer. Children mixed the eleven numbers of their parents, and the better ones lived on. `node evolve.js` repeats it with new luck.
+- **Early:** the simple cell after a first evolution of its eleven numbers.
+- **Evolved (the standard):** a second evolution, for memory. It could also change how cells work together: how many share a thought, how many hold one answer, how long a push lasts.
 
-What evolution added: each firing now lifts the rim of the bucket a little for a while, so a cell that fires a lot gets tired. Real human cells do that too.
+What evolution found: a cell gets tired when it fires a lot, as real ones do. Only 2 of 100 cells take part in a thought, so thoughts disturb each other less.
+
+It stopped at a plateau: a third evolution brought nothing better (0.935 against 0.932, within the noise). `node evolve.js` repeats the search with new luck.
 
 Every line: six different brains the evolution never met. "Same time" gives each kind as many cells as the same computing time pays for. "Little time" is about a fifth of that.
 
-| Task | Human | Simple | Evolved | Best |
-|---|---|---|---|---|
-| Speed: time for one living second, 10000 cells | 1388.9 ms ± 232.1 | 65.5 ms ± 13.9 | 39.7 ms ± 0.8 | evolved |
-| 3000 cells: three different switches: is the number of ons odd | 99.2% ± 1.3 | 100% ± 0 | 100% ± 0 | even |
-| 3000 cells: which of two amounts is bigger | 98.6% ± 0.8 | 100% ± 0 | 100% ± 0 | evolved and simple |
-| 3000 cells: which way does a point lie (4 ways) | 92% ± 2.7 | 97.3% ± 1.2 | 95.3% ± 1.2 | simple |
-| 3000 cells: read a digit 0 to 5 drawn with 10% wrong dots | 98.4% ± 1 | 99.4% ± 0.8 | 99.2% ± 0.7 | even |
-| 3000 cells: add two numbers from 0 to 4, sums it was never told | 0.4% ± 0.5 | 0% ± 0 | 0% ± 0 | even |
-| 3000 cells: remember what it saw one step ago | 98.2% ± 1.8 | 100% ± 0 | 100% ± 0 | even |
-| 3000 cells: keep 30 patterns after hearing each once | 92.8% ± 3.3 | 100% ± 0 | 100% ± 0 | simple and evolved |
-| 10000 cells: talk, give the taught answer while awake | 92.9% ± 2.3 | 74% ± 2 | 88.1% ± 1.9 | human |
-| same time: talk | 63.5% ± 2.4 | 72.8% ± 3.1 | 88.8% ± 0.8 | evolved |
-| same time: keep 100 patterns | 42.2% ± 5.3 | 95.8% ± 1.2 | 99.7% ± 0.5 | evolved |
-| same time: which way does a point lie (4 ways) | 87.6% ± 3.5 | 97.8% ± 0.8 | 96.2% ± 0.9 | simple |
-| same time: read a digit 0 to 5 drawn with 10% wrong dots | 97.2% ± 0.7 | 99% ± 0.6 | 98.9% ± 1.2 | simple and evolved |
-| little time: talk | - | 83% ± 2.2 | 87.8% ± 2 | evolved |
-| little time: keep 100 patterns | - | 58.2% ± 6.1 | 98.3% ± 1.2 | evolved |
-| little time: which way does a point lie (4 ways) | - | 96.6% ± 1.9 | 95.2% ± 1.5 | even |
-| little time: read a digit 0 to 5 drawn with 10% wrong dots | - | 99.3% ± 0.4 | 98.3% ± 1.6 | even |
+| Task | Human | Simple | Early | Evolved | Best |
+|---|---|---|---|---|---|
+| Speed: time for one living second, 10000 cells | 920.7 ms ± 36.2 | 47.6 ms ± 1.2 | 48 ms ± 2.9 | 60.1 ms ± 11.8 | simple and early |
+| 3000 cells: three different switches: is the number of ons odd | 99.2% ± 1.3 | 100% ± 0 | 100% ± 0 | 100% ± 0 | even |
+| 3000 cells: which of two amounts is bigger | 98.6% ± 0.8 | 100% ± 0 | 100% ± 0 | 99.8% ± 0.5 | simple and early and evolved |
+| 3000 cells: which way does a point lie (4 ways) | 92% ± 2.7 | 97.3% ± 1.2 | 95.3% ± 1.2 | 95.8% ± 0.7 | simple |
+| 3000 cells: read a digit 0 to 5 drawn with 10% wrong dots | 98.4% ± 1 | 99.4% ± 0.8 | 99.2% ± 0.7 | 98.4% ± 1 | even |
+| 3000 cells: add two numbers from 0 to 4, sums it was never told | 0.4% ± 0.5 | 0% ± 0 | 0% ± 0 | 1.1% ± 2.7 | even |
+| 3000 cells: remember what it saw one step ago | 98.2% ± 1.8 | 100% ± 0 | 100% ± 0 | 100% ± 0 | even |
+| 3000 cells: keep 30 patterns after hearing each once | 92.8% ± 3.3 | 100% ± 0 | 100% ± 0 | 100% ± 0 | simple and early and evolved |
+| 10000 cells: talk, give the taught answer while awake | 92.9% ± 2.3 | 74% ± 2 | 88.1% ± 1.9 | 97.4% ± 1 | evolved |
+| same time: talk | 57.7% ± 4.4 | 72.8% ± 3.1 | 88.8% ± 0.8 | 98.1% ± 0 | evolved |
+| same time: talk, the question in other words | 50.3% ± 3.1 | 61.9% ± 3.7 | 82.1% ± 1.6 | 80.4% ± 1.4 | early and evolved |
+| same time: keep 100 patterns | 40.3% ± 2.7 | 95.8% ± 1.2 | 99.3% ± 0.8 | 100% ± 0 | evolved and early |
+| same time: keep 400 patterns | 17.4% ± 1.7 | 46.2% ± 2.5 | 71.5% ± 1.2 | 97% ± 0.4 | evolved |
+| same time: which way does a point lie (4 ways) | 88.9% ± 1.6 | 97.8% ± 0.8 | 95.9% ± 2.2 | 97.2% ± 1.4 | simple and evolved and early |
+| same time: read a digit 0 to 5 drawn with 10% wrong dots | 97.6% ± 1 | 99% ± 0.6 | 98.7% ± 1.7 | 98.7% ± 0.6 | simple and evolved and early |
+| little time: talk | - | 83% ± 2.2 | 91% ± 1.6 | 97.8% ± 0.8 | evolved |
+| little time: keep 100 patterns | - | 58.2% ± 6.1 | 95.7% ± 2.6 | 100% ± 0 | evolved |
+| little time: which way does a point lie (4 ways) | - | 96.6% ± 1.9 | 96.4% ± 1.8 | 95.9% ± 2 | even |
+| little time: read a digit 0 to 5 drawn with 10% wrong dots | - | 99.3% ± 0.4 | 99.3% ± 0.7 | 99.1% ± 0.5 | even |
 
-- **With the same computing time, evolved cells are best at talking and at keeping many patterns**, and about as good at the rest.
-- With the same number of cells, human cells are still a little ahead at talking while awake.
-- The evolution was judged on made-up sentences, patterns to keep and a two-switch riddle, with other seeds. So talking and keeping patterns are the same sort of task it grew up with, only new ones. At the tasks of another sort it brought no gain.
-- Speeds were measured one kind after the other on one PC, the best of several runs. A game ran at the same time, so another PC gives other times.
+- **With the same computing time, the evolved cell is best at talking and at keeping many patterns.** At the other tasks the fast kinds are about even.
+- The evolution was judged on made-up sentences, patterns to keep and a two-switch riddle, with other seeds. So talking and keeping patterns are the same sort of task it grew up with, only new ones.
+- Questions in other words: a small rule helps all kinds here. When it knows at least half of a sentence word for word, it listens to that part.
+- Speeds were measured one kind after the other on one PC while other programs ran. The three fast kinds are about equally fast, about 20 times faster than the human cell.
 
 `node test.js race` repeats this table.
 

@@ -19,4 +19,4 @@ Live: https://human-cell-brain.ablit.workers.dev (the brain is one file and runs
 True limits: 12 cell models for all cells; cells outside the cortex are stand-ins. What is taught, praised or scolded in talk grows as learned links between cells (up to 128 for each of up to 4,096 cells) and is gone when they are cut. Fear, moods and long games use a layer on top. The first wiring does not change. 32 of 43 fetched cells were usable, 11 more need another sodium gate.
 Cell data: Allen Institute, no commercial use without their permission.
 
-Three kinds of cells: `new Brain({cell:"evolved"})` (default), `"simple"` or `"human"`. `CELL=human node test.js talk` runs a test with human cells. `node test.js race` runs all against each other and writes `race.json`. `node evolve.js 16` searches better numbers for the simple cell.
+Four kinds of cells: `new Brain({cell:"evolved"})` (default), `"early"`, `"simple"` or `"human"`. `CELL=human node test.js talk` runs a test with human cells. `node test.js race` runs all against each other and writes `race.json`. `node evolve.js` searches better numbers for the simple cell and stops at a plateau.
