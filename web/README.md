@@ -20,3 +20,5 @@ True limits: 12 cell models for all cells; cells outside the cortex are stand-in
 Cell data: Allen Institute, no commercial use without their permission.
 
 Four kinds of cells: `new Brain({cell:"evolved"})` (default), `"early"`, `"simple"` or `"human"`. `CELL=human node test.js talk` runs a test with human cells. `node test.js race` runs all against each other and writes `race.json`. `node evolve.js` searches better numbers for the simple cell and stops at a plateau.
+
+Free limits (read on 2026-12-30). GitHub Actions: 6 hours a job, only work for this project, a schedule stops after 60 quiet days (the last step switches it on again). Files: 100 MB each, a repository should stay under 1 GB, therefore 400 MB of facts and only one commit on the branch `memory`. Cloudflare: 100,000 requests a day, 10 ms of work each; D1: 100,000 rows written and 5 million read a day. Over a limit nothing costs money: the page then answers from the cells alone.

@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v5
         with: {node-version: 22}
       - name: Fetch the memory
-        run: git clone -q --depth 1 --branch memory "https://github.com/$GITHUB_REPOSITORY" mem || { git ls-remote --exit-code origin memory && exit 1; mkdir mem; }
+        run: git clone -q --depth 1 --branch memory "https://github.com/$GITHUB_REPOSITORY" mem || { rm -rf mem; code=0; git ls-remote --exit-code origin refs/heads/memory || code=$?; [ $code = 2 ] || exit 1; mkdir mem; }      # begin empty only when GitHub says for sure that there is no memory yet
       - name: Begin again
         if: inputs.fresh
         run: rm -rf mem/m mem/state.json

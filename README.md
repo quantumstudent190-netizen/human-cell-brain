@@ -35,22 +35,22 @@ The tests repeat what was found in people, in a very small form. The strength of
 ## Its big memory
 Cells can keep about 400 answers. People do not keep everything in mind either, so it got a **long-term memory** beside the cells.
 
-1. A robot reads Wikipedia four times a day, on GitHub, without anybody's PC. It takes the ready-made weekly files, so no server is asked page by page.
+1. A robot reads Wikipedia four times a day, on GitHub, without anybody's PC. It takes the ready-made weekly files, so no server is asked page by page, and it keeps to `robots.txt`.
 2. It keeps the first sentences of each page as a fact, with its source. The facts lie in the branch [`memory`](../../tree/memory).
 3. Before it saves, the memory must pass an exam: 400 facts asked in other words, and 100 made-up names it must not know. Worse than before = nothing is saved.
 4. You ask something: the fact is looked up, the cells learn it at once, and the cells answer.
 5. The memory has room for 400 MB. When it is full, pages that hardly anybody reads are forgotten first.
 
-It looks facts up by the words of the title. It does not understand them, and it cannot put two facts together.
+It reads the beginnings of Wikipedia pages only, not the whole internet. It looks facts up by the words of the title. It does not understand them, and it cannot put two facts together.
 
 ## One shared mind
 Only when a visitor switches it on:
 
-- **Lessons** go to everybody once two different people taught the same.
-- **Praise and scolding** make a fact stronger or weaker in the memory.
-- **Topics it did not know** are kept when the robot meets them, also when few people read them.
+- **Lessons** go to everybody once the same one came from three different internet connections, and only where the encyclopedia knows nothing. They are marked "A visitor".
+- **Praise and scolding** from three connections make a fact stronger or weaker. Scolding cannot delete one.
+- **Topics it did not know**, asked for by two, are kept when the robot meets them, also when few people read them.
 
-Links, addresses, long numbers and dirty words are refused. The talk itself is never sent. To tell people apart it keeps one scrambled number, no address. The robot takes all of it in on its next trip.
+Links, addresses, long numbers, likely names and a list of bad words are refused. No filter is perfect: a program does not understand malice. The talk itself is never sent, and neither is what you read to it. To tell people apart it keeps one scrambled number and the day, for a year, no address. The robot takes all of it in on its next trip.
 
 ## Can it learn anything?
 It can be put on any task with numbers in, a choice out, and "right" or "wrong". One setting for all, 500 tries each, 3,000 cells:
@@ -59,8 +59,8 @@ It can be put on any task with numbers in, a choice out, and "right" or "wrong".
 |---|---|---|
 | Is the number of ons among three switches odd | 100% | 50% |
 | Which of two amounts is bigger | 100% | 50% |
-| Which way does a point lie | 97% | 25% |
-| Read a digit from 0 to 5 with 10% wrong dots | 98% | 16% |
+| Which way does a point lie | 98% | 25% |
+| Read a digit from 0 to 5 with 10% wrong dots | 99% | 16% |
 | Remember what it saw one step ago (with short memory on) | 100% | 33% |
 | Add two numbers whose sum it was never told | **0%** | 11% |
 
