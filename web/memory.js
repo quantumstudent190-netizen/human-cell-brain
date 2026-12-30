@@ -14,11 +14,11 @@ const sentences=t=>(String(t).replace(/\s+/g," ").match(/.+?(?<!\b(?:Dr|Mr|Mrs|M
 class Library{
   constructor(get){this.get=get;this.kept=new Map}
   async shard(k){if(!this.kept.has(k)){const p=this.get(k);this.kept.set(k,p);p.catch(()=>this.kept.delete(k));if(this.kept.size>64)this.kept.delete(this.kept.keys().next().value)}return(await this.kept.get(k))||[]}
-  async find(text,again=true){const q=topic(text).slice(0,12),has=new Set(q);if(!q.length)return null;const lists=await Promise.all([...new Set(q.map(shardOf))].map(k=>this.shard(k))),found=[];
+  async find(text,again=true){const q=topic(text).slice(0,12),has=new Set(q);if(!q.length)return null;const got=await Promise.allSettled([...new Set(q.map(shardOf))].map(k=>this.shard(k))),lists=got.filter(g=>g.status==="fulfilled").map(g=>g.value),found=[];
     for(const f of lists.flat()){const t=topic(plain(f[0]));if(!t.length||!t.every(w=>has.has(w)))continue;const named=topic(f[0]).filter(w=>!t.includes(w)),whole=named.length&&named.every(w=>has.has(w)),mine=whole?[...t,...named]:t,other=f[1][0]==="=",rest=q.filter(w=>!mine.includes(w)),body=new Set(topic(f[1])),hit=rest.filter(w=>body.has(w)).length;
       found.push({v:100*mine.length+(!other&&mine.includes(q.at(-1))?40:0)+20*hit-(named.length&&!whole?10:0)-(f[2]==="v"?5:0)+(f[2]==="s"?3:0)+(f[3]||0)/2-(other?4:0),title:f[0],text:f[1],from:f[2],rest})}
     found.sort((a,b)=>b.v-a.v);let best=null;for(const c of found.slice(0,8)){if(c.text[0]!=="="){best=c;break}if(!again)continue;const to=c.text.slice(1),f=await this.find(to+" "+c.rest.join(" "),false);if(f&&f.title===to)return f}      // another name whose page was forgotten leads nowhere: the next one
-    if(!best)return null;const all=sentences(best.text);best.say=all[0]||best.text;if(best.rest.length&&all.length>1){const n=all.map(s=>{const b=new Set(topic(s));return best.rest.filter(w=>b.has(w)).length}),m=Math.max(...n);if(m)best.say=all[n.indexOf(m)]}
+    if(!best){if(lists.length<got.length)throw Error("a part of the memory did not answer");return null}const all=sentences(best.text);best.say=all[0]||best.text;if(best.rest.length&&all.length>1){const n=all.map(s=>{const b=new Set(topic(s));return best.rest.filter(w=>b.has(w)).length}),m=Math.max(...n);if(m)best.say=all[n.indexOf(m)]}
     const s=SOURCES[best.from]||SOURCES.v;best.source=s.name;best.link=s.page?s.page+encodeURIComponent(best.title.replaceAll(" ","_")):"";return best}}
 // facts into files: {shard: [facts]}. the same title from the same source is replaced, not doubled
 const store=(shards,f)=>{for(const k of placesOf(f[0])){const l=shards[k]||(shards[k]=[]),i=l.findIndex(x=>x[0]===f[0]&&x[2]===f[2]);if(i<0)l.push(f);else l[i]=f}};

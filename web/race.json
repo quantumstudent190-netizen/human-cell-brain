@@ -2,18 +2,22 @@
  {
   "task": "SPEED: milliseconds for one living second, 10000 cells",
   "human": [
-   1388.9,
-   232.1
+   970.1,
+   28
   ],
   "simple": [
-   65.5,
-   13.9
+   50.8,
+   2.5
+  ],
+  "early": [
+   37.5,
+   1.4
   ],
   "evolved": [
-   39.7,
-   0.8
+   37.1,
+   1.3
   ],
-  "best": "evolved"
+  "best": "evolved and early"
  },
  {
   "task": "3000 cells: three different switches: is the number of ons odd",
@@ -22,6 +26,10 @@
    1.3
   ],
   "simple": [
+   100,
+   0
+  ],
+  "early": [
    100,
    0
   ],
@@ -41,11 +49,15 @@
    100,
    0
   ],
-  "evolved": [
+  "early": [
    100,
    0
   ],
-  "best": "evolved and simple"
+  "evolved": [
+   99.8,
+   0.5
+  ],
+  "best": "simple and early and evolved"
  },
  {
   "task": "3000 cells: which way does a point lie (4 ways)",
@@ -57,9 +69,13 @@
    97.3,
    1.2
   ],
-  "evolved": [
+  "early": [
    95.3,
    1.2
+  ],
+  "evolved": [
+   95.8,
+   0.7
   ],
   "best": "simple"
  },
@@ -73,9 +89,13 @@
    99.4,
    0.8
   ],
-  "evolved": [
+  "early": [
    99.2,
    0.7
+  ],
+  "evolved": [
+   98.4,
+   1
   ],
   "best": "even"
  },
@@ -89,9 +109,13 @@
    0,
    0
   ],
-  "evolved": [
+  "early": [
    0,
    0
+  ],
+  "evolved": [
+   1.1,
+   2.7
   ],
   "best": "even"
  },
@@ -102,6 +126,10 @@
    1.8
   ],
   "simple": [
+   100,
+   0
+  ],
+  "early": [
    100,
    0
   ],
@@ -121,11 +149,15 @@
    100,
    0
   ],
+  "early": [
+   100,
+   0
+  ],
   "evolved": [
    100,
    0
   ],
-  "best": "simple and evolved"
+  "best": "simple and early and evolved"
  },
  {
   "task": "10000 cells: talk, give the taught answer while awake",
@@ -137,75 +169,135 @@
    74,
    2
   ],
-  "evolved": [
+  "early": [
    88.1,
    1.9
   ],
-  "best": "human"
+  "evolved": [
+   97.4,
+   1
+  ],
+  "best": "evolved"
  },
  {
   "task": "same time: talk",
   "human": [
-   63.5,
-   2.4
+   56.4,
+   2.6
   ],
   "simple": [
    72.8,
    3.1
   ],
+  "early": [
+   89.4,
+   1.6
+  ],
   "evolved": [
-   88.8,
-   0.8
+   98.1,
+   0
   ],
   "best": "evolved"
+ },
+ {
+  "task": "same time: talk, the question in other words",
+  "human": [
+   35.6,
+   2.4
+  ],
+  "simple": [
+   19.2,
+   4.4
+  ],
+  "early": [
+   61.2,
+   5.4
+  ],
+  "evolved": [
+   33.3,
+   3.1
+  ],
+  "best": "early"
  },
  {
   "task": "same time: keep 100 patterns",
   "human": [
    42.2,
-   5.3
+   4.4
   ],
   "simple": [
    95.8,
    1.2
   ],
+  "early": [
+   98.7,
+   1.5
+  ],
   "evolved": [
-   99.7,
-   0.5
+   100,
+   0
+  ],
+  "best": "evolved and early"
+ },
+ {
+  "task": "same time: keep 400 patterns",
+  "human": [
+   17.6,
+   1.9
+  ],
+  "simple": [
+   46.2,
+   2.5
+  ],
+  "early": [
+   74,
+   2.8
+  ],
+  "evolved": [
+   97.7,
+   1
   ],
   "best": "evolved"
  },
  {
   "task": "same time: which way does a point lie (4 ways)",
   "human": [
-   87.6,
-   3.5
+   90.4,
+   2.9
   ],
   "simple": [
    97.8,
    0.8
   ],
-  "evolved": [
-   96.2,
-   0.9
+  "early": [
+   97,
+   1.1
   ],
-  "best": "simple"
+  "evolved": [
+   97.8,
+   1.2
+  ],
+  "best": "evolved and simple and early"
  },
  {
   "task": "same time: read a digit 0 to 5 drawn with 10% wrong dots",
   "human": [
-   97.2,
-   0.7
+   96.1,
+   2.4
   ],
   "simple": [
    99,
    0.6
   ],
-  "evolved": [
-   98.9,
-   1.2
+  "early": [
+   99.1,
+   0.3
   ],
-  "best": "simple and evolved"
+  "evolved": [
+   98.7,
+   0.4
+  ],
+  "best": "early and simple and evolved"
  },
  {
   "task": "little time: talk",
@@ -213,9 +305,13 @@
    83,
    2.2
   ],
-  "evolved": [
-   87.8,
+  "early": [
+   89.1,
    2
+  ],
+  "evolved": [
+   97.4,
+   1
   ],
   "best": "evolved"
  },
@@ -225,9 +321,13 @@
    58.2,
    6.1
   ],
+  "early": [
+   98,
+   1.3
+  ],
   "evolved": [
-   98.3,
-   1.2
+   100,
+   0
   ],
   "best": "evolved"
  },
@@ -237,9 +337,13 @@
    96.6,
    1.9
   ],
+  "early": [
+   96.4,
+   1.3
+  ],
   "evolved": [
-   95.2,
-   1.5
+   95.8,
+   2.3
   ],
   "best": "even"
  },
@@ -249,9 +353,13 @@
    99.3,
    0.4
   ],
+  "early": [
+   98.4,
+   1
+  ],
   "evolved": [
-   98.3,
-   1.6
+   98.6,
+   0.9
   ],
   "best": "even"
  }
