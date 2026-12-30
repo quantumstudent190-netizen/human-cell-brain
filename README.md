@@ -1,5 +1,5 @@
 # Human Cell Brain
-A small brain to talk to, wired after the human one. It thinks with fast evolved cells, or with detailed models of real human brain cells: you pick. It runs in your browser, on your own computer.
+A small brain to talk to, wired after the human one. It thinks with fast evolved cells, or with detailed models of real human brain cells: you pick. The brain runs in your browser, on your own computer. Its big memory is on the net and grows every day.
 
 **Try it:** https://human-cell-brain.ablit.workers.dev
 
@@ -25,12 +25,32 @@ Talk to it, praise or scold it, teach it answers, read to it, give it candy, let
 | Sleep | plays its lessons again | `sleep` |
 | Forgetting and spaced practice | links fade over days. Four lessons on four days last longer than four at once (Cepeda 2006) | `spacing` |
 | Trying to remember | finding an answer by itself makes it last (Roediger and Karpicke 2006) | `recall` |
-| Watching others | learns from what happens to somebody else (Bandura 1965). In the code only | `watch` |
+| Watching others | learns from what happens to somebody else (Bandura 1965) | `watch`, `talk` |
 | Getting used to things | the same noise frightens less and less (Thompson and Spencer 1966) | `used` |
 | Listening | learns which word follows which (Saffran 1996), then makes its own sentences | `listen` |
 | Asking | asks what a new word means and keeps the answer (curiosity, Gruber 2014). It takes whatever you say next; scold it and it forgets that again | `asks` |
 
 The tests repeat what was found in people, in a very small form. The strength of each effect is my choice, not measured in humans. The listening part is a second small brain of 3,000 cells.
+
+## Its big memory
+Cells can keep about 400 answers. People do not keep everything in mind either, so it got a **long-term memory** beside the cells.
+
+1. A robot reads Wikipedia four times a day, on GitHub, without anybody's PC. It takes the ready-made weekly files, so no server is asked page by page.
+2. It keeps the first sentences of each page as a fact, with its source. The facts lie in the branch [`memory`](../../tree/memory).
+3. Before it saves, the memory must pass an exam: 400 facts asked in other words, and 100 made-up names it must not know. Worse than before = nothing is saved.
+4. You ask something: the fact is looked up, the cells learn it at once, and the cells answer.
+5. The memory has room for 400 MB. When it is full, pages that hardly anybody reads are forgotten first.
+
+It looks facts up by the words of the title. It does not understand them, and it cannot put two facts together.
+
+## One shared mind
+Only when a visitor switches it on:
+
+- **Lessons** go to everybody once two different people taught the same.
+- **Praise and scolding** make a fact stronger or weaker in the memory.
+- **Topics it did not know** are kept when the robot meets them, also when few people read them.
+
+Links, addresses, long numbers and dirty words are refused. The talk itself is never sent. To tell people apart it keeps one scrambled number, no address. The robot takes all of it in on its next trip.
 
 ## Can it learn anything?
 It can be put on any task with numbers in, a choice out, and "right" or "wrong". One setting for all, 500 tries each, 3,000 cells:
@@ -99,6 +119,8 @@ The cell data belongs to the Allen Institute and may not be used commercially wi
 ## Sources
 - Allen Cell Types Database, Allen Institute for Brain Science, 2015, https://celltypes.brain-map.org
 - T. C. Potjans, M. Diesmann, "The cell-type specific cortical microcircuit", Cerebral Cortex, 2014
+- Facts of the big memory: the authors of [Wikipedia](https://en.wikipedia.org) and [Simple English Wikipedia](https://simple.wikipedia.org), CC BY-SA 4.0. That branch has its own license
+- List of dirty words: Shutterstock, CC BY 4.0, https://github.com/LDNOOBW
 - The sources of the 42 inborn likes and fears stand beside each one in `web/data.js`
 
 Made by [Lemwright](https://lemwright.pages.dev).

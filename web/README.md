@@ -1,8 +1,8 @@
 # A small brain to talk to
-Live: https://human-cell-brain.ablit.workers.dev (one file, runs on the visitor's computer, sends nothing).
+Live: https://human-cell-brain.ablit.workers.dev (the brain is one file and runs on the visitor's computer; it fetches facts from `/memory/`, and sends something only after the visitor switched sharing on).
 
 - Build: `python build.py` (needs zig). Publish: `npx wrangler deploy` (Worker `human-cell-brain`, folder `dist`; `dist/_headers` holds the safety rules).
-- Test: `node test.js` or one of `bucket worker cell wiring links tasks spacing recall watch used listen asks choice maze pole fear block sleep eyes body talk speed`. `pole` and `talk` take minutes.
+- Test: `node test.js` or one of `bucket worker cell wiring links tasks spacing recall watch used listen asks memory choice maze pole fear block sleep eyes body talk speed`. `pole` and `talk` take minutes.
 - `human.js` is made by `../neuron/export.py`, `cell_truth.json` by `../neuron/truth.py`.
 
 | File | What |
@@ -12,6 +12,9 @@ Live: https://human-cell-brain.ablit.workers.dev (one file, runs on the visitor'
 | talk.js | words, first lessons, places of the dots, the worker |
 | data.js | 42 inborn likes and fears with sources |
 | page.html | the page |
+| memory.js | the long-term memory: finding facts, files by word |
+| read.mjs | the robot, started by `.github/workflows/read.yml`; `node test_read.mjs` tests it and the server |
+| server.js, schema.sql, badwords.js | hands out the memory, takes what visitors share (Cloudflare Worker and D1) |
 
 True limits: 12 cell models for all cells; cells outside the cortex are stand-ins. What is taught, praised or scolded in talk grows as learned links between cells (up to 128 for each of up to 4,096 cells) and is gone when they are cut. Fear, moods and long games use a layer on top. The first wiring does not change. 32 of 43 fetched cells were usable, 11 more need another sodium gate.
 Cell data: Allen Institute, no commercial use without their permission.
