@@ -3,6 +3,8 @@ name: read
 on:
   schedule: [{cron: "23 1,7,13,19 * * *"}]
   workflow_dispatch:
+    inputs:
+      fresh: {description: "forget everything and begin again", type: boolean, default: false}
 permissions: {contents: write, actions: write}
 concurrency: {group: read, cancel-in-progress: false}
 jobs:
@@ -10,13 +12,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: {node-version: 22}
       - name: Fetch the memory
         run: git clone -q --depth 1 --branch memory "https://github.com/$GITHUB_REPOSITORY" mem || { git ls-remote --exit-code origin memory && exit 1; mkdir mem; }
-      - name: Read one book and pass the exam
-        run: node --max-old-space-size=12000 web/read.mjs mem 1
+      - name: Begin again
+        if: inputs.fresh
+        run: rm -rf mem/m mem/state.json
+      - name: Read three books and pass the exam
+        run: node --max-old-space-size=12000 web/read.mjs mem 3
       - name: Save, as one new state without the old ones
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
