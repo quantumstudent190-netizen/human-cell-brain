@@ -12,7 +12,7 @@ typedef unsigned U; typedef unsigned char B; typedef v128_t V;
 typedef struct { float c[2], g0, vofs, ena, ek, eh, camin, cadec[2], cagain, zdec[2], tree[2], rheo, pad[3]; float g[12]; float p0[M], r[2][M], in1[M], in2[M]; } Kind;
 typedef struct { float u, ca, y0, y1; float x[16]; float m[M]; } Cell;               /* 128 bytes */
 typedef struct { Cell *cell; const Kind *kind; const float *tab[2], *eca, *sk; const B *which, *calm, *pop; B *glow; unsigned short *count; int *fired; const int *start;
-  float *near, *far, *stop, *I; const float *W; signed char *hold; const B *wire; const int *slot, *to; const float *gain; float *slow, *u; const float *leak, *rest; } A;
+  float *near, *far, *stop, *I; const float *W; signed char *hold; const B *wire; const int *slot, *to; const float *gain; float *slow, *u; const float *leak, *rest, *gene; float *worn; } A;
 #define P 128      /* learned links one cell can have */
 static inline U hash(U a,U c){U h=((a^0x9E3779B9u)*0x85EBCA6Bu)^((c+0x7F4A7C15u)*0xC2B2AE35u);h^=h>>15;h*=0x2C1B3C6Du;h^=h>>12;h*=0x297A2D39u;return h^h>>15;}
 #define L wasm_v128_load
@@ -37,14 +37,14 @@ static inline float step(const A*a,Cell*c,const Kind*k,int s,float I,float d1,fl
   float goal=k->camin-k->cagain*ica; cp=goal+(c->ca-goal)*k->cadec[s]; c->ca=cp=cp>1e-6f?cp:1e-6f; cp*=1e6f; cp=cp<8190?cp:8190; ci=(int)cp; float zi=a->sk[ci]+(cp-ci)*(a->sk[ci+1]-a->sk[ci]); c->x[15]=zi+(z-zi)*k->zdec[s];
   c->u=v; return v; }
 /* THE SIMPLE CELL, for comparison: a leaky bucket. It fills with the push (1 = just enough to fire), leaks with the time of its human twin,
-   fires when full, rests 3 ms. Same links, same receivers, same pushes. Four cells at once, 1 ms steps, exact for a steady push */
-static int bucket(const A*a,int n,float dn,float ds){ int k=0; const V z=ALL(0),one=ALL(1),eps=ALL(1e-12f);
+   fires when full, rests, and each firing lifts its rim a little for a while (it gets worn). Same links, same receivers, same pushes. Four cells at once, 1 ms steps, exact for a steady push */
+static int bucket(const A*a,int n,float dn,float ds){ int k=0; const V z=ALL(0),one=ALL(1),eps=ALL(1e-12f),floor=ALL(a->gene[1]),up=ALL(a->gene[2]),heal=ALL(a->gene[3]),fade=ALL(a->gene[4]),after=ALL(-100-a->gene[0]);
   for(int i=0;i<n;i+=4){ V u=L(a->u+i),r=L(a->rest+i),v0=ADD(r,MUL(u,SUB(ALL(-50),r))); v0=wasm_f32x4_pmin(v0,z); V pull=MUL(v0,ALL(-1/80.f)),down=MUL(ADD(v0,ALL(80)),ALL(.05f));
     V e1=wasm_f32x4_pmin(L(a->near+i),ALL(3)),e2=wasm_f32x4_pmin(L(a->far+i),ALL(3)),e3=wasm_f32x4_pmin(L(a->stop+i),ALL(6)),sl=wasm_f32x4_pmax(wasm_f32x4_pmin(L(a->slow+i),ALL(5)),ALL(-5));
     V I=ADD(L(a->I+i),ADD(MUL(ADD(e1,e2),pull),SUB(MUL(sl,wasm_v128_bitselect(pull,down,wasm_f32x4_gt(sl,z))),MUL(e3,down))));
-    V rests=wasm_f32x4_lt(u,ALL(-50)),w=ADD(u,one),next=ADD(I,MUL(SUB(u,I),L(a->leak+i))); next=wasm_f32x4_pmax(next,ALL(-1)); w=wasm_v128_bitselect(z,w,wasm_f32x4_ge(w,ALL(-100))); next=wasm_v128_bitselect(w,next,rests);
-    V f=wasm_f32x4_ge(next,one); S(a->u+i,wasm_v128_bitselect(ALL(-103),next,f)); int m=wasm_i32x4_bitmask(f);
-    S(a->near+i,ADD(MUL(e1,ALL(dn)),eps)); S(a->far+i,ADD(MUL(e2,ALL(dn)),eps)); S(a->stop+i,ADD(MUL(e3,ALL(ds)),eps)); S(a->slow+i,ADD(MUL(sl,ALL(.98f)),eps));
+    V rests=wasm_f32x4_lt(u,ALL(-50)),w=ADD(u,one),next=ADD(I,MUL(SUB(u,I),L(a->leak+i))); next=wasm_f32x4_pmax(next,floor); w=wasm_v128_bitselect(z,w,wasm_f32x4_ge(w,ALL(-100))); next=wasm_v128_bitselect(w,next,rests);
+    V worn=MUL(L(a->worn+i),heal),f=wasm_f32x4_ge(next,ADD(one,worn)); S(a->worn+i,ADD(ADD(worn,wasm_v128_and(f,up)),eps)); S(a->u+i,wasm_v128_bitselect(after,next,f)); int m=wasm_i32x4_bitmask(f);
+    S(a->near+i,ADD(MUL(e1,ALL(dn)),eps)); S(a->far+i,ADD(MUL(e2,ALL(dn)),eps)); S(a->stop+i,ADD(MUL(e3,ALL(ds)),eps)); S(a->slow+i,ADD(MUL(sl,fade),eps));
     while(m){ int b=__builtin_ctz(m); m&=m-1; if(i+b<n) a->fired[k++]=i+b; } }
   return k; }
 /* ms living milliseconds; links act once a millisecond, as real ones need at least that long. returns firings */

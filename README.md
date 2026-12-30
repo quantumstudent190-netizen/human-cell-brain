@@ -1,52 +1,86 @@
 # Human Cell Brain
-A small brain made with detailed models of real human brain cells. It runs in your browser, on your own computer.
+A small brain to talk to, wired after the human one. It thinks with fast evolved cells, or with detailed models of real human brain cells: you pick. It runs in your browser, on your own computer.
 
 **Try it:** https://human-cell-brain.ablit.workers.dev
 
-Talk to it, praise or scold it, teach it answers, give it candy, let it sleep. Every dot is one cell. You choose how many.
+Talk to it, praise or scold it, teach it answers, read to it, give it candy, let it sleep. Every dot is one cell. You choose how many.
 
 ## What is real and what is not
 | | |
 |---|---|
-| Real | 12 models fitted to living human cortex cells (Allen Institute): ten kinds of gates, calcium, the whole branch tree. Alone they fire within about 13 to 34% of the real cells |
+| Real, when you pick human cells | 12 models fitted to living human cortex cells (Allen Institute): ten kinds of gates, calcium, the whole branch tree. Alone they fire within about 13 to 34% of the real cells |
 | From animals | who links to whom between the six layers of the cortex |
 | My estimates | links between brain areas, link strength, how strongly the body steers it |
 | Stand-ins | cells outside the cortex are cortex cells |
 | Not real | it does not understand language, it does not think like a person, it is not alive |
-| It learns in its links | What you teach it grows as links from the cells that fire to a team of answer cells. Those get no push from outside. Cut the learned links and the lessons are gone: from 48 right answers of 52 (human cells) to none |
+| It learns in its links | What you teach it grows as links from the cells that fire to a team of answer cells. Those get no push from outside. Cut the learned links and the lessons are gone: from 47 right answers of 52 to none |
 | Not in the links | fear, moods and long games use a simpler layer on top. The first wiring between layers and areas stays as it is |
+
+## How it learns
+| Like people | What it does | Test |
+|---|---|---|
+| Reward and punishment | surprise strengthens or weakens an answer | `choice` |
+| Fear | one bad event is enough, calm lessons help slowly | `fear` |
+| Being shown | links grow from the thought to the answer | `links` |
+| Sleep | plays its lessons again | `sleep` |
+| Forgetting and spaced practice | links fade over days. Four lessons on four days last longer than four at once (Cepeda 2006) | `spacing` |
+| Trying to remember | finding an answer by itself makes it last (Roediger and Karpicke 2006) | `recall` |
+| Watching others | learns from what happens to somebody else (Bandura 1965). In the code only | `watch` |
+| Getting used to things | the same noise frightens less and less (Thompson and Spencer 1966) | `used` |
+| Listening | learns which word follows which (Saffran 1996), then makes its own sentences | `listen` |
+| Asking | asks what a new word means and keeps the answer (curiosity, Gruber 2014) | `asks` |
+
+The tests repeat what was found in people, in a very small form. The strength of each effect is my choice, not measured in humans. The listening part is a second small brain of 3,000 cells.
 
 ## Can it learn anything?
 It can be put on any task with numbers in, a choice out, and "right" or "wrong". One setting for all, 500 tries each, 3,000 cells:
 
 | Task | Right | Guessing |
 |---|---|---|
-| Is the number of ons among three switches odd | 99% | 50% |
-| Which of two amounts is bigger | 98% | 50% |
-| Which way does a point lie | 89% | 25% |
-| Read a digit from 0 to 5 with 10% wrong dots | 99% | 16% |
-| Remember what it saw one step ago (with short memory on) | 96% | 33% |
+| Is the number of ons among three switches odd | 100% | 50% |
+| Which of two amounts is bigger | 100% | 50% |
+| Which way does a point lie | 97% | 25% |
+| Read a digit from 0 to 5 with 10% wrong dots | 98% | 16% |
+| Remember what it saw one step ago (with short memory on) | 100% | 33% |
 | Add two numbers whose sum it was never told | **0%** | 11% |
 
 So it learns patterns, not rules it could carry over to new sums. `node test.js tasks` repeats this table.
 
-## Do simple cells beat human cells?
-You can pick either kind on the page. A simple cell is a leaky bucket: it fills, it leaks, it fires when full. Both kinds got the same links, tasks and tries, and each its own best settings: strength of the links, and how far listening quiets the cells around. Six different brains per line, 200 tries where it is praised or scolded:
+## Which cell is best?
+Three kinds were raced. The page offers the human cell and the evolved one.
 
-| Task | Human cells | Simple cells | Clear winner |
-|---|---|---|---|
-| three different switches: is the number of ons odd | 99.2% ± 1.3 | 100% ± 0 | even |
-| which of two amounts is bigger | 98.6% ± 0.8 | 100% ± 0 | simple |
-| which way does a point lie (4 ways) | 92% ± 2.7 | 97.3% ± 1.2 | simple |
-| read a digit 0 to 5 drawn with 10% wrong dots | 98.4% ± 1 | 99.4% ± 0.8 | even |
-| add two numbers from 0 to 4, sums it was never told | 0.4% ± 0.5 | 0% ± 0 | even |
-| remember what it saw one step ago | 98.2% ± 1.8 | 100% ± 0 | even |
-| keep 30 patterns after hearing each once | 92.8% ± 3.3 | 100% ± 0 | simple |
-| talk: give the taught answer while awake | 92.3% ± 3.2 | 74% ± 2 | human |
-| the same talk, but 40000 simple cells against 10000 human ones | 92.3% ± 3.2 | 92.9% ± 3.1 | even |
-| Speed: time for one living second, 10000 cells | 933.2 ms ± 107 | 49.5 ms ± 5.1 | simple |
+- **Human:** the detailed model of a real cell.
+- **Simple:** a leaky bucket. It fills, it leaks, it fires when full.
+- **Evolved (the standard):** the simple cell after 16 generations of evolution in the computer. Children mixed the eleven numbers of their parents, and the better ones lived on. `node evolve.js` repeats it with new luck.
 
-**Simple cells are the better deal.** They are about 20 times faster and as good or a little better at all six single tasks and at keeping patterns. With the same number of cells, human cells are better at talking while awake, but four times as many simple cells draw level and are still faster. Human cells are there because they are close to the real thing, not because they are smarter here.
+What evolution added: each firing now lifts the rim of the bucket a little for a while, so a cell that fires a lot gets tired. Real human cells do that too.
+
+Every line: six different brains the evolution never met. "Same time" gives each kind as many cells as the same computing time pays for. "Little time" is about a fifth of that.
+
+| Task | Human | Simple | Evolved | Best |
+|---|---|---|---|---|
+| Speed: time for one living second, 10000 cells | 2698.6 ms ± 847.1 | 96.2 ms ± 3.8 | 97.6 ms ± 37.1 | simple and evolved |
+| 3000 cells: three different switches: is the number of ons odd | 99.2% ± 1.3 | 100% ± 0 | 100% ± 0 | even |
+| 3000 cells: which of two amounts is bigger | 98.6% ± 0.8 | 100% ± 0 | 100% ± 0 | evolved and simple |
+| 3000 cells: which way does a point lie (4 ways) | 92% ± 2.7 | 97.3% ± 1.2 | 95.3% ± 1.2 | simple |
+| 3000 cells: read a digit 0 to 5 drawn with 10% wrong dots | 98.4% ± 1 | 99.4% ± 0.8 | 99.2% ± 0.7 | even |
+| 3000 cells: add two numbers from 0 to 4, sums it was never told | 0.4% ± 0.5 | 0% ± 0 | 0% ± 0 | even |
+| 3000 cells: remember what it saw one step ago | 98.2% ± 1.8 | 100% ± 0 | 100% ± 0 | even |
+| 3000 cells: keep 30 patterns after hearing each once | 92.8% ± 3.3 | 100% ± 0 | 100% ± 0 | simple and evolved |
+| 10000 cells: talk, give the taught answer while awake | 92.9% ± 2.3 | 74% ± 2 | 88.1% ± 1.9 | human |
+| same time: talk | 63.5% ± 2.4 | 72.8% ± 3.1 | 88.8% ± 0.8 | evolved |
+| same time: keep 100 patterns | 42.2% ± 5.3 | 95.8% ± 1.2 | 99.7% ± 0.5 | evolved |
+| same time: which way does a point lie (4 ways) | 87.6% ± 3.5 | 97.8% ± 0.8 | 96.2% ± 0.9 | simple |
+| same time: read a digit 0 to 5 drawn with 10% wrong dots | 97.2% ± 0.7 | 99% ± 0.6 | 98.9% ± 1.2 | simple and evolved |
+| little time: talk | - | 83% ± 2.2 | 87.8% ± 2 | evolved |
+| little time: keep 100 patterns | - | 58.2% ± 6.1 | 98.3% ± 1.2 | evolved |
+| little time: which way does a point lie (4 ways) | - | 96.6% ± 1.9 | 95.2% ± 1.5 | even |
+| little time: read a digit 0 to 5 drawn with 10% wrong dots | - | 99.3% ± 0.4 | 98.3% ± 1.6 | even |
+
+- **With the same computing time, evolved cells are best at talking and at keeping many patterns**, and about as good at the rest.
+- With the same number of cells, human cells are still a little ahead at talking while awake.
+- The real lessons and the tasks of this table were kept out of the evolution.
+- The speed line was measured while a game ran on the same PC, so its times are high. Measured side by side, 10,000 evolved cells need about 40 ms for one living second, simple ones 53, human ones about 1,000.
 
 `node test.js race` repeats this table.
 
