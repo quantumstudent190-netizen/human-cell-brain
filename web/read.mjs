@@ -3,7 +3,7 @@
 // When the memory is full it does what people do: what is hardly ever used is forgotten first.
 import fs from "fs";import path from "path";import{spawn}from"child_process";import{createInterface}from"readline";import{fileURLToPath}from"url";
 const here=path.dirname(fileURLToPath(import.meta.url)),T={module:{exports:{}}};new Function("module","require","performance",["data","human","engine"].map(f=>fs.readFileSync(`${here}/${f}.js`,"utf8")).join("")+fs.readFileSync(`${here}/talk.js`,"utf8").replace("//MEMORY\n",()=>fs.readFileSync(`${here}/memory.js`,"utf8")))(T.module,undefined,performance);
-export const M=T.module.exports,{sentences,topic,Library,SOURCES,number,keyOf,split,idOf}=M;import{BAD}from"./badwords.js";import{packs,save,open,load}from"./build_mind.mjs";export{open,load};
+export const M=T.module.exports;export const{sentences,topic,Library,SOURCES,number,keyOf,split,idOf}=M;import{BAD}from"./badwords.js";import{packs,save,open,load}from"./build_mind.mjs";export{open,load};
 const ROBOT="HumanCellBrainBot/1.0 (https://human-cell-brain.ablit.workers.dev)",HOME="https://dumps.wikimedia.org/other/cirrus_search_index/",WIKIS=[["simplewiki","s"],["enwiki","e"]];
 export const FULL=650e6,WEB=250e6;      // shortcut: room for 650 MB of encyclopedia and 250 MB of the open web, packed about 600 MB with the index; a git branch gets slow far above that, another store when more is wanted
 const see=async u=>{for(let k=0;;k++){const r=await fetch(u,{headers:{"User-Agent":ROBOT},signal:AbortSignal.timeout(30000)}).catch(e=>({ok:false,status:0}));if(r.ok)return r.text();if([401,403,404,410].includes(r.status)||k===3)throw Error("cannot read "+u+": "+r.status);await new Promise(n=>setTimeout(n,1e4*(k+1)))}};
