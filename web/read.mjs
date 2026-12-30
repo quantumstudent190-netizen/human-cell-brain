@@ -1,8 +1,8 @@
 // node read.mjs FOLDER [FILES] : the robot that reads. Wikipedia puts its whole content out every week as ready files, made for robots. Each trip reads one of them (up to 100,000 pages) and goes on with the next one next time;
 // after the last one it begins again with the newest week, so it also learns what changed. Nobody's server is asked page by page.
 // When the memory is full it does what people do: what is hardly ever used is forgotten first.
-import fs from "fs";import path from "path";import vm from "vm";import{spawn}from"child_process";import{createInterface}from"readline";import{fileURLToPath}from"url";
-const here=path.dirname(fileURLToPath(import.meta.url)),T={module:{exports:{}},console,performance,atob,WebAssembly};vm.createContext(T);vm.runInContext(["data","human","engine"].map(f=>fs.readFileSync(`${here}/${f}.js`,"utf8")).join("")+fs.readFileSync(`${here}/talk.js`,"utf8").replace("//MEMORY\n",()=>fs.readFileSync(`${here}/memory.js`,"utf8")),T);
+import fs from "fs";import path from "path";import{spawn}from"child_process";import{createInterface}from"readline";import{fileURLToPath}from"url";
+const here=path.dirname(fileURLToPath(import.meta.url)),T={module:{exports:{}}};new Function("module","require","performance",["data","human","engine"].map(f=>fs.readFileSync(`${here}/${f}.js`,"utf8")).join("")+fs.readFileSync(`${here}/talk.js`,"utf8").replace("//MEMORY\n",()=>fs.readFileSync(`${here}/memory.js`,"utf8")))(T.module,undefined,performance);
 export const{store,placesOf,sentences,topic,Library,SOURCES}=T.module.exports;
 const ROBOT="HumanCellBrainBot/1.0 (https://human-cell-brain.ablit.workers.dev)",HOME="https://dumps.wikimedia.org/other/cirrus_search_index/",WIKIS=[["simplewiki","s"],["enwiki","e"]];
 export const FULL=400e6;      // shortcut: room for 400 MB of facts, a git branch gets slow far above that; another store when more is wanted

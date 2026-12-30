@@ -10,7 +10,7 @@ const placesOf=title=>{const w=topic(plain(title));return[...new Set((w.length?w
 // is this something to look up? questions about the world, or a bare word. not: questions about the brain itself, and what it was taught word for word
 const curious=(text,known)=>{const w=clean(text),own=new Set("you your yours yourself i me my mine we us our".split(" "));return w.length>0&&w.length<=20&&!known.has(w.join(" "))&&!w.some(x=>own.has(x))&&topic(text).length>0&&(/\?/.test(text)||w.length<=3||/^(what|who|where|when|why|how|which|tell|explain|define|describe|is|are|was|were|do|does|did)$/.test(w[0]))};
 // whole sentences only, never cut in the middle
-const sentences=t=>(String(t).replace(/\s+/g," ").match(/.+?[.!?](?=\s+["'(]?[\p{Lu}\p{N}]|\s*$)/gu)||[]).map(s=>s.trim());
+const sentences=t=>(String(t).replace(/\s+/g," ").match(/.+?(?<!\b(?:Dr|Mr|Mrs|Ms|St|Jr|Sr|vs|Prof|Gen|Lt|Col|Mt|\p{Lu}))[.!?](?=\s+["'(]?[\p{Lu}\p{N}]|\s*$)/gu)||[]).map(s=>s.trim());
 class Library{
   constructor(get){this.get=get;this.kept=new Map}
   async shard(k){if(!this.kept.has(k)){const p=this.get(k);this.kept.set(k,p);p.catch(()=>this.kept.delete(k));if(this.kept.size>64)this.kept.delete(this.kept.keys().next().value)}return(await this.kept.get(k))||[]}
