@@ -1,7 +1,7 @@
 # The robot that reads: four short trips a day. It builds this project's own long-term memory (branch "memory").
 name: read
 on:
-  schedule: [{cron: "23 1,7,13,19 * * *"}]
+  schedule: [{cron: "23 3,9,15,21 * * *"}]
   workflow_dispatch:
     inputs:
       fresh: {description: "forget everything and begin again", type: boolean, default: false}
