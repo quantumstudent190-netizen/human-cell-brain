@@ -70,7 +70,9 @@ class Talker{
   ear(){if(!this.tongue){this.tongue=new Brain({n:3000,cell:"simple",ms:40,seed:this.b.seed+5,senses:128,actions:400,trace:0,grow:3,width:1,active:.05});this.tongue.actions=0;this.lex=[];this.lexId=new Map}return this.tongue}
   before(a,b){const x=F32(128);if(b)x.set(this.vec(b).map(v=>1.6*v));if(a)x.set(this.vec(a).map(v=>.8*v),64);return x}
   tokens(text){return String(text).split(/[.!?;:\n]+/).flatMap(s=>{const w=s.split(/\s+/).reduce((o,_,i,l)=>i%40?o:o.concat(clean(l.slice(i,i+40).join(" "))),[]);return w.length?[...w,"."]:[]})}
-  listen(text){const t=this.ear(),ws=this.tokens(text).slice(0,2000);let a="",b=".",left=0;for(const w of ws){let i=this.lexId.get(w);if(i===undefined){if(this.lex.length>=400){left++;a="";b=w;continue}i=this.lex.length;this.lex.push(w);this.lexId.set(w,i);t.actions=this.lex.length}t.link(t.think(this.before(a,b)),i,1,.35);a=b;b=w}return{words:ws.length,known:this.lex.length,left}}
+  listen(text){const all=this.tokens(text),ws=all.slice(0,2000);this.ear();this.left=all.length-ws.length;this.last2=["","."];return{ws,done:()=>({words:ws.length,known:this.lex.length,left:this.left})}}
+  hear(ws){const t=this.tongue;let[a,b]=this.last2,left=0;for(const w of ws){let i=this.lexId.get(w);if(i===undefined){if(this.lex.length>=400){left++;a="";b=w;continue}i=this.lex.length;this.lex.push(w);this.lexId.set(w,i);t.actions=this.lex.length}t.link(t.think(this.before(a,b)),i,1,.35);a=b;b=w}this.last2=[a,b];this.left+=left}
+  read(text){const l=this.listen(text);this.hear(l.ws);return l.done()}
   next(a,b){const t=this.ear(),m=t.drive(t.think(this.before(a,b),false));return this.lex.map((w,i)=>{let v=0;const q=t.team(i);for(const j of q)v+=m.get(j)||0;return Math.max(0,v/q.length)})}
   ramble(from=""){if(!this.tongue||this.lex.length<8)return"";const out=[];let a="",b=".";if(this.lexId.has(from)){out.push(from);a=".";b=from}for(let k=0;k<12;k++){const v=this.next(a,b),top=Math.max(...v);if(top<.1)break;let s=0;const c=v.map(x=>x>.35*top?(s+=x*x,x*x):0);let u=this.b.rnd()*s,i=0;while(i<c.length-1&&(u-=c[i])>0)i++;const w=this.lex[i];if(w===".")break;out.push(w);a=b;b=w}return out.length>1?out.join(" "):""}
   noise(){const f=this.body.feeling,r=a=>a[this.b.rnd()*a.length|0];return r({scared:["waaah!","eek!","no no!"],hurting:["ow ow ow!","waaah!"],sleepy:["*yawn*","mmm... zzz"],hungry:["waah! *looks at your hands*","mmm? food?"],thirsty:["*smacks lips*"],lonely:["*reaches for you*","mama?"],happy:["hehe!","aaah!","ba ba ba!"],sad:["*sniff*","waah..."],loved:["mmmm.","hehe."],calm:["ba?","da da","ooh?","gu gu","hm?"]}[f])}
@@ -79,9 +81,9 @@ class Talker{
     const b=this.b,body=this.body;if(body.asleep)return{text:"zzz...",kind:"asleep"};body.steer(b);for(const c in cues)body.feel(c,.35);body.lonely=Math.max(0,body.lonely-.05);
     {const l=b.cell==="human"?.08:GENES[b.cell].listen;this.wake({temporal:.6*l,frontal:.4*l,hippocampus:.4})}const x=this.sense(text,cues),p=b.think(x);const val=b.dot(b.value,0,p),fear=Math.max(0,b.danger(p,this.world));body.mood=Math.max(-1,Math.min(1,body.mood+.6*val));body.adrenaline=Math.min(1,body.adrenaline+.8*fear);if(fear>.15)this.boost[7]=1;if(val>.15)this.boost[6]=1;
     let best=[],m=-9;for(let a=0;a<b.actions;a++){const v=b.vote(p,a);if(v>m)m=v;best.push(v)}let a=-1,out,kind;
-    const q=this.asked,asks=/\?/.test(text)||/^(what|who|how|where|when|why|are|do|does|can|is)$/.test(ws[0]||"");this.asked="";
+    this.told=null;const q=this.asked,asks=/\?/.test(text)||/^(what|who|how|where|when|why|are|do|does|can|is)$/.test(ws[0]||"");this.asked="";
     // ASKING. It wants to know a new word; the answer to its own question sticks better (curiosity, Gruber 2014)
-    if(q&&ws.length&&!asks&&!this.known.has(ws.join(" "))){const said=String(text).trim();for(const s of["what is "+q,q]){this.teach(s,said,.9);b.found(b.think(this.sense(s),false),this.phrase(said),4)}this.lastSaid="";out="oh! "+q+": "+said.slice(0,100);kind="thanks"}
+    if(q&&ws.length&&!asks&&!this.known.has(ws.join(" "))){const said=String(text).trim();for(const s of["what is "+q,q]){this.teach(s,said,.9);b.found(b.think(this.sense(s),false),this.phrase(said),4)}this.told=[q,this.phrase(said)];this.lastSaid="";out="oh! "+q+": "+said.slice(0,100);kind="thanks"}
     else if(fear>.25&&m<3){out=this.noise();kind="feeling"}else if(m>.6){const c=best.map(v=>v>m-.5&&v>.5?Math.exp(5*(v-m)):0);let u=b.rnd()*c.reduce((s,v)=>s+v,0);a=0;while(a<c.length-1&&(u-=c[a])>0)a++;while(!c[a])a--;b.found(p,a);this.words[a].use=++this.clock;out=this.fill(this.words[a].t);kind="learned"}
     else{const w=ws.filter(w=>!DULL.has(w));
       if(this.born==="toddler"&&w.length&&b.rnd()<.45){const u=w[b.rnd()*w.length|0];this.asked=u;out="what is "+u+"?";kind="asks"}
@@ -90,7 +92,8 @@ class Talker{
     this.lastP=p;this.last=a;this.lastOut=out;this.lastSaid=a<0?"":out;this.lastAt=body.t||0;return{text:out,kind,sure:Math.round(100*Math.max(0,Math.min(1,m/4))),novel:p.novel}}
   has(c){return INSTINCTS.some(i=>i[0]===c&&i[5]<=this.body.age)}
   // good or bad: reward and punishment for what it said last
-  react(g){const b=this.b;if(!this.lastP)return false;this.body.steer(b);let a=this.last;if(a<0){if(g<0){this.body.feel("angry_face",.6);return true}a=this.phrase(this.lastOut);b.correct(this.lastP,a,.4)}
+  react(g){const b=this.b;if(!this.lastP)return false;if(this.told&&g<0){const[q,i]=this.told;for(const s of["what is "+q,q])b.link(b.think(this.sense(s),false),i,0,1.2/b.plastic,false);this.told=null;this.body.feel("angry_face",.3);return true}      // that was no answer: scolded, it forgets the meaning again
+    this.body.steer(b);let a=this.last;if(a<0){if(g<0){this.body.feel("angry_face",.6);return true}a=this.phrase(this.lastOut);b.correct(this.lastP,a,.4)}
     const e={p:this.lastP,p2:this.lastP,a,raw:g*.8,r:g>0?.8:-.8*b.loss,done:true,fast:1};b.learn(e);b.seen.push(e);if(b.seen.length>5000)b.seen.shift();if(g<0){b.add(b.skill,a,this.lastP,-.35*b.dot(b.skill,a,this.lastP));b.link(this.lastP,a,0,.5,false)}      // every scolding halves the links to that answer, also when it was expected
     this.body.feel(g>0?"praise":"angry_face",.7);this.boost[6]=g>0?1:.2;if(g<0)this.boost[7]=.7;return true}
   // something happens to it; what was said just before gets tied to it (Pavlov)
@@ -121,10 +124,11 @@ if(typeof importScripts==="function"&&typeof document==="undefined"){let T=null,
   let was=0;const tick=()=>{if(T){const now=performance.now(),dt=Math.min(1,(now-was)/1000);was=now;{const min=dt*speed*(T.body.asleep?20:1);T.body.pass(min);T.b.pass(min)}if(T.body.asleep&&T.body.tired<.06){T.body.asleep=false;post({t:"woke"})}
       const ms=Math.max(1,Math.min(40,Math.round(22/cost)));const a=performance.now();T.live(ms);const d=performance.now()-a;cost=cost*.8+.2*d/ms;const g=T.b.cells.glow,o=g.slice();for(let i=0;i<g.length;i++)g[i]=g[i]*.72|0;const f=T.b.cells.total;T.b.cells.total=0;
       post({t:"tick",glow:o,state:T.state(),cost,rate:f/T.b.n/ms*1000},[o.buffer])}if(game)play();timer=setTimeout(tick,game&&!T?16:Math.max(8,50-22))};
+  const wakeUp=()=>{if(T.body.asleep){T.body.asleep=false;post({t:"woke"})}};      // a lesson wakes it
   onmessage=({data:m})=>{try{if(m.t==="bench")post({t:"bench",r:bench("human"),simple:bench("evolved"),inborn:INSTINCTS,regions:REGIONS});
     else if(m.t==="new"){T=null;const a=performance.now();const N=new Talker({n:m.n,fan:m.fan,born:m.born,traits:m.traits,cell:m.cell||"evolved"});const P=places(N.b.cells),start=N.b.cells.start.slice();T=N;if(game)game={...player(N.b.cell),fast:game.fast};was=performance.now();cost=.01;post({t:"ready",n:m.n,cell:N.b.cell,P,start,took:performance.now()-a},[P.buffer]);if(!timer)tick()}
-    else if(!T)return;else if(m.t==="say")post({t:"said",...T.say(m.text)});else if(m.t==="react")post({t:"did",what:"react",g:m.g,ok:T.react(m.g)});else if(m.t==="teach")post({t:"taught",ok:T.teach(m.q,m.a),q:m.q,a:m.a});
-    else if(m.t==="listen"){const r=T.listen(m.text);post({t:"heard",...r,own:T.ramble()})}
+    else if(!T)return;else if(m.t==="say")post({t:"said",...T.say(m.text)});else if(m.t==="react")post({t:"did",what:"react",g:m.g,ok:T.react(m.g)});else if(m.t==="teach"){wakeUp();post({t:"taught",ok:T.teach(m.q,m.a),q:m.q,a:m.a})}
+    else if(m.t==="listen"){wakeUp();const me=T,l=T.listen(m.text);let i=0;const step=()=>{if(T!==me)return;const end=performance.now()+25;while(i<l.ws.length&&performance.now()<end)T.hear(l.ws.slice(i,i+=5));if(i<l.ws.length)setTimeout(step,5);else post({t:"heard",...l.done(),own:T.ramble()})};step()}      // in small bites, so it can talk and blink meanwhile
     else if(m.t==="give"){if(m.cue==="water"){T.drink();post({t:"given",cue:"water",like:.3,reflex:"",feeling:T.body.feeling})}else post({t:"given",cue:m.cue,...T.give(m.cue)})}
     else if(m.t==="look")post({t:"looked",...T.see(m.a,m.z)});else if(m.t==="sleep"){T.sleep(m.on);post({t:"sleep",on:m.on})}
     else if(m.t==="game"){game=m.on?player(m.cell||(T&&T.b.cell)||"evolved"):null}else if(m.t==="fast"&&game)game.fast=m.on}catch(e){post({t:"error",m:String(e&&e.message||e)})}}}

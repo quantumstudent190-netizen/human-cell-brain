@@ -1,4 +1,4 @@
-// A small brain of detailed human cells (human.js), wired in layers, areas and loops like a real one.
+// A small brain of evolved simple cells or detailed human cells (human.js), wired in layers, areas and loops like a real one.
 const REGIONS=[["frontal",.2],["parietal",.14],["temporal",.16],["occipital",.12],["cerebellum",.18],["hippocampus",.05],["striatum",.05],["amygdala",.02],["thalamus",.04],["hypothalamus",.01],["brainstem",.02],["pallidum",.01]];
 // The architecture. Cortex: six layers in every area, layer sizes and who links to whom from Potjans & Diesmann 2014 (counted in animals; no full human count exists).
 // Loops between areas: textbook anatomy; the shares of links are my estimates.
@@ -73,7 +73,7 @@ class Brain{
   firmer(l,effort){const fade=1-Math.pow(.5,(this.now-this.when[l])/(this.forgets*this.firm[l]));this.firm[l]=Math.min(400,this.firm[l]*(1+effort+2*fade));this.when[l]=this.now}
   pass(min){this.now+=min;this.due+=min;if(!this.firm||this.due<10)return;const g=this.cells.gain,q=-Math.LN2*this.due/this.forgets;for(let l=0;l<g.length;l++)if(g[l])g[l]*=Math.exp(q/this.firm[l]);this.due=0;this.age++}
   // TRYING TO REMEMBER. Finding the answer yourself makes its links firmer, but not stronger (testing effect, Roediger & Karpicke 2006)
-  found(p,a,effort=.4){if(!this.firm)return;const t=new Set(this.team(a)),{to}=this.cells;for(const i of p.i)for(let l=i*LINKS,e=l+LINKS;l<e&&to[l]>=0;l++)if(t.has(to[l]))this.firmer(l,effort)}
+  found(p,a,effort=1){if(!this.firm)return;const t=new Set(this.team(a)),{to}=this.cells;for(const i of p.i)for(let l=i*LINKS,e=l+LINKS;l<e&&to[l]>=0;l++)if(t.has(to[l]))this.firmer(l,effort)}
   // WATCHING. Somebody else does a and something happens to them: it learns from that without doing it (Bandura 1965)
   watch(x,a,raw){const p=this.think(x),k=this.plastic;this.plastic*=.7;this.learn({p,p2:p,a,c:this.chances(p),raw,r:raw<0?raw*this.loss:raw,done:true,fast:.7});this.plastic=k}
   heard(p,a){let k=0;const t=this.team(a);for(const j of t)k+=p.out.has(j);return k/t.length}

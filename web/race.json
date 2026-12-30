@@ -2,18 +2,18 @@
  {
   "task": "SPEED: milliseconds for one living second, 10000 cells",
   "human": [
-   2698.6,
-   847.1
+   1388.9,
+   232.1
   ],
   "simple": [
-   96.2,
-   3.8
+   65.5,
+   13.9
   ],
   "evolved": [
-   97.6,
-   37.1
+   39.7,
+   0.8
   ],
-  "best": "simple and evolved"
+  "best": "evolved"
  },
  {
   "task": "3000 cells: three different switches: is the number of ons odd",

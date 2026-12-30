@@ -1,4 +1,4 @@
-# A small brain of human cells
+# A small brain to talk to
 Live: https://human-cell-brain.ablit.workers.dev (one file, runs on the visitor's computer, sends nothing).
 
 - Build: `python build.py` (needs zig). Publish: `npx wrangler deploy` (Worker `human-cell-brain`, folder `dist`; `dist/_headers` holds the safety rules).

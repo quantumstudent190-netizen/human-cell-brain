@@ -28,7 +28,7 @@ Talk to it, praise or scold it, teach it answers, read to it, give it candy, let
 | Watching others | learns from what happens to somebody else (Bandura 1965). In the code only | `watch` |
 | Getting used to things | the same noise frightens less and less (Thompson and Spencer 1966) | `used` |
 | Listening | learns which word follows which (Saffran 1996), then makes its own sentences | `listen` |
-| Asking | asks what a new word means and keeps the answer (curiosity, Gruber 2014) | `asks` |
+| Asking | asks what a new word means and keeps the answer (curiosity, Gruber 2014). It takes whatever you say next; scold it and it forgets that again | `asks` |
 
 The tests repeat what was found in people, in a very small form. The strength of each effect is my choice, not measured in humans. The listening part is a second small brain of 3,000 cells.
 
@@ -59,7 +59,7 @@ Every line: six different brains the evolution never met. "Same time" gives each
 
 | Task | Human | Simple | Evolved | Best |
 |---|---|---|---|---|
-| Speed: time for one living second, 10000 cells | 2698.6 ms ± 847.1 | 96.2 ms ± 3.8 | 97.6 ms ± 37.1 | simple and evolved |
+| Speed: time for one living second, 10000 cells | 1388.9 ms ± 232.1 | 65.5 ms ± 13.9 | 39.7 ms ± 0.8 | evolved |
 | 3000 cells: three different switches: is the number of ons odd | 99.2% ± 1.3 | 100% ± 0 | 100% ± 0 | even |
 | 3000 cells: which of two amounts is bigger | 98.6% ± 0.8 | 100% ± 0 | 100% ± 0 | evolved and simple |
 | 3000 cells: which way does a point lie (4 ways) | 92% ± 2.7 | 97.3% ± 1.2 | 95.3% ± 1.2 | simple |
@@ -79,8 +79,8 @@ Every line: six different brains the evolution never met. "Same time" gives each
 
 - **With the same computing time, evolved cells are best at talking and at keeping many patterns**, and about as good at the rest.
 - With the same number of cells, human cells are still a little ahead at talking while awake.
-- The real lessons and the tasks of this table were kept out of the evolution.
-- The speed line was measured while a game ran on the same PC, so its times are high. Measured side by side, 10,000 evolved cells need about 40 ms for one living second, simple ones 53, human ones about 1,000.
+- The evolution was judged on made-up sentences, patterns to keep and a two-switch riddle, with other seeds. So talking and keeping patterns are the same sort of task it grew up with, only new ones. At the tasks of another sort it brought no gain.
+- Speeds were measured one kind after the other on one PC, the best of several runs. A game ran at the same time, so another PC gives other times.
 
 `node test.js race` repeats this table.
 
