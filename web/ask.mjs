@@ -1,0 +1,1 @@
+import{Library,open}from"./read.mjs";const l=new Library(open(process.env.MEM||"bench/mind"));for(const q of process.argv.slice(2)){const r=await l.read(q,3);console.log("Q",q);for(const x of r)console.log("  ",x.v.toFixed(2),x.cover.toFixed(2),x.title,"|",x.say.slice(0,170))}

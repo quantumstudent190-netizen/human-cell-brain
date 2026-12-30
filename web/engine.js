@@ -32,7 +32,7 @@ const STRENGTH={human:[100,100]};   // strength of all pushing and all calming l
 const F32=n=>new Float32Array(n);
 const bytes=t=>new Float32Array(Uint8Array.from(atob(t),c=>c.charCodeAt(0)).buffer);
 class Cells{
-  constructor(n,fan=50,seed=1,kind="human"){const G0=Object.hasOwn(GENES,kind)?GENES[kind]:null;if(kind!=="human"&&!G0)throw Error("no such cell: "+kind);this.simple=+!!G0;this.soak=G0?.soak||5;this.strength=G0?[G0.push,G0.calm]:STRENGTH.human;this.n=n;this.fan=fan;this.rnd=rng(seed);this.salt=0;this.total=0;this.start=[0];let c=0,all=0;const Z=POPS.length;for(const p of POPS)all+=p[2];
+  constructor(n,fan=50,seed=1,kind="human"){const G0=Object.hasOwn(GENES,kind)?GENES[kind]:null;if(kind!=="human"&&!G0)throw Error("no such cell: "+kind);this.gene=kind;this.simple=+!!G0;this.soak=G0?.soak||5;this.strength=G0?[G0.push,G0.calm]:STRENGTH.human;this.n=n;this.fan=fan;this.rnd=rng(seed);this.salt=0;this.total=0;this.start=[0];let c=0,all=0;const Z=POPS.length;for(const p of POPS)all+=p[2];
     for(let k=0;k<Z;k++){c+=POPS[k][2]/all;this.start.push(Math.max(this.start[k]+1,Math.round(c*n)))}this.start[Z]=n;
     const KW=91,CW=32,KN=HUMAN.n,T=2501*32,mem=new WebAssembly.Memory({initial:Math.ceil((66000+n*((this.simple?16:CW*4)+7+2+4*5)+KN*KW*4+T*8+8192*8+4096+Z*260+1024+n*8+Math.min(n,4096)*LINKS*8+512)/65536),maximum:65536}),m=mem.buffer,ptr=[];
     let at=65536+128;const put=(A,k)=>{at=at+15&~15;ptr.push(at);const a=new A(m,at,k);at+=a.byteLength;return a},f=Float32Array,b=Uint8Array;
@@ -51,9 +51,10 @@ class Cells{
   // wake a share of a region, level 0..1
   level(r,L){const p=(.02+.25*L)*4294967296,I=1.1+1.6*L;this.salt=this.salt+1|0;for(let k=0;k<POPS.length;k++)if(POPS[k][1]===r&&(!POPS[k][3]||POPS[k][0]==="go"||POPS[k][0]==="stop"))for(let i=this.start[k];i<this.start[k+1];i++)this.I[i]=hash(i,this.salt)<p?I:0}
   run(ms){const t=this.wasm(this.ptr,this.n,this.fan,ms,this.rnd()*4294967296|0,this.strength[0]/this.fan,this.strength[1]/this.fan,Math.exp(-1/this.soak),Math.exp(-1/10),Math.ceil(this.n/200),this.simple);this.total+=t;return t}}
+// One brain can have many skills. {cells: those of another Brain}: the new skill lives in the same cells, with its own senses, actions and learned weights; what the other skills learned stays untouched
 class Brain{
-  constructor(o){Object.assign(this,{cell:"evolved",pool:[],n:2000,fan:50,senses:4,actions:2,seed:1,ms:50,active:.1,width:.25*Math.sqrt(o.senses||4),grow:1,trace:.9,ahead:.95,rate:.15,boldness:5,care:2,loss:LOSS,plastic:1,links:"both",replay:300,limit:4096,recall:0,forgets:0},GENES[o.cell||"evolved"]?.active?{active:2*GENES[o.cell||"evolved"].active}:{},o);this.now=0;this.due=0;if(this.recall){this.own=this.senses;this.senses*=2;this.before=F32(this.own);if(!o.width)this.width*=1.4}      // recall: it also feels what it felt one step ago, as cells of the forehead keep firing for a while
-    const c=this.cells=new Cells(this.n,this.fan,this.seed,this.cell);this.size=GENES[this.cell]?.team||TEAM;this.push=this.cell==="human"?PUSH:GENES[this.cell].link;this.most=this.push*1.5;this.rnd=rng(this.seed+7);const id=[];
+  constructor(o){Object.assign(this,{cell:"evolved",pool:[],n:2000,fan:50,senses:4,actions:2,seed:1,ms:50,active:.1,width:.25*Math.sqrt(o.senses||4),grow:1,trace:.9,ahead:.95,rate:.15,boldness:5,care:2,loss:LOSS,plastic:1,links:"both",replay:300,limit:4096,recall:0,forgets:0},o.cells?{links:"off",n:o.cells.n,cell:o.cells.gene}:{},GENES[o.cell||"evolved"]?.active?{active:2*GENES[o.cell||"evolved"].active}:{},o);this.now=0;this.due=0;if(this.recall){this.own=this.senses;this.senses*=2;this.before=F32(this.own);if(!o.width)this.width*=1.4}      // recall: it also feels what it felt one step ago, as cells of the forehead keep firing for a while
+    this.guest=!!o.cells;const c=this.cells=o.cells||new Cells(this.n,this.fan,this.seed,this.cell);this.size=GENES[this.cell]?.team||TEAM;this.push=this.cell==="human"?PUSH:GENES[this.cell].link;this.most=this.push*1.5;this.rnd=rng(this.seed+7);const id=[];
     const wide=this.n<4000&&this.senses>20?POPS.map(p=>p[0]).filter(g=>/^(frontal|parietal|temporal|occipital).*E$/.test(g)):["temporal23E","frontal23E","temporal5E","frontal5E"];for(const g of wide){const k=POPS.findIndex(p=>p[0]===g);for(let i=c.start[k];i<c.start[k+1];i++)id.push(i)}      // thinking is read in the upper and output layers of two areas; a very small brain needs its whole cortex
     if(wide.length>4)this.pool=id.filter((_,i)=>i%10<3);const mine=new Set(this.pool);if(mine.size)for(let i=id.length-1;i>=0;i--)if(mine.has(id[i]))id.splice(i,1);
     this.id=id.length>this.limit?Array.from({length:this.limit},(_,i)=>id[Math.floor(i*id.length/this.limit)]):id;const R=this.R=this.id.length,S=this.senses,A=this.actions;
@@ -62,7 +63,7 @@ class Brain{
     this.seen=[];this.shown=[];this.dopamine=0;this.wait=null;this.age=0;
     // The answer cells: every action has its own team of cells elsewhere in the cortex. They get no push from outside: only learned links can make them fire.
     const own=new Set(this.id);if(!this.pool.length)POPS.forEach((g,k)=>{if(/^(frontal|parietal).*E$/.test(g[0]))for(let i=c.start[k];i<c.start[k+1]&&this.pool.length<4096;i++)if(!own.has(i))this.pool.push(i)});
-    this.id.forEach((i,k)=>{c.slot[i]=k});this.teams=[];if(this.forgets){this.firm=F32(c.gain.length).fill(1);this.when=F32(c.gain.length)}}
+    if(!this.guest)this.id.forEach((i,k)=>{c.slot[i]=k});this.teams=[];if(this.forgets){this.firm=F32(c.gain.length).fill(1);this.when=F32(c.gain.length)}}
   team(a){return this.teams[a]||(this.teams[a]=Array.from({length:this.size},(_,k)=>this.pool[hash(a*this.size+k,this.seed+77+7919*((this.turn||(this.turn={}))[a]||0))%this.pool.length]))}
   // another answer takes this place: it gets a fresh team, so links to the old answer do not lead to the new one
   renew(a){this.team(a);this.turn[a]=(this.turn[a]||0)+1;delete this.teams[a]}
@@ -88,8 +89,8 @@ class Brain{
     if(learn&&known<.8)for(let g=0;g<this.grow&&this.used<R*.9;g++){const i=this.used++;for(let s=0;s<S;s++)centre[i*S+s]=x[s];d[i]=1}      // something new takes free cells
     for(let i=0;i<R;i++)d[i]+=i*2e-7;      // no two are equal, so some always win
     const k=Math.max(4,this.active*R|0),so=Float32Array.from(d).sort(),top=so[R-k-1],mx=so[R-1];
-    for(let i=0;i<R;i++)c.I[id[i]]=d[i]>top?Math.min(3.5,1.1+2.4*(d[i]-top)/(mx-top+1e-6)):0;
-    for(let i=0;i<R;i++)c.count[id[i]]=0;for(const j of this.pool)c.count[j]=0;c.run(ms);const out=new Set;for(const j of this.pool)if(c.count[j])out.add(j);const I=[],f=[];let m=0;for(let i=0;i<R;i++){const y=c.count[id[i]];if(y){I.push(i);f.push(y);m+=y*y}}m=Math.sqrt(m)||1;for(let i=0;i<f.length;i++)f[i]/=m;
+    const before=this.guest?id.map(i=>c.I[i]):null;for(let i=0;i<R;i++)c.I[id[i]]=d[i]>top?Math.min(3.5,1.1+2.4*(d[i]-top)/(mx-top+1e-6)):0;
+    for(let i=0;i<R;i++)c.count[id[i]]=0;for(const j of this.pool)c.count[j]=0;c.run(ms);if(before)for(let i=0;i<R;i++)c.I[id[i]]=before[i];const out=new Set;for(const j of this.pool)if(c.count[j])out.add(j);const I=[],f=[];let m=0;for(let i=0;i<R;i++){const y=c.count[id[i]];if(y){I.push(i);f.push(y);m+=y*y}}m=Math.sqrt(m)||1;for(let i=0;i<f.length;i++)f[i]/=m;
     return{i:I,f,out,novel:1-known}}
   dot(w,a,p){let e=0;const o=a*this.R;for(let k=0;k<p.i.length;k++)e+=w[o+p.i[k]]*p.f[k];return e}
   add(w,a,p,g){const o=a*this.R;for(let k=0;k<p.i.length;k++)w[o+p.i[k]]+=g*p.f[k]}
@@ -99,7 +100,7 @@ class Brain{
   chances(p){const v=[];for(let a=0;a<this.actions;a++)v.push(this.vote(p,a));const m=Math.max(...v);let s=0;for(let a=0;a<v.length;a++)s+=v[a]=Math.exp(Math.max(-50,v[a]-m));return v.map(u=>u/s)}
   act(x,learn=true,best=false){if(this.recall){const y=[...x,...this.before];this.before=Float32Array.from(x);x=y}const p=this.think(x,learn);if(learn)this.finish(p);const c=this.chances(p);let a=0;if(best)a=c.indexOf(Math.max(...c));else{let u=this.rnd();while(a<c.length-1&&(u-=c[a])>0)a++}if(learn)this.last={p,a,c};return a}
   // what the last action brought; a minus number hurts. fast: how quickly this kind of danger is learned
-  feel(raw,done=false,fast=1){if(!this.last)throw Error("feel() comes after act()");const l=this.last;this.last=null;this.wait={...l,raw,r:raw<0?raw*this.loss:raw,done,fast};if(done){this.finish(l.p);if(this.trace){this.ea.fill(0);this.ev.fill(0)}this.cells.reset()}}
+  feel(raw,done=false,fast=1){if(!this.last)throw Error("feel() comes after act()");const l=this.last;this.last=null;this.wait={...l,raw,r:raw<0?raw*this.loss:raw,done,fast};if(done){this.finish(l.p);if(this.trace){this.ea.fill(0);this.ev.fill(0)}if(!this.guest)this.cells.reset()}}
   finish(p2){const e=this.wait;if(!e)return;this.wait=null;e.p2=p2;this.learn(e);this.seen.push(e);if(this.seen.length>5000)this.seen.shift()}
   learn(e){const{R,actions:A,ahead,trace,go,nogo,value}=this,r=this.rate*this.plastic,d=e.r+(e.done?0:ahead*this.dot(value,0,e.p2))-this.dot(value,0,e.p);this.dopamine=d;                 // surprise
     const gain=d>0?r*GAIN_RATE*d:-r*LOSS_RATE*d,w=d>0?go:nogo;

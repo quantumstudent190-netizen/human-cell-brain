@@ -1,34 +1,37 @@
-# The robot that reads: four short trips a day. It builds this project's own long-term memory (branch "memory").
+# The robot that reads: four short trips a day. It builds this project's own long-term memory (branch "mind").
 name: read
 on:
   schedule: [{cron: "23 3,9,15,21 * * *"}]
   workflow_dispatch:
     inputs:
       fresh: {description: "forget everything and begin again", type: boolean, default: false}
+      books: {description: "how many of the weekly files to read", type: string, default: "4"}
 permissions: {contents: write, actions: write}
 concurrency: {group: read, cancel-in-progress: false}
 jobs:
   read:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: {node-version: 22}
       - name: Fetch the memory
-        run: git clone -q --depth 1 --branch memory "https://github.com/$GITHUB_REPOSITORY" mem || { rm -rf mem; code=0; git ls-remote --exit-code origin refs/heads/memory || code=$?; [ $code = 2 ] || exit 1; mkdir mem; }      # begin empty only when GitHub says for sure that there is no memory yet
+        run: git clone -q --depth 1 --branch mind "https://github.com/$GITHUB_REPOSITORY" mem || { rm -rf mem; code=0; git ls-remote --exit-code origin refs/heads/mind || code=$?; [ $code = 2 ] || exit 1; mkdir mem; }      # begin empty only when GitHub says for sure that there is no memory yet
       - name: Begin again
         if: inputs.fresh
-        run: rm -rf mem/m mem/state.json
-      - name: Read three books and pass the exam
-        run: node --max-old-space-size=12000 web/read.mjs mem 3
+        run: rm -rf mem/d mem/w mem/state.json
+      - run: pip install -q pyarrow==22.0.0
+      - name: Read some books and pass the exam
+        env: {BOOKS: "${{ inputs.books || '4' }}"}
+        run: node --max-old-space-size=13000 web/read.mjs mem "$BOOKS"
       - name: Save, as one new state without the old ones
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           cp web/MEMORY.md mem/README.md
-          cd mem && rm -rf .git && git init -q -b memory && git add -A
+          cd mem && rm -rf .git && git init -q -b mind && git add -A
           git -c user.name="reading robot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Read $(date -u +%F\ %H:%M)"
-          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" memory
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" mind
       - name: Stay awake (GitHub stops a schedule after 60 quiet days)
         if: always()
         env: {GH_TOKEN: "${{ github.token }}"}

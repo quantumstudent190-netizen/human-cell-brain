@@ -1,0 +1,13 @@
+// pages -> the files of the library. used by read.mjs
+import{gzipSync,gunzipSync}from"zlib";import fs from"fs";
+export const packs=(M,pages)=>{const{DOCS,idOf,number,hex,stem,split,keyOf,WORDS}=M,enc=new TextEncoder,LIST=1200,shelf=Array.from({length:DOCS},()=>[]),index=new Map;let total=0;const stems=new Map,root=w=>{let s=stems.get(w);if(s===undefined){s=stem(w);if(stems.size<2e6)stems.set(w,s)}return s};
+  for(const p of pages)total+=p[1].length;const mean=total/pages.length/6;
+  for(const p of pages){const id=idOf(p);shelf[id%DOCS].push(p);const tf=new Map,add=(t,n)=>{const w=split(t);for(const x of w){if(x.length>30)continue;const r=root(x);tf.set(r,(tf.get(r)||0)+n)}return w.length},len=add(p[1],1);add(p[0],4);for(const a of p[4]||[])add(a,1);
+    const long=.45*(.4+.6*len/mean)*2.4;for(const[w,n]of tf){const imp=Math.max(1,Math.min(255,Math.round(255*(.94+.06*p[3]/60)*n/(n+long))));let e=index.get(w);if(!e)index.set(w,e=[]);e.push(id*256+imp)}
+    if(p[2]!=="w")for(const k of new Set([p[0],...(p[4]||[])].map(keyOf)))if(k){const imp=Math.max(1,Math.min(255,Math.round(255*((p[3]+(p[2]==="s"?6:0))/66)*(p[0].includes("(")?.93:1))));let e=index.get("="+k);if(!e)index.set("="+k,e=[]);e.push(id*256+imp)}}
+  const bins=Array.from({length:WORDS},()=>[]);for(const[w,l]of index){const b=enc.encode(w);if(b.length>250||(w[0]!=="="&&l.length===1&&/^\d{5,}$/.test(w)))continue;bins[number(w[0]==="="?w.slice(1).split(" ")[0]:w)%WORDS].push([b,l])}
+  return{*files(){for(let i=0;i<DOCS;i++)yield["d/"+hex(i,4),gzipSync(enc.encode(JSON.stringify(shelf[i])),{level:7})];
+    for(let i=0;i<WORDS;i++){let size=0;for(const[b,l]of bins[i]){size+=7+b.length+5*Math.min(LIST,l.length)}const out=new Uint8Array(size),v=new DataView(out.buffer);let o=0;for(const[b,l]of bins[i]){l.sort((a,c)=>c%256-a%256);const n=Math.min(LIST,l.length);out[o++]=b.length;out.set(b,o);o+=b.length;v.setUint32(o,l.length,true);v.setUint16(o+4,n,true);o+=6;for(let k=0;k<n;k++){v.setUint32(o+4*k,Math.floor(l[k]/256),true);out[o+4*n+k]=l[k]%256}o+=5*n}yield["w/"+hex(i,3),gzipSync(out,{level:7})]}}}};
+export const save=(dir,files)=>{for(const f of["d","w"])fs.mkdirSync(`${dir}/${f}`,{recursive:true});let n=0;for(const[k,b]of files){fs.writeFileSync(`${dir}/${k}.gz`,b);n+=b.length}return n};
+export const open=dir=>async k=>{const f=`${dir}/${k}.gz`;return fs.existsSync(f)?new Uint8Array(gunzipSync(fs.readFileSync(f))):null};
+export const load=dir=>{const out=[];if(fs.existsSync(dir+"/d"))for(const f of fs.readdirSync(dir+"/d"))for(const p of JSON.parse(gunzipSync(fs.readFileSync(`${dir}/d/${f}`))))out.push(p);return out};

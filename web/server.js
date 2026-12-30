@@ -1,8 +1,8 @@
-// The brain's memory and the shared mind. GET /memory/*: files the robot wrote to the branch "memory" on GitHub, passed on and kept for a while.
+// The brain's memory and the shared mind. GET /memory/*: files the robot wrote to the branch "mind" on GitHub, passed on and kept for a while.
 // POST /share: what a visitor who agreed gives to everybody: a lesson, praise or scolding for a fact, a topic it did not know. GET /memory/shared.json: what the robot takes from it.
 // Kept about a visitor: one scrambled number, so that different people can confirm a lesson, and the day; after a year it is deleted. No address, no name, no conversation.
 import{BAD}from"./badwords.js";
-const FROM="https://raw.githubusercontent.com/quantumstudent190-netizen/human-cell-brain/memory/",MINE=40,ALL=20000,AGREE=3,DAY=864e5;
+const FROM="https://raw.githubusercontent.com/quantumstudent190-netizen/human-cell-brain/mind/",MINE=40,ALL=20000,AGREE=3,DAY=864e5;
 const json=(o,status=200,keep=0)=>new Response(JSON.stringify(o),{status,headers:{"content-type":"application/json; charset=utf-8","x-content-type-options":"nosniff","cache-control":keep?`public, max-age=${keep}`:"no-store"}});
 const norm=t=>t.toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
 const bad=new Set(BAD.filter(w=>!w.includes(" "))),worse=BAD.filter(w=>w.includes(" "));
@@ -27,5 +27,5 @@ export async function shared(db){const all=async(s,...b)=>(await db.prepare(s).b
 export default{async fetch(q,env){const p=new URL(q.url).pathname;try{
   if(p==="/share")return q.method!=="POST"?json({ok:false},405):new URL(q.url).origin!==q.headers.get("origin")?json({ok:false,why:"from another page"},403):await share(q,env.DB);
   if(q.method!=="GET")return new Response("only GET",{status:405});if(p==="/memory/shared.json")return json(JSON.parse(await snapshot(env.DB)),200,300);
-  const m=p.match(/^\/memory\/(state|[0-9a-f]{3})\.json$/);if(!m)return new Response("not found",{status:404});const keep=m[1]==="state"?600:21600,file=FROM+(m[1]==="state"?"state":"m/"+m[1])+".json",go=u=>fetch(u,{cf:{cacheEverything:true,cacheTtlByStatus:{"200-299":keep,"300-599":0}}});let r=await go(file);if(!r.ok)r=await go(file+"?again="+Math.floor(Date.now()/6e4));      // every file exists; GitHub sometimes says no for a moment
-  return new Response(r.ok?r.body:"[]",{status:r.ok?200:503,headers:{"content-type":"application/json; charset=utf-8","x-content-type-options":"nosniff","cache-control":r.ok?`public, max-age=${keep}`:"no-store"}})}catch(e){return json({ok:false,why:"not now"},503)}}};
+  const m=p.match(/^\/memory\/(state\.json|lessons\.json|d\/[0-3][0-9a-f]{3}\.gz|w\/[0-9a-f]{3}\.gz)$/);if(!m)return new Response("not found",{status:404});const keep=m[1]==="state.json"?600:21600,file=FROM+m[1],go=u=>fetch(u,{cf:{cacheEverything:true,cacheTtlByStatus:{"200-299":keep,"300-599":0}}});let r=await go(file);if(!r.ok)r=await go(file+"?again="+Math.floor(Date.now()/6e4));      // every file exists; GitHub sometimes says no for a moment
+  return new Response(r.ok?r.body:"[]",{status:r.ok?200:503,headers:{"content-type":m[1].endsWith(".gz")?"application/octet-stream":"application/json; charset=utf-8","x-content-type-options":"nosniff","cache-control":r.ok?`public, max-age=${keep}`:"no-store"}})}catch(e){return json({ok:false,why:"not now"},503)}}};

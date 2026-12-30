@@ -14,3 +14,4 @@ __pycache__
 /neuron/data/raw
 /neuron/data/*.json
 /neuron/data/lif*
+/web/bench/
