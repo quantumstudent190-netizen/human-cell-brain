@@ -42,7 +42,7 @@ Cells can keep about 400 answers. People do not keep everything in mind either, 
 5. There is room for 650 MB of encyclopedia text and 250 MB of web text. When it is full, pages that hardly anybody reads are forgotten first.
 6. Which sentence answers best was learned from questions with known answers (`web/rank.py`). Which words mean something alike was learned from reading only (`web/words.py`).
 
-**How much can it hold?** The cells: some hundred answers. The library: GitHub asks for less than 5 GB in one repository, so about ten times more than now. Its release files have no total limit, only 2 GB each; that is the way to grow later.
+**How much can it hold?** The cells: some hundred answers. The library: GitHub likes a repository below 1 GB and strongly asks for less than 5 GB. It is about 0.4 GB now, and it stops growing at about 0.6 GB. Its release files have no total limit, only 2 GB each; that is the way to grow later.
 
 It does not understand what it reads, and it cannot put two facts together.
 
@@ -72,13 +72,34 @@ So the cells learn patterns, not rules. `node test.js tasks` repeats this table.
 **Rules** are found by another part (`web/rules.js`). It gets two abilities: keep the order of what it hears, and do a thing again and again. From counting and two solved examples of a sign it tries out what explains them all. So "2 + 3 = 5" leads to 991 + 877, plus leads to times, and a sign you made up works too. `node test_rules.mjs` proves it on 200 new sums.
 
 ## Known tests
-The page shows how it does in 16 public tests, beside plain guessing. `web/bench.json` holds the numbers, `node bench.mjs all test` repeats them. For the three question tests an answer counts when it stands in the sentence the brain says. That is easier than "exact match" in papers, so do not compare the two. The sentence chooser was trained on other questions of the same three collections.
+Sixteen public tests, on questions it was not improved on. `web/bench.json` holds the numbers, `node bench.mjs all test` repeats them.
+
+| Test | 30 Dec, before | 30 Dec, after | Guessing |
+|---|---|---|---|
+| Questions people typed into a search box (`webquestions`) | 12% | 18% | 0% |
+| Questions to Google (`nq`) | 5.9% | 13.5% | 0% |
+| Quiz questions (`triviaqa`) | 6.4% | 15.9% | 0% |
+| School science, easy (`arc_easy`) | 25% | 45.3% | 25% |
+| School science, hard (`arc_challenge`) | 25% | 21.5% | 25% |
+| Science with thinking (`openbookqa`) | 25% | 20.6% | 25% |
+| Good sense (`commonsenseqa`) | 20% | 30.1% | 20% |
+| Yes or no about a text (`boolq`) | cannot | cannot | 61.4% |
+| Small stories (`babi`) | cannot | cannot | 16% |
+| Which words mean the same (`simlex`) | -0.03 | 0.19 | 0 |
+| Which words belong together (`wordsim`) | 0.04 | 0.60 | 0 |
+| Reading handwritten numbers (`mnist`) | 87.2% | 96.6% | 10% |
+| Telling clothes apart (`fashion`) | 59.9% | 82.6% | 10% |
+| Balancing a pole (`cartpole`) | 388.8 | 388.8 | 22.3 |
+| Swinging a car up a hill (`mountaincar`) | -200 | -200 | -200 |
+| Swinging a two-part arm up (`acrobot`) | -154.5 | -154.5 | -498.7 |
+
+Hard science questions are still no better than guessing. For the three question tests an answer counts when it stands in the sentence the brain says. That is easier than "exact match" in papers, so do not compare the two. The sentence chooser was trained on other questions of the same three collections.
 
 ## Make something
 In the workshop the same cells that talk learn your drawings, your groups of words, a maze you paint, or to balance a pole. What you made can be saved as a file or a link. It holds your examples, and whoever opens it lets a brain learn them again.
 
 ## Which cell is best?
-Four kinds were raced. The page offers the human cell and the evolved one.
+Four kinds were raced. The page offers the human cell and the evolved one, which it calls "simple cells".
 
 - **Human:** the detailed model of a real cell.
 - **Simple:** a leaky bucket. It fills, it leaks, it fires when full.

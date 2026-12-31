@@ -1,6 +1,6 @@
 // node test_look.mjs URL SHEET.jpg : the start (brain, Try it out, explanations) and the way into the chat, in a real Chrome
-import fs from 'fs'; import path from 'path'; import os from 'os'; import { pathToFileURL } from 'url'; import { createRequire } from 'module';
-const K = path.join(os.homedir(), '.claude/skills/film-recipe/parts/press-play-motion/scripts/chrome.mjs'), { findChrome } = await import(pathToFileURL(K)), pp = (await import(pathToFileURL(createRequire(K).resolve('puppeteer-core')))).default;
+import fs from 'fs'; import path from 'path'; import { pathToFileURL } from 'url'; import { createRequire } from 'module';
+const K = process.env.CHROME_KIT || (console.log('set CHROME_KIT: a module with findChrome(), beside puppeteer-core'), process.exit(2)), { findChrome } = await import(pathToFileURL(K)), pp = (await import(pathToFileURL(createRequire(K).resolve('puppeteer-core')))).default;
 const [url, dir] = process.argv.slice(2), b = await pp.launch({ executablePath: findChrome(), headless: true, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist'] });
 let bad = 0; const ok = (n, v, x = '') => { if (!v) bad++; console.log(v ? 'ok  ' : 'FAIL', n, x); }, wait = ms => new Promise(r => setTimeout(r, ms));
 const run = async (name, w, h, calm) => { const p = await b.newPage(), errs = []; p.on('pageerror', e => errs.push(String(e.stack).slice(0, 300))); await p.setViewport({ width: w, height: h, hasTouch: w < 800, isMobile: w < 800 }); if (calm) await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
