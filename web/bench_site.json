@@ -1,0 +1,289 @@
+{
+ "read": "2026-12-31",
+ "note": "Numbers of other models are published by others, not measured here. The ways of counting differ; each row says how.",
+ "rows": [
+  {
+   "group": "Questions",
+   "test": "Questions people typed into a search box",
+   "unit": "%",
+   "ours": 18,
+   "cannot": false,
+   "guessing": 0,
+   "how": "counts when the answer stands in the sentence it says; that is easier than the usual counting",
+   "others": []
+  },
+  {
+   "group": "Questions",
+   "test": "Questions to Google",
+   "unit": "%",
+   "ours": 13.5,
+   "cannot": false,
+   "guessing": 0,
+   "how": "counts when the answer stands in the sentence it says; that is easier than the usual counting",
+   "others": [
+    {
+     "name": "Llama 2, 7 billion",
+     "value": 19.8,
+     "source": "https://arxiv.org/pdf/2309.16583",
+     "how": "one example shown first"
+    }
+   ]
+  },
+  {
+   "group": "Questions",
+   "test": "Quiz questions",
+   "unit": "%",
+   "ours": 15.9,
+   "cannot": false,
+   "guessing": 0,
+   "how": "counts when the answer stands in the sentence it says; that is easier than the usual counting",
+   "others": [
+    {
+     "name": "Llama 2, 7 billion",
+     "value": 61.1,
+     "source": "https://arxiv.org/pdf/2309.16583",
+     "how": "one example shown first"
+    }
+   ]
+  },
+  {
+   "group": "Questions",
+   "test": "Rare facts (SimpleQA Verified)",
+   "unit": "%",
+   "ours": 1.9,
+   "cannot": false,
+   "guessing": 0,
+   "how": "own library; counted when the answer stands in the sentence it says, which is easier than the real rule",
+   "others": [
+    {
+     "name": "Qwen4-35B-A3B",
+     "value": 12.9,
+     "source": "https://www.benchmarkalmanac.com/models/qwen4-35b-a3b/",
+     "how": "Epoch AI run, 1,000 questions, no web"
+    }
+   ]
+  },
+  {
+   "group": "School",
+   "test": "School science, easy",
+   "unit": "%",
+   "ours": 45.3,
+   "cannot": false,
+   "guessing": 25,
+   "how": "one of four answers",
+   "others": [
+    {
+     "name": "Llama 2, 7 billion",
+     "value": 62.3,
+     "source": "https://arxiv.org/pdf/2309.16583",
+     "how": "one example shown first"
+    }
+   ]
+  },
+  {
+   "group": "School",
+   "test": "School science, hard",
+   "unit": "%",
+   "ours": 21.5,
+   "cannot": false,
+   "guessing": 25,
+   "how": "one of four answers",
+   "others": [
+    {
+     "name": "Llama 2, 7 billion",
+     "value": 48.6,
+     "source": "https://arxiv.org/pdf/2309.16583",
+     "how": "one example shown first"
+    }
+   ]
+  },
+  {
+   "group": "School",
+   "test": "Science with thinking",
+   "unit": "%",
+   "ours": 20.6,
+   "cannot": false,
+   "guessing": 25,
+   "how": "one of four answers",
+   "others": []
+  },
+  {
+   "group": "School",
+   "test": "Knowledge of 57 subjects (MMLU)",
+   "unit": "%",
+   "ours": 27.5,
+   "cannot": false,
+   "guessing": 25,
+   "how": "1,000 of the questions drawn by lot, no examples shown",
+   "others": [
+    {
+     "name": "Qwen4-35B-A3B",
+     "value": 90.47,
+     "source": "https://huggingface.co/RedHatAI/Qwen4-35B-A3B-NVFP4",
+     "how": "BF16, 5 examples shown first, all 14,015 questions"
+    }
+   ]
+  },
+  {
+   "group": "School",
+   "test": "Hard science (GPQA)",
+   "unit": "%",
+   "ours": null,
+   "cannot": false,
+   "guessing": 25,
+   "how": "not run yet",
+   "others": [
+    {
+     "name": "Qwen4-35B-A3B",
+     "value": 83.84,
+     "source": "https://huggingface.co/RedHatAI/Qwen4-35B-A3B-NVFP4",
+     "how": "BF16, 198 questions"
+    }
+   ]
+  },
+  {
+   "group": "School",
+   "test": "Good sense",
+   "unit": "%",
+   "ours": 30.1,
+   "cannot": false,
+   "guessing": 20,
+   "how": "one of five answers",
+   "others": []
+  },
+  {
+   "group": "School",
+   "test": "Yes or no about a text",
+   "unit": "%",
+   "ours": null,
+   "cannot": true,
+   "guessing": 61.4,
+   "how": "it cannot do this yet",
+   "others": []
+  },
+  {
+   "group": "School",
+   "test": "Small stories",
+   "unit": "%",
+   "ours": null,
+   "cannot": true,
+   "guessing": 16,
+   "how": "it cannot do this yet",
+   "others": []
+  },
+  {
+   "group": "Words",
+   "test": "Which words mean the same (SimLex)",
+   "unit": "of 1",
+   "ours": 0.188,
+   "cannot": false,
+   "guessing": 0,
+   "how": "likeness to what people say, 1 is perfect",
+   "others": [
+    {
+     "name": "word2vec",
+     "value": 0.34,
+     "source": "https://preview.aclanthology.org/fix_video/W16-2501.pdf",
+     "how": "looks at the nearest words only"
+    }
+   ]
+  },
+  {
+   "group": "Words",
+   "test": "Which words belong together (WordSim)",
+   "unit": "of 1",
+   "ours": 0.602,
+   "cannot": false,
+   "guessing": 0,
+   "how": "likeness to what people say, 1 is perfect",
+   "others": [
+    {
+     "name": "word2vec",
+     "value": 0.7,
+     "source": "https://preview.aclanthology.org/fix_video/W16-2501.pdf",
+     "how": "looks at 25 words around"
+    }
+   ]
+  },
+  {
+   "group": "Pictures and sound",
+   "test": "Reading handwritten numbers",
+   "unit": "%",
+   "ours": 96.6,
+   "cannot": false,
+   "guessing": 10,
+   "how": "learned from 6,000 pictures",
+   "others": []
+  },
+  {
+   "group": "Pictures and sound",
+   "test": "Telling clothes apart",
+   "unit": "%",
+   "ours": 82.6,
+   "cannot": false,
+   "guessing": 10,
+   "how": "learned from 6,000 pictures",
+   "others": []
+  },
+  {
+   "group": "Pictures and sound",
+   "test": "Photos of 10 kinds",
+   "unit": "%",
+   "ours": 44.4,
+   "cannot": false,
+   "guessing": 10,
+   "how": "learned from 6,000 photos",
+   "others": []
+  },
+  {
+   "group": "Pictures and sound",
+   "test": "Spoken words by new voices",
+   "unit": "%",
+   "ours": 71.7,
+   "cannot": false,
+   "guessing": 12.5,
+   "how": "8 words, 1,000 recordings",
+   "others": []
+  },
+  {
+   "group": "Feelings and learning",
+   "test": "Feelings of people",
+   "unit": "%",
+   "ours": null,
+   "cannot": false,
+   "guessing": null,
+   "how": "not measured yet",
+   "others": []
+  },
+  {
+   "group": "Feelings and learning",
+   "test": "Balancing a pole",
+   "unit": "points",
+   "ours": 388.8,
+   "cannot": false,
+   "guessing": 22.3,
+   "how": "after 300 tries, 500 is the most",
+   "others": []
+  },
+  {
+   "group": "Feelings and learning",
+   "test": "Swinging a car up a hill",
+   "unit": "points",
+   "ours": -200,
+   "cannot": false,
+   "guessing": -200,
+   "how": "after 300 tries; -200 is a failure",
+   "others": []
+  },
+  {
+   "group": "Feelings and learning",
+   "test": "Swinging a two-part arm up",
+   "unit": "points",
+   "ours": -154.5,
+   "cannot": false,
+   "guessing": -498.7,
+   "how": "after 300 tries; nearer to 0 is better",
+   "others": []
+  }
+ ]
+}
