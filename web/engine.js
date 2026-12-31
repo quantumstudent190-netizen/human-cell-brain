@@ -70,7 +70,9 @@ class Brain{
   drive(p){if(p.m&&p.age===this.age)return p.m;p.age=this.age;return p.m=this.sums(p)}
   sums(p){const{to,gain}=this.cells,m=new Map;for(let k=0;k<p.i.length;k++)for(let l=p.i[k]*LINKS,e=l+LINKS;l<e&&to[l]>=0;l++)m.set(to[l],(m.get(to[l])||0)+gain[l]/this.push*p.f[k]);return m}
   // links grow from cells that fire to the cells that should fire, and shrink towards cells that should not
-  link(p,a,want,rate,rest=true){if(this.links==="off")return;const m=this.drive(p),t=new Set(this.team(a));for(const j of t)this.tie(p,j,rate*(want-(m.get(j)||0)));if(rest)for(const[j,v]of m)if(!t.has(j)&&Math.abs(v)>.05)this.tie(p,j,-rate*v)}
+  link(p,a,want,rate,rest=true){if(this.links==="off")return;const m=this.drive(p),t=new Set(this.team(a));for(const j of t)this.tie(p,j,rate*(want-(m.get(j)||0)));if(rest)this.loosen(p,m,t,rate)}
+  // towards cells that should not fire only links that are there shrink: one walk along the links of the cells that fired
+  loosen(p,m,t,rate){this.age++;const{to,gain}=this.cells;for(let k=0;k<p.i.length;k++){const g=rate*p.f[k]*this.push;for(let l=p.i[k]*LINKS,e=l+LINKS;l<e&&to[l]>=0;l++){const v=t.has(to[l])?0:m.get(to[l])||0;if(Math.abs(v)>.05){const d=-g*v;if(this.firm&&d*gain[l]>0)this.firmer(l,0);gain[l]=Math.max(-this.most,Math.min(this.most,gain[l]+d))}}}}
   tie(p,j,g){this.age++;const{to,gain}=this.cells;for(let k=0;k<p.i.length;k++){const s=p.i[k]*LINKS,d=g*p.f[k]*this.push;let l=s,weak=s;for(;l<s+LINKS&&to[l]>=0&&to[l]!==j;l++)if(Math.abs(gain[l])<Math.abs(gain[weak]))weak=l;
     if(l===s+LINKS){if(Math.abs(d)<=Math.abs(gain[weak]))continue;l=weak;gain[l]=0}if(this.firm){if(to[l]!==j||!gain[l]){this.firm[l]=1;this.when[l]=this.now}else if(d*gain[l]>0)this.firmer(l,0)}to[l]=j;gain[l]=Math.max(-this.most,Math.min(this.most,gain[l]+d))}}      // full: the weakest link makes room
   // FORGETTING. A link loses half its strength in `forgets` minutes times its firmness. Learned again after it faded a little, it becomes firmer: spaced practice (Cepeda 2006)
