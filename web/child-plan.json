@@ -1,0 +1,505 @@
+{
+ "name": "Teach the brain like a child",
+ "about": "Words, feelings, speaking, reading, then Qwen. Every goal has a point where a road that does not work is left.",
+ "goal": {
+  "words": "attempt teaching it like human are teached, show it all words from a language with their meanings [...] do that initial teaching with emotions as well [...] teach it love and make it feel loved [...] this is just ONE idea [...] we gotta beat qwen 4 at least",
+  "meaning": "The brain learns language as a child does: first by feeling, then words by words, until it can speak. Then it reads, and is measured fairly against Qwen."
+ },
+ "goals": [
+  {
+   "name": "1. Small trial: does the word loop teach anything?",
+   "does": "A few thousand common words with their meanings, before anything big is built.",
+   "done": "We know with numbers whether to go on with the dictionary.",
+   "steps": [
+    {
+     "name": "Get the free dictionary",
+     "does": "Fetch the Open English WordNet 2026: 9.4 MB, from its GitHub page. Free to use when both makers are named. It stays out of git.",
+     "files": [
+      "web/dict_get.py (new)",
+      "web/README.md",
+      "web/page.html (credit, by Art)"
+     ],
+     "interfaces": [
+      "dict.json: word -> [kind, meaning]"
+     ],
+     "data": [
+      "english-wordnet-2026-json.zip, 9,392,609 bytes",
+      "dog: a domesticated animal that ..."
+     ],
+     "fails": [
+      "File broken or changed: the reader stops and names the line."
+     ],
+     "test": "The program counts words and meanings and checks every line can be read.",
+     "done": "Word and meaning counts are printed; the credit stands in README and on the page.",
+     "open": [],
+     "chosen": []
+    },
+    {
+     "name": "Teach 5,000 common words, first as plain maths",
+     "does": "Each word is linked to the words of its meaning, round after round, so meanings of meanings flow in.",
+     "files": [
+      "web/word_loop.mjs (new)"
+     ],
+     "interfaces": [
+      "node word_loop.mjs WORDS ROUNDS"
+     ],
+     "data": [
+      "bench/simlex.json: pairs of words with people's scores"
+     ],
+     "fails": [
+      "No better than today's word meanings: this road stops, goal 8 begins."
+     ],
+     "test": "Word likeness (SimLex), and guess the word from its meaning on words it was never taught.",
+     "done": "Compared with today's word meanings and with simply averaging the words of the meaning.",
+     "open": [],
+     "chosen": [
+      "5,000 words first: enough to tell, quick to run"
+     ]
+    },
+    {
+     "name": "The same with the cells",
+     "does": "The cells learn the same links by their own rule: what fires together grows together.",
+     "files": [
+      "web/word_loop.mjs",
+      "web/engine.js (read only)"
+     ],
+     "interfaces": [
+      "Brain.think, Brain.link"
+     ],
+     "data": [
+      "100,000 cells per group"
+     ],
+     "fails": [
+      "Too slow or forgets: fewer words per group of cells, more groups."
+     ],
+     "test": "The same tests as before, on the same words.",
+     "done": "The cells reach at least nine tenths of the plain maths.",
+     "open": [],
+     "chosen": []
+    }
+   ]
+  },
+  {
+   "name": "2. First words come from senses and body",
+   "does": "A loop of words alone cannot start: somebody who knows no word learns nothing from a dictionary. A small set must be felt or seen first.",
+   "done": "The first words are tied to a feeling, a picture or a sound.",
+   "steps": [
+    {
+     "name": "Find the starting words",
+     "does": "A program finds the small set from which all other words can be explained. Published studies differ: about 1 percent of a dictionary, or more.",
+     "files": [
+      "web/first_words.mjs (new)"
+     ],
+     "interfaces": [
+      "node first_words.mjs -> first.json"
+     ],
+     "data": [
+      "studies: Vincent-Lamarre 2016, arxiv.org/abs/1411.0129"
+     ],
+     "fails": [
+      "The smallest set cannot be proved: the best one found is used and called that."
+     ],
+     "test": "Remove the set: no word may still explain itself in a circle.",
+     "done": "The list exists, and the check finds no circle left.",
+     "open": [],
+     "chosen": []
+    },
+    {
+     "name": "Tie them to senses",
+     "does": "Words for body, needs, pictures and sounds are taught together with what it feels, sees or hears.",
+     "files": [
+      "web/senses.js",
+      "web/talk.js"
+     ],
+     "interfaces": [
+      "Sense, naming, body.feel"
+     ],
+     "data": [
+      "hug, warm, hungry, water, dog, red"
+     ],
+     "fails": [
+      "The eye is weak today (44 percent on 10 kinds): most things cannot be seen yet. Those words are marked, not faked."
+     ],
+     "test": "Show the sense, ask for the word; show the word, ask for the sense. On examples never shown.",
+     "done": "For each word it is known: tied to a sense, or not. The number is on the list.",
+     "open": [],
+     "chosen": []
+    }
+   ]
+  },
+  {
+   "name": "3. All words, from easy to hard",
+   "does": "The dictionary in the order of a child: common and simple words first.",
+   "done": "As many words as the cells can hold, with the number measured.",
+   "steps": [
+    {
+     "name": "Measure how many meanings fit",
+     "does": "A meaning links to many words, so it needs more room than one fact. Shown so far: 40,000 single facts in 1 million cells.",
+     "files": [
+      "web/hold_groups.mjs"
+     ],
+     "interfaces": [
+      "hold_groups.mjs GROUPS FACTS CELLS"
+     ],
+     "data": [
+      "40,000 facts: 300 of 300 asked right"
+     ],
+     "fails": [
+      "Not all of about 120,000 meanings fit: common words first, the rest is named as left out."
+     ],
+     "test": "Teach more and more until the first words are forgotten.",
+     "done": "The limit is known for 1 million cells.",
+     "open": [],
+     "chosen": []
+    },
+    {
+     "name": "Teach in stages, with sleep between",
+     "does": "Stage by stage; each is asked again before the next. In sleep it repeats what it learned.",
+     "files": [
+      "web/word_loop.mjs",
+      "web/engine.js"
+     ],
+     "interfaces": [
+      "Brain.pass, replay"
+     ],
+     "data": [
+      "stages of about 5,000 words"
+     ],
+     "fails": [
+      "Order brings nothing: the simple way stays."
+     ],
+     "test": "The same words in mixed order and without sleep, for comparison.",
+     "done": "Ordered teaching with sleep is better, or it is dropped.",
+     "open": [],
+     "chosen": []
+    },
+    {
+     "name": "Use the graphics card and more cores",
+     "does": "Groups of cells learn side by side. The card is tried through the browser, which works for visitors too.",
+     "files": [
+      "web/hold_groups.mjs",
+      "web/gpu.js (new, only if it works)"
+     ],
+     "interfaces": [
+      "WebGPU in the browser"
+     ],
+     "data": [
+      "Radeon RX 7600, 12 threads"
+     ],
+     "fails": [
+      "The card is not supported: the processor cores do it."
+     ],
+     "test": "Same results as the processor, and faster.",
+     "done": "Speed is measured; still far under 1 second per word.",
+     "open": [],
+     "chosen": []
+    }
+   ]
+  },
+  {
+   "name": "4. Feelings: teach it love",
+   "does": "Feelings are taught by association, as you said, starting from what the body already has.",
+   "done": "Words carry a feeling, and it can be shown to help or not.",
+   "steps": [
+    {
+     "name": "Let feelings spread along the words",
+     "does": "Hug, praise, fear and hunger exist in the body. Feelings flow from there along the word links: mother, home, friend.",
+     "files": [
+      "web/word_loop.mjs",
+      "web/talk.js"
+     ],
+     "interfaces": [
+      "b.value, b.scare, body.feel"
+     ],
+     "data": [
+      "love: warm; grave: sad"
+     ],
+     "fails": [
+      "No list may be used: the own set of 200 words, made before the test."
+     ],
+     "test": "Compare with a public list of people's feelings about words, only if its licence allows it. Otherwise with words set aside by hand.",
+     "done": "Feelings of words never felt directly fit better than chance.",
+     "open": [],
+     "chosen": [
+      "Not used: the NRC list, it needs a licence for commercial use"
+     ]
+    },
+    {
+     "name": "Make it feel loved while it learns",
+     "does": "Praise, warmth and a calm body during teaching, as a parent does.",
+     "files": [
+      "web/talk.js"
+     ],
+     "interfaces": [
+      "react, body.feel"
+     ],
+     "data": [
+      "study: feeling words are easier up to age 8 or 9 (Ponari 2017)"
+     ],
+     "fails": [
+      "No difference: it stays for the character, not as a claim."
+     ],
+     "test": "Two equal brains learn the same words: one with love, one without.",
+     "done": "The difference is measured and told as it is.",
+     "open": [],
+     "chosen": [
+      "The studies found the word's own feeling helps, not the mood of the lesson"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "5. It expresses itself",
+   "does": "It says in its own words what a word means and how it feels.",
+   "done": "It explains words it was never told the meaning of.",
+   "steps": [
+    {
+     "name": "Explain a word",
+     "does": "From the links it picks the words that belong to the meaning and says them in a simple sentence.",
+     "files": [
+      "web/talk.js"
+     ],
+     "interfaces": [
+      "Talker"
+     ],
+     "data": [
+      "puppy: a young dog"
+     ],
+     "fails": [
+      "It does not know: it says so, it never invents."
+     ],
+     "test": "Hidden meanings of 500 words: do its words match the real meaning better than a random one?",
+     "done": "Clearly better than chance, with the number.",
+     "open": [],
+     "chosen": []
+    },
+    {
+     "name": "Say how it feels",
+     "does": "It joins body and words: what it feels, and because of what.",
+     "files": [
+      "web/talk.js"
+     ],
+     "interfaces": [
+      "body.feeling"
+     ],
+     "data": [
+      "I feel warm, because you praised me"
+     ],
+     "fails": [
+      "Mixed feelings: it names the strongest."
+     ],
+     "test": "Set 20 states of the body, read the sentence it says.",
+     "done": "The words fit the state in all 20, else the fault is repaired.",
+     "open": [],
+     "chosen": []
+    }
+   ]
+  },
+  {
+   "name": "6. It reads, now that it knows words",
+   "does": "Pages are read into the cells. The library goes when this is as good.",
+   "done": "New questions are answered from what the cells read.",
+   "steps": [
+    {
+     "name": "Read with and without the word lessons",
+     "does": "Two brains read the same pages. Only one had the word lessons.",
+     "files": [
+      "web/hold_read.mjs"
+     ],
+     "interfaces": [
+      "node hold_read.mjs 200 40 cells"
+     ],
+     "data": [
+      "today: answer read for 74 of 200, recalled 49, right 31, without cells"
+     ],
+     "fails": [
+      "No gain: the lessons stay for speaking, and reading takes goal 8."
+     ],
+     "test": "SimpleQA questions 0 to 199 to improve, fresh ones only to measure. Only the question's own pages count.",
+     "done": "We know what the word lessons bring to real answers.",
+     "open": [],
+     "chosen": []
+    },
+    {
+     "name": "Read much more",
+     "does": "Most answers were never read at all. A fixed set of pages is chosen before any question is looked at.",
+     "files": [
+      "web/hold_groups.mjs",
+      "web/hold_read.mjs"
+     ],
+     "interfaces": [
+      "hold_read.mjs"
+     ],
+     "data": [
+      "29,424 sentences in the last test"
+     ],
+     "fails": [
+      "Too much for 1 million cells: the pages most people need come first."
+     ],
+     "test": "How many answers stand in what was read, and how many are found again.",
+     "done": "The cells hold the set, or the limit is named.",
+     "open": [],
+     "chosen": []
+    },
+    {
+     "name": "Put it online, one brain for everybody",
+     "does": "The library goes, the size choice goes, Art takes the dialog out. Personal facts stay on the visitor's device.",
+     "files": [
+      "web/page.html (Art)",
+      "web/talk.js",
+      "web/build.py"
+     ],
+     "interfaces": [
+      "test_page.mjs, test_look.mjs"
+     ],
+     "data": [
+      "1,000,000 cells"
+     ],
+     "fails": [
+      "Worse: the old page stays."
+     ],
+     "test": "Page test on the live address, at desk and phone size.",
+     "done": "Live, and not worse than the page of today on the same questions.",
+     "open": [],
+     "chosen": []
+    }
+   ]
+  },
+  {
+   "name": "7. Against Qwen, fairly",
+   "does": "The same tests, the same strict counting, Qwen's published numbers.",
+   "done": "A table with Qwen's number, ours, and how both were made.",
+   "steps": [
+    {
+     "name": "Facts: SimpleQA Verified",
+     "does": "Qwen: 12.9 percent without the web. Ours: 1.9 with the old library, counted more gently. The first test we could win.",
+     "files": [
+      "web/bench.mjs",
+      "web/qwen.json"
+     ],
+     "interfaces": [
+      "node bench.mjs"
+     ],
+     "data": [
+      "Qwen4-35B-A3B: 12.9, Epoch AI"
+     ],
+     "fails": [
+      "The 21.9 percent from before does not count: it fetched pages for each question."
+     ],
+     "test": "The Verified questions, strict counting, a fixed set of pages.",
+     "done": "Our number is above 12.9 under equal rules, or the gap is known.",
+     "open": [],
+     "chosen": []
+    },
+    {
+     "name": "School knowledge: MMLU and GPQA",
+     "does": "Qwen: 90.47 and 83.84. Ours: 27.5 on MMLU, guessing gives 25. GPQA not run yet.",
+     "files": [
+      "web/bench.mjs",
+      "web/qwen.json"
+     ],
+     "interfaces": [
+      "node bench.mjs"
+     ],
+     "data": [
+      "MMLU: four answers to choose from"
+     ],
+     "fails": [
+      "Word lessons alone will not close this gap. It needs thinking in steps; no known way with cells yet."
+     ],
+     "test": "The full tests, once per version.",
+     "done": "Real numbers in the table after every big step.",
+     "open": [],
+     "chosen": []
+    },
+    {
+     "name": "Speed, energy and size",
+     "does": "Right answers per minute and energy per answer, as you compared the brain with its 20 watts.",
+     "files": [
+      "web/speed.mjs"
+     ],
+     "interfaces": [
+      "node speed.mjs 100"
+     ],
+     "data": [
+      "today: 101 right answers per minute"
+     ],
+     "fails": [
+      "No fair number for Qwen: no claim."
+     ],
+     "test": "The same questions; Qwen only by published numbers.",
+     "done": "In the table, or marked: no number published.",
+     "open": [],
+     "chosen": []
+    }
+   ]
+  },
+  {
+   "name": "8. Other ideas from the human brain",
+   "does": "Your idea is one. These are ready in case it is not enough.",
+   "done": "Each is tried once with a clear yes or no.",
+   "steps": [
+    {
+     "name": "Guess the next word",
+     "does": "It guesses what comes next while reading and learns from the surprise.",
+     "files": [
+      "web/word_loop.mjs"
+     ],
+     "interfaces": [
+      "Brain.learn"
+     ],
+     "data": [
+      "the dog chases the ..."
+     ],
+     "fails": [
+      "No gain: dropped and noted."
+     ],
+     "test": "New questions before and after, on the whole heap.",
+     "done": "Kept only with a clear gain.",
+     "open": [],
+     "chosen": []
+    },
+    {
+     "name": "Learn from real mistakes when searching",
+     "does": "Each question looks in the whole heap; only a wrong find teaches. The first try was wrong: its practice set was too easy.",
+     "files": [
+      "web/recall_learn.mjs"
+     ],
+     "interfaces": [
+      "LEARNED=1"
+     ],
+     "data": [
+      "first try: 43 found instead of 50"
+     ],
+     "fails": [
+      "Good on practice, bad on the heap: dropped."
+     ],
+     "test": "SimpleQA 0 to 199 in the full heap.",
+     "done": "More than 49 of 74 found.",
+     "open": [],
+     "chosen": []
+    },
+    {
+     "name": "Repeat in sleep",
+     "does": "Single memories are replayed and become general knowledge.",
+     "files": [
+      "web/engine.js"
+     ],
+     "interfaces": [
+      "replay"
+     ],
+     "data": [
+      "Tom is a dog + dogs bark = Tom barks"
+     ],
+     "fails": [
+      "No gain: dropped and noted."
+     ],
+     "test": "Questions that need two sentences together.",
+     "done": "Kept only with a clear gain.",
+     "open": [],
+     "chosen": []
+    }
+   ]
+  }
+ ]
+}
