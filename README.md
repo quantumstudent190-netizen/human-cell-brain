@@ -37,7 +37,7 @@ The tests repeat what was found in people, in a very small form. The strength of
 ## Its big memory
 Cells can keep about 400 answers. People do not keep everything in mind either, so it got a **long-term memory** beside the cells.
 
-1. A robot reads four times a day, on GitHub, without anybody's PC: Wikipedia from its ready-made weekly files, and the open web from [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu), a chosen part of [Common Crawl](https://commoncrawl.org). It asks no website itself, so none is burdened. The other side: web pages in it are months or years old.
+1. Until 31 December 2026 a robot read four times a day, on GitHub, without anybody's PC: Wikipedia from its ready-made weekly files, and the open web from [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu), a chosen part of [Common Crawl](https://commoncrawl.org). It asks no website itself, so none is burdened. The other side: web pages in it are months or years old.
 2. It keeps the beginning of each page and its fact box, with the source, and makes an index of every word. All of it lies in the branch [`mind`](../../tree/mind).
 3. Before it saves, the memory must pass an exam: 400 facts asked in other words, and 100 made-up names it must not know. Worse than before = nothing is saved.
 4. You ask something: the fact is looked up, the cells learn it at once, and the cells answer.
@@ -53,7 +53,7 @@ Only when a visitor switches it on:
 
 - **Lessons** go to everybody once the same one came from three different internet connections, and only where the encyclopedia knows nothing. They are marked "A visitor".
 - **Praise and scolding** from three connections make a fact stronger or weaker. Scolding cannot delete one.
-- **Topics it did not know**, asked for by two, are kept when the robot meets them, also when few people read them.
+- **Topics it did not know**, asked for by two, were kept when the robot met them, also when few people read them.
 
 Links, addresses, long numbers, likely names and a list of bad words are refused. No filter is perfect: a program does not understand malice. The talk itself is never sent, and neither is what you read to it. To tell people apart it keeps one scrambled number and the day, for a year, no address. The robot takes all of it in on its next trip.
 
