@@ -1,0 +1,8 @@
+// node hold.mjs CELLS TAKING_PART FACTS : how much do the learned links between the cells hold? Each fact is a cue (64 random senses) and its own team of answer cells, shown twice, then asked once as it was and once with a changed cue. No library, no other layer
+import fs from"fs";import{createRequire}from"module";const[,,n=100000,part=4096,facts=1000]=process.argv.map(Number),R=f=>fs.readFileSync(new URL(f,import.meta.url),"utf8"),m={exports:{}};
+new Function("module","require","performance",["data.js","human.js","engine.js"].map(R).join("\n").replaceAll("Math.min(n,4096)",`Math.min(n,${part})`).replace("this.pool.length<4096",`this.pool.length<${part}`))(m,createRequire(import.meta.url),performance);
+const{Brain,rng}=m.exports,r=rng(3),g=()=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(6.2832*r()),S=64,t0=performance.now(),b=new Brain({n,senses:S,actions:1,trace:0,limit:part,ms:31,grow:0,seed:1}),X=Array.from({length:facts},()=>Float32Array.from({length:S},g));
+const P=X.map(x=>b.think(x,false));for(let k=0;k<2;k++)P.forEach((p,a)=>b.link(p,a,1,.7));const learned=performance.now()-t0;
+let same=0,near=0;const best=x=>{const d=b.drive(b.think(x,false));let w=-1,v=0;for(let a=0;a<facts;a++){let s=0;for(const j of b.team(a))s+=d.get(j)||0;if(s>v){v=s;w=a}}return w},ask=Math.min(facts,200),t1=performance.now();
+for(let i=0;i<ask;i++){const a=i*facts/ask|0;same+=best(X[a])===a;near+=best(X[a].map(v=>v+.3*g()))===a}
+console.log(JSON.stringify({cells:n,takingPart:b.R,answerCells:b.pool.length,facts,rememberedPercent:+(100*same/ask).toFixed(1),changedCuePercent:+(100*near/ask).toFixed(1),learnSeconds:+(learned/1000).toFixed(1),answerMs:+((performance.now()-t1)/ask/2).toFixed(1)}));process.exit(0);
