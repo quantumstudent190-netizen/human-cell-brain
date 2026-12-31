@@ -39,3 +39,10 @@
   - About 10% of NQ lie between the nearest and the five nearest: a learned second look can win that (RePAQ did it: 41 -> 47).
 - No published NQ or TriviaQA number for Qwen4 found.
 - Goals 299 to 307 hold the approved plan (299 current); goal 300 is the search in papers. Older goals wait for 307.
+- FEWER CELLS FIRE AT A TIME (ACTIVE in hold_groups.mjs, today 0.1): one group of 20,000 cells, 2,431 taking part, made-up facts, 300 asked (remembered / changed cue):
+  - 1,600 facts: 0.1: 51/44; 0.03: 100/99.7; 0.01: 100/100.
+  - 2,500 facts: 0.01: 99.3/98.3; 0.005: 99.7/94.3.
+  - 4,000 facts: 0.1: 18/15; 0.03: 46/44; 0.01: 74/63; 0.005: 85/68; 0.003: 83/60.
+  - So 0.01 is the best mix: 2,500 in 20,000 cells = about 125,000 for 1 million cells IF groups add up as before (not run at 1 million). Answers come about twice as fast. Not in the shipped engine yet.
+- Word loop with the cells (1,293 words, 100,000 cells; plain maths 0.336 with 5,242 words): 0.1 firing: 0.038 (failed); 0.004: 0.213, with reading 0.331 (reading alone 0.258). Goal 299/3 asks for nine tenths of plain maths: NOT reached. 0.01: time over.
+- Next: 1 million cells at 0.01 through jobs.py; then real PAQ questions in the cells (most asked topics first), new questions asked; a learned second look at the five nearest.
