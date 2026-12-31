@@ -18,4 +18,9 @@ class Rules{
   solve(a,s,b){const r=this.signs.get(s);return r&&r.sure>=2?r.f(a,b,{n:200000}):null}
   // what a sentence holds: a row, an example or a task. The signs are whatever stands between two numbers
   hear(text){const t=String(text).trim(),row=t.match(/^[\s\S]*?(\d+(?:[\s,]+\d+){2,})\W*$/);if(row){this.back=null;const w=row[1].split(/[\s,]+/),n=this.count(w);return{kind:"row",n}}const m=t.match(/^(?:what is|whats|how much is)?\s*(\d+)\s*([^\d\s=?]+|[^\d=?]{1,24}?)\s*(\d+)\s*(?:=|is|makes|equals)?\s*(\d+)?\s*[?.!]?$/i);if(!m)return null;const s=m[2].trim().toLowerCase();if(m[4]!==undefined)return{kind:"example",sign:s,how:this.learn(m[1],s,m[3],m[4])};return{kind:"task",sign:s,say:this.solve(m[1],s,m[3]),counts:this.next.size>8,examples:(this.shown.get(s)||[]).length}}}
-if(typeof module!=="undefined")module.exports.Rules=Rules;
+// what it was shown on its first day of school: counting, and solved sums. The rules it finds itself; a visitor teaches it a new sign in the same way
+const SCHOOL=["0 1 2 3 4 5 6 7 8 9 10 11 12",...[["+",[[1,1,2],[2,3,5]]],["plus",[[1,1,2],[2,3,5]]],["-",[[5,2,3],[9,4,5]]],["minus",[[5,2,3],[9,4,5]]],["x",[[2,3,6],[4,5,20]]],["*",[[2,3,6],[4,5,20]]],["times",[[2,3,6],[4,5,20]]],["/",[[6,2,3],[20,4,5]]]].flatMap(([s,l])=>l.map(([a,b,c])=>`${a} ${s} ${b} = ${c}`))];
+const pupil=()=>{const r=new Rules;for(const l of SCHOOL)r.hear(l);return r};
+// what it says to a sum. null: it was no sum
+const reckon=(rules,text)=>{const h=rules.hear(text);if(!h)return null;if(h.kind==="row")return h.n?"i listened to you counting":"i can count like that already";if(h.kind==="example"){const r=rules.signs.get(h.sign);return h.how?r.sure<2?`i see. show me one more with ${h.sign}`:`i see: ${h.sign} means ${h.how}`:rules.next.size<2?"i can not count yet. count for me: 0 1 2 3 and so on":`i find no rule for ${h.sign} in this`}return h.say??(!h.counts?"i can not count yet. count for me: 0 1 2 3 and so on":h.examples<2?`i do not know ${h.sign} yet. show me two solved ones, like 2 ${h.sign} 3 = ...`:"i can not work that out")};
+if(typeof module!=="undefined")Object.assign(module.exports,{Rules,pupil,reckon});
