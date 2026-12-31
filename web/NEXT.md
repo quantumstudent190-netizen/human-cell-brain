@@ -1,8 +1,13 @@
-# State (31 Dec, 11:20)
-- Owner's newest wishes: only a chatbot (text, pictures, speech, sounds in and out); a fair speed measure; beat the published results of Qwen4-35B-A3B on every test (never run Qwen here).
-- Live page = commit 1e86d4fe. main is ahead; page.html is not published again until Art hands over the chat view.
-- Built: senses.js (ear, photo eye, naming, imagining, voice), filters.js (made by filters.py from 36 public domain photos), looking up on Wikipedia after a yes (memory.js Desk, wikipedia; talk.js search), speed.mjs, qwen.json.
-- Running: SimpleQA 200-999 with Wikipedia (bench/web_try.mjs), then practice pages (bench/web_learn.mjs, web.*.jsonl) to train a chooser of its own for fetched pages.
-- Rule: SimpleQA 0-199 to improve, 200-999 only to measure. MMLU: 27.5 on 1,000 questions, guessing is 25.
-- Known weak: science multiple choice at guessing; "why do cats purr", "population of france".
-- Delete at the end: NEXT.md, bench/live when not needed.
+# State (31 Dec, midday)
+- What this is, in the owner's words: "this is a research on the human brain evolution", "this is not an ai development job". Cells learn by their own rules.
+- Newest wish: no library, one brain of 1,000,000 simple cells for everybody, more cells per answer, the best for its size (goals 294, 295, 296). Personal facts only in a memory on the visitor's device.
+- Live: the chatbot page with pictures, sounds, asking Wikipedia after a yes, and the lasting local memory with Forget. Still with the library; it stays until the cells-only brain is measured.
+- Measured: thinking 80 instead of 20 ms: spoken words 65.6 -> 71.7%; twice the cells: no gain; without the brain stem: no real difference.
+- hold.mjs (made-up cues, 100,000 cells, no library): 4,096 cells taking part: 2,000 facts 99.5%, 4,000 facts 58%. 12,155 taking part: 4,000 facts 100%, changed cues too. 200,000 cells with 32,768 crashed (cause not known); groups make it needless.
+- hold_groups.mjs: groups of cells, each with its own facts, the strongest pull answers: 4 groups 100% of 2,000. 1 million cells in 10 groups (121,550 taking part): 40,000 made-up facts, 100% of 300 asked, changed cues too, 49 ms for each group. The limit is not found yet.
+- hold_real.mjs: 600 real questions taught with answers, 12,155 cells taking part: felt by sound of words 100%, by meaning 96.5%; small words gone and order turned: the same (weak test: order never counted). NEW questions: 0.5 to 1.5%. So the cells remember, they do not yet work out what they were not taught. That is the next problem.
+- hold_read.mjs: the cells READ sentences (796, from pages fetched for these questions) and answer new questions: 4 of 54 right; the best word match with nothing forgotten: 6 of 54. On 181 questions that limit is 8.8%. So how a question finds its sentence is the weak point, not memory. Next: let the cells learn which words of a question matter, as the sentence chooser did.
+- Learning is 4.6 times faster (loosen in engine.js).
+- SimpleQA 200-999 with Wikipedia: 21.9% (Qwen4-35B-A3B 12.9% without web, stricter counting).
+- Sharing: a lesson reaches others only after three different connections gave it alike; the filter still lets "john smith lives here" into the store. Census name lists lie in bench/names for the cure.
+- bench/webdev: 539 practice pages, collecting stopped with the session; not needed when the library goes.
