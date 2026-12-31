@@ -3,8 +3,10 @@
 - Newest wish: no library, one brain of 1,000,000 simple cells for everybody, more cells per answer, the best for its size (goals 294, 295, 296). Personal facts only in a memory on the visitor's device.
 - Live: the chatbot page with pictures, sounds, asking Wikipedia after a yes, and the lasting local memory with Forget. Still with the library; it stays until the cells-only brain is measured.
 - Measured: thinking 80 instead of 20 ms: spoken words 65.6 -> 71.7%; twice the cells: no gain; without the brain stem: no real difference.
-- hold.mjs: 500 facts, 4,096 cells taking part: 100% remembered, changed cues too. 2,000 and 5,000 facts with 4,096 and 16,384 cells: running.
-- Learning is slow: 37 s for 500 facts shown twice. To cure before the cells learn the pages.
+- hold.mjs (made-up cues, 100,000 cells, no library): 4,096 cells taking part: 2,000 facts 99.5%, 4,000 facts 58%. 12,155 taking part: 4,000 facts 100%, changed cues too. 200,000 cells with 32,768 crashed (cause not known); groups make it needless.
+- hold_groups.mjs: groups of cells, each with its own facts, the strongest pull answers: 4 groups 100% of 2,000. 1 million cells, 40,000 facts: job brainhold1m.
+- hold_real.mjs: 600 real questions taught with answers, 12,155 cells taking part: felt by sound of words 100%, by meaning 96.5%; small words gone and order turned: the same (weak test: order never counted). NEW questions: 0.5 to 1.5%. So the cells remember, they do not yet work out what they were not taught. That is the next problem.
+- Learning is 4.6 times faster (loosen in engine.js).
 - SimpleQA 200-999 with Wikipedia: 21.9% (Qwen4-35B-A3B 12.9% without web, stricter counting).
 - Sharing: a lesson reaches others only after three different connections gave it alike; the filter still lets "john smith lives here" into the store. Census name lists lie in bench/names for the cure.
 - bench/webdev: 539 practice pages, collecting stopped with the session; not needed when the library goes.
