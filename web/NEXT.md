@@ -4,8 +4,9 @@
 - Live: the chatbot page with pictures, sounds, asking Wikipedia after a yes, and the lasting local memory with Forget. Still with the library; it stays until the cells-only brain is measured.
 - Measured: thinking 80 instead of 20 ms: spoken words 65.6 -> 71.7%; twice the cells: no gain; without the brain stem: no real difference.
 - hold.mjs (made-up cues, 100,000 cells, no library): 4,096 cells taking part: 2,000 facts 99.5%, 4,000 facts 58%. 12,155 taking part: 4,000 facts 100%, changed cues too. 200,000 cells with 32,768 crashed (cause not known); groups make it needless.
-- hold_groups.mjs: groups of cells, each with its own facts, the strongest pull answers: 4 groups 100% of 2,000. 1 million cells, 40,000 facts: job brainhold1m.
+- hold_groups.mjs: groups of cells, each with its own facts, the strongest pull answers: 4 groups 100% of 2,000. 1 million cells in 10 groups (121,550 taking part): 40,000 made-up facts, 100% of 300 asked, changed cues too, 49 ms for each group. The limit is not found yet.
 - hold_real.mjs: 600 real questions taught with answers, 12,155 cells taking part: felt by sound of words 100%, by meaning 96.5%; small words gone and order turned: the same (weak test: order never counted). NEW questions: 0.5 to 1.5%. So the cells remember, they do not yet work out what they were not taught. That is the next problem.
+- hold_read.mjs: the cells READ sentences (796, from pages fetched for these questions) and answer new questions: 4 of 54 right; the best word match with nothing forgotten: 6 of 54. On 181 questions that limit is 8.8%. So how a question finds its sentence is the weak point, not memory. Next: let the cells learn which words of a question matter, as the sentence chooser did.
 - Learning is 4.6 times faster (loosen in engine.js).
 - SimpleQA 200-999 with Wikipedia: 21.9% (Qwen4-35B-A3B 12.9% without web, stricter counting).
 - Sharing: a lesson reaches others only after three different connections gave it alike; the filter still lets "john smith lives here" into the store. Census name lists lie in bench/names for the cure.
