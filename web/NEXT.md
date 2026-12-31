@@ -1,6 +1,7 @@
 # DISCONTINUED, stored on 31 Dec 2026
 Owner, 31 Dec: "ik what, forget it, prepare everything to store brain as a side project discontinued, including the site, don't take anythignf romthe air tho". So: nobody works on it, nothing is taken off the air.
 - Online and staying: https://human-cell-brain.ablit.workers.dev, built from commit 641f7129 (sha256 of the page starts 0292abed), old cells with the library.
+- THE LIVE PAGE NEEDS: the Cloudflare Worker human-cell-brain with its D1 store, and this GitHub repository staying public with its branch `mind` (the library is read from there, web/server.js). Never delete, rename or make it private. Archiving the repository on GitHub was not done: the robot .github/workflows/read.yml still writes to it.
 - In main but NOT online: Art's Tests section and slider look (the slider still counts cells, not seconds), two small page fixes. Do not deploy main without finishing or taking out the slider.
 - Best finds: cells with branches (paq_cells.mjs), 1 in 100 cells firing, a second look (brain1m.mjs). Numbers below. Behind Qwen4-35B-A3B on every test compared.
 - Stopped unread: job brain1m2 (1 million cells with the second look). To repeat: ACTIVE=.01 SECOND=5 node brain1m.mjs 50 11000 1000 20000 7
