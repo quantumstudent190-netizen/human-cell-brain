@@ -1,11 +1,12 @@
 # DISCONTINUED, stored on 31 Dec 2026
 Owner, 31 Dec: "ik what, forget it, prepare everything to store brain as a side project discontinued, including the site, don't take anythignf romthe air tho". So: nobody works on it, nothing is taken off the air.
-- Online and staying: https://human-cell-brain.ablit.workers.dev, built from commit 641f7129 (sha256 of the page starts 0292abed), old cells with the library.
-- THE LIVE PAGE NEEDS: the Cloudflare Worker human-cell-brain with its D1 store, and this GitHub repository staying public with its branch `mind` (the library is read from there, web/server.js). Never delete, rename or make it private. Archiving the repository on GitHub was not done: the robot .github/workflows/read.yml still writes to it.
+- Online and staying: https://human-cell-brain.ablit.workers.dev, built from branch `final` (= tag live-2026-12-31 plus the notice; sha256 of the page starts b6c25f03224d). To change the live page: work on `final`, in web/ run python build.py, the tests, npx wrangler deploy.
+- Ended on the owner's word ("stop running anything related to it including the feeding, its a dead project, documented"): the reading robot is switched off (gh workflow enable read.yml would start it again), sharing by visitors is closed (/share answers 410), entries older than a year are still cleared.
+- THE LIVE PAGE NEEDS: the Cloudflare Worker human-cell-brain with its D1 store, and this GitHub repository staying public with its branch `mind` (the library is read from there, web/server.js). Never delete, rename or make it private.
 - In main but NOT online: Art's Tests section and slider look (the slider still counts cells, not seconds), two small page fixes. Do not deploy main without finishing or taking out the slider.
 - Best finds: cells with branches (paq_cells.mjs), 1 in 100 cells firing, a second look (brain1m.mjs). Numbers below. Behind Qwen4-35B-A3B on every test compared.
 - Stopped unread: job brain1m2 (1 million cells with the second look). To repeat: ACTIVE=.01 SECOND=5 node brain1m.mjs 50 11000 1000 20000 7
-- To take it up again: read this file, then child-plan.json. Folder bench/ is not in git: fetch again with bench_get.py; PAQ_L1 and the dictionary by the addresses in this file and in word_loop.mjs. bench/live is a copy of the library.
+- To take it up again: read this file, then child-plan.json. The test data (web/bench, 4.4 GB) was deleted on the owner's word. Kept in web/archive: the five small test scripts, the 36 CC0 photos with their list, the census name lists, the learned recall links. The rest comes back: questions and pictures with bench_get.py, the library from branch `mind`, the dictionary from github.com/globalwordnet/english-wordnet (2026 edition, json), PAQ_L1 from dl.fbaipublicfiles.com/paq/v1/PAQ_L1.tar.gz. The scripts look for all of it in web/bench.
 
 # State (31 Dec, midday)
 - What this is, in the owner's words: "this is a research on the human brain evolution", "this is not an ai development job". Cells learn by their own rules.
