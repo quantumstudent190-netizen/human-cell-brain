@@ -1,36 +1,36 @@
 {
  "webquestions": {
-  "right": 16.4,
-  "answered": 77.5,
-  "wordsSaid": 28,
+  "right": 18,
+  "answered": 84.7,
+  "wordsSaid": 26,
   "chance": 0
  },
  "nq": {
-  "right": 9.8,
-  "answered": 53,
+  "right": 13.5,
+  "answered": 66.1,
   "wordsSaid": 29,
   "chance": 0
  },
  "triviaqa": {
-  "right": 11,
-  "answered": 29.2,
+  "right": 15.9,
+  "answered": 37.9,
   "wordsSaid": 27,
   "chance": 0
  },
  "arc_easy": {
-  "right": 42.4,
+  "right": 45.3,
   "chance": 25
  },
  "arc_challenge": {
-  "right": 20.1,
+  "right": 21.5,
   "chance": 25
  },
  "openbookqa": {
-  "right": 19.1,
+  "right": 20.6,
   "chance": 25
  },
  "commonsenseqa": {
-  "right": 31.1,
+  "right": 30.1,
   "chance": 20
  },
  "boolq": {
