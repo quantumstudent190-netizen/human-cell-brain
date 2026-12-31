@@ -22,7 +22,7 @@ const photo=rgb=>{const o=F32(LOOKS),x=F32(108),soft=.25;for(let r=0;r<27;r++)fo
 // WHAT THINGS LOOK AND SOUND LIKE. Two more skills in the cells that talk: one names what it sees or hears, and the way back paints or plays what a word makes it think of (seeing and imagining share their areas, Kosslyn 1995).
 // It knows only what it was shown. Every name keeps a link from the cells that fire at the word to the points of the picture
 class Sense{
-  constructor(talker,kind){this.t=talker;this.kind=kind;this.names=[];this.last=null;this.b=new Brain({cells:talker.b.cells,senses:kind==="photo"?LOOKS:PITCH*(MOMENT+1),actions:64,trace:0,width:.5,active:.1,ms:20,seed:1});this.size=kind==="photo"?3072:PITCH*(MOMENT+1);this.back=new Map}
+  constructor(talker,kind){this.t=talker;this.kind=kind;this.names=[];this.last=null;this.b=new Brain({cells:talker.b.cells,senses:kind==="photo"?LOOKS:PITCH*(MOMENT+1),actions:64,trace:0,width:.5,active:.1,ms:80,seed:1});this.size=kind==="photo"?3072:PITCH*(MOMENT+1);this.back=new Map}
   feel(x){return this.kind==="photo"?photo(x):ear(x)}
   points(x,f){return this.kind==="photo"?Float32Array.from(x,v=>v/255):f}
   // the cells that fire at a word
