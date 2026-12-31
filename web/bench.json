@@ -1,0 +1,94 @@
+{
+ "webquestions": {
+  "right": 15.9,
+  "answered": 77.4,
+  "wordsSaid": 25,
+  "chance": 0
+ },
+ "nq": {
+  "right": 9.1,
+  "answered": 52.3,
+  "wordsSaid": 27,
+  "chance": 0
+ },
+ "triviaqa": {
+  "right": 11.2,
+  "answered": 29,
+  "wordsSaid": 26,
+  "chance": 0
+ },
+ "arc_easy": {
+  "right": 42,
+  "chance": 25
+ },
+ "arc_challenge": {
+  "right": 19.7,
+  "chance": 25
+ },
+ "openbookqa": {
+  "right": 20.3,
+  "chance": 25
+ },
+ "commonsenseqa": {
+  "right": 30.6,
+  "chance": 20
+ },
+ "boolq": {
+  "right": null,
+  "cannot": true,
+  "chance": 61.4
+ },
+ "babi": {
+  "right": null,
+  "cannot": true,
+  "chance": 16
+ },
+ "simlex": {
+  "spearman": 0.188,
+  "chance": 0
+ },
+ "wordsim": {
+  "spearman": 0.602,
+  "chance": 0
+ },
+ "mnist": {
+  "right": 96.6,
+  "learnedFrom": 6000,
+  "chance": 10
+ },
+ "fashion": {
+  "right": 82.6,
+  "learnedFrom": 6000,
+  "chance": 10
+ },
+ "cartpole": {
+  "score": 388.8,
+  "each": [
+   296,
+   441,
+   430
+  ],
+  "tries": 300,
+  "chance": 22.3
+ },
+ "mountaincar": {
+  "score": -200,
+  "each": [
+   -200,
+   -200,
+   -200
+  ],
+  "tries": 300,
+  "chance": -200
+ },
+ "acrobot": {
+  "score": -154.5,
+  "each": [
+   -163,
+   -176,
+   -125
+  ],
+  "tries": 300,
+  "chance": -498.7
+ }
+}

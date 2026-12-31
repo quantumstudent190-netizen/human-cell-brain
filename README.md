@@ -35,13 +35,16 @@ The tests repeat what was found in people, in a very small form. The strength of
 ## Its big memory
 Cells can keep about 400 answers. People do not keep everything in mind either, so it got a **long-term memory** beside the cells.
 
-1. A robot reads Wikipedia four times a day, on GitHub, without anybody's PC. It takes the ready-made weekly files, so no server is asked page by page, and it keeps to `robots.txt`.
-2. It keeps the first sentences of each page as a fact, with its source. The facts lie in the branch [`memory`](../../tree/memory).
+1. A robot reads four times a day, on GitHub, without anybody's PC: Wikipedia from its ready-made weekly files, and the open web from [FineWeb-Edu](https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu), a chosen part of [Common Crawl](https://commoncrawl.org). It asks no website itself, so none is burdened. The other side: web pages in it are months or years old.
+2. It keeps the beginning of each page and its fact box, with the source, and makes an index of every word. All of it lies in the branch [`mind`](../../tree/mind).
 3. Before it saves, the memory must pass an exam: 400 facts asked in other words, and 100 made-up names it must not know. Worse than before = nothing is saved.
 4. You ask something: the fact is looked up, the cells learn it at once, and the cells answer.
-5. The memory has room for 400 MB. When it is full, pages that hardly anybody reads are forgotten first.
+5. There is room for 650 MB of encyclopedia text and 250 MB of web text. When it is full, pages that hardly anybody reads are forgotten first.
+6. Which sentence answers best was learned from questions with known answers (`web/rank.py`). Which words mean something alike was learned from reading only (`web/words.py`).
 
-It reads the beginnings of Wikipedia pages only, not the whole internet. It looks facts up by the words of the title. It does not understand them, and it cannot put two facts together.
+**How much can it hold?** The cells: some hundred answers. The library: GitHub asks for less than 5 GB in one repository, so about ten times more than now. Its release files have no total limit, only 2 GB each; that is the way to grow later.
+
+It does not understand what it reads, and it cannot put two facts together.
 
 ## One shared mind
 Only when a visitor switches it on:
@@ -64,7 +67,15 @@ It can be put on any task with numbers in, a choice out, and "right" or "wrong".
 | Remember what it saw one step ago (with short memory on) | 100% | 33% |
 | Add two numbers whose sum it was never told | **0%** | 11% |
 
-So it learns patterns, not rules it could carry over to new sums. `node test.js tasks` repeats this table.
+So the cells learn patterns, not rules. `node test.js tasks` repeats this table.
+
+**Rules** are found by another part (`web/rules.js`). It gets two abilities: keep the order of what it hears, and do a thing again and again. From counting and two solved examples of a sign it tries out what explains them all. So "2 + 3 = 5" leads to 991 + 877, plus leads to times, and a sign you made up works too. `node test_rules.mjs` proves it on 200 new sums.
+
+## Known tests
+The page shows how it does in 16 public tests, beside plain guessing. `web/bench.json` holds the numbers, `node bench.mjs all test` repeats them. For the three question tests an answer counts when it stands in the sentence the brain says. That is easier than "exact match" in papers, so do not compare the two. The sentence chooser was trained on other questions of the same three collections.
+
+## Make something
+In the workshop the same cells that talk learn your drawings, your groups of words, a maze you paint, or to balance a pole. What you made can be saved as a file or a link. It holds your examples, and whoever opens it lets a brain learn them again.
 
 ## Which cell is best?
 Four kinds were raced. The page offers the human cell and the evolved one.
@@ -125,6 +136,7 @@ The cell data belongs to the Allen Institute and may not be used commercially wi
 - Allen Cell Types Database, Allen Institute for Brain Science, 2015, https://celltypes.brain-map.org
 - T. C. Potjans, M. Diesmann, "The cell-type specific cortical microcircuit", Cerebral Cortex, 2014
 - Facts of the big memory: the authors of [Wikipedia](https://en.wikipedia.org) and [Simple English Wikipedia](https://simple.wikipedia.org), CC BY-SA 4.0. That branch has its own license
+- Web pages of the big memory: FineWeb-Edu, Hugging Face, ODC-By 1.0, made from Common Crawl; the texts belong to their authors
 - List of dirty words: Shutterstock, CC BY 4.0, https://github.com/LDNOOBW
 - The sources of the 42 inborn likes and fears stand beside each one in `web/data.js`
 
