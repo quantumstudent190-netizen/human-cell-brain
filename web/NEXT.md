@@ -46,3 +46,8 @@
   - So 0.01 is the best mix: 2,500 in 20,000 cells = about 125,000 for 1 million cells IF groups add up as before (not run at 1 million). Answers come about twice as fast. Not in the shipped engine yet.
 - Word loop with the cells (1,293 words, 100,000 cells; plain maths 0.336 with 5,242 words): 0.1 firing: 0.038 (failed); 0.004: 0.213, with reading 0.331 (reading alone 0.258). Goal 299/3 asks for nine tenths of plain maths: NOT reached. 0.01: time over.
 - Next: 1 million cells at 0.01 through jobs.py; then real PAQ questions in the cells (most asked topics first), new questions asked; a learned second look at the five nearest.
+- 1 MILLION CELLS, 1 in 100 firing (50 groups of 20,000, 2,500 made-up facts each = 125,000): 87% remembered, changed cues 72% (300 asked), 486 s, 24 ms for each group. My guess of 99% from one group was too high: with 50 groups the wrong group sometimes pulls harder. Not compared with 10 larger groups yet.
+- REAL QUESTIONS IN THE CELLS (paq_cells.mjs, 300 untouched NQ questions, 2,000 ready questions taught, 1,496 of them picked because they are alike; so it measures finding, not how much it knows): plain word match 73 right.
+  - 20,000 cells: 0.01 firing: 37; 0.03: 25. 100,000 cells: 0.01: 56; 0.03: 40; 0.003: 58. 0.005: time over.
+  - Taught questions asked again: 85 to 92%, where made-up facts gave 100%: real questions look alike, so their cells overlap. That is the next weak point.
+- Art's two page fixes are joined into main, look test ALL OK in three parts (node test_look.mjs - - desk,laptop and so on; the whole takes longer than 105 s). NOT live: goes with the next release; tell Art then.
