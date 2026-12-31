@@ -1,9 +1,9 @@
-// node bench.mjs NAME [dev|test] : the brain on well-known public tests. Fetch them first: python bench_get.py ; the big memory: git clone --depth 1 --branch memory REPO bench/mem
+// node bench.mjs NAME [dev|test] : the brain on well-known public tests. Fetch them first: python bench_get.py ; the big memory: git clone --depth 1 --branch mind REPO bench/live
 // "test" is only for the report. Everything is improved on "dev". `node bench.mjs all` runs all on test and writes bench.json
 import fs from"fs";import{createRequire}from"module";import{fileURLToPath}from"url";import path from"path";import{execFile}from"child_process";import{Library,open}from"./read.mjs";
 const here=path.dirname(fileURLToPath(import.meta.url)),R=f=>fs.readFileSync(`${here}/${f}`,"utf8"),B=here+"/bench/",m={exports:{}};new Function("module","require","performance",R("data.js")+R("human.js")+R("engine.js")+R("eye.js")+R("talk.js").replace("//MEMORY\n",()=>R("memory.js")))(m,createRequire(import.meta.url),performance);
 const{Brain,Talker,rng}=m.exports,J=(n,s)=>JSON.parse(fs.readFileSync(B+n+(s?"."+s:"")+".json","utf8")),pc=x=>+(100*x).toFixed(1),norm=t=>String(t).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/\b(a|an|the)\b/g," ").replace(/[^\p{L}\p{N}]+/gu," ").trim();
-const{edges,Meaning}=m.exports,mean=fs.existsSync(here+"/dist/words.bin")?new Meaning(new Uint8Array(fs.readFileSync(here+"/dist/words.bin"))):null,lib=()=>{const l=new Library(open(process.env.MEM||B+"mind"));l.mean=mean;return l};
+const{edges,Meaning}=m.exports,mean=fs.existsSync(here+"/dist/words.bin")?new Meaning(new Uint8Array(fs.readFileSync(here+"/dist/words.bin"))):null,lib=()=>{const l=new Library(open(process.env.MEM||B+"live"));l.mean=mean;return l};
 const inside=(say,answers)=>{const s=" "+norm(say)+" ";return answers.some(a=>norm(a)&&s.includes(" "+norm(a)+" "))};
 // facts: is a right answer inside what it says? that is easier than "exact match" in papers, so never compare the two
 const facts=n=>async s=>{const l=lib(),Q=J(n,s);let ok=0,said=0,words=0;for(const x of Q){const f=await l.find(x.q);if(!f)continue;said++;words+=f.say.split(" ").length;ok+=inside(f.say,x.a)}return{right:pc(ok/Q.length),answered:pc(said/Q.length),wordsSaid:Math.round(words/said),chance:0}};
