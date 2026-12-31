@@ -1,6 +1,6 @@
 """python bench_get.py : fetches the public benchmarks into bench/ (never committed; each keeps the license of its makers) in one simple shape.
 test = the split a paper reports on; dev = a piece of the training split, the only one looked at while the brain is improved."""
-import gzip, io, json, random, urllib.request, zipfile
+import gzip, io, json, random, re, urllib.request, zipfile
 from pathlib import Path
 import pandas as pd
 H = Path(__file__).parent/"bench"; H.mkdir(exist_ok=True); UA = {"User-Agent": "HumanCellBrainBot/1.0 (https://human-cell-brain.ablit.workers.dev)"}
@@ -29,6 +29,14 @@ def babi():
     r = lambda s: [{"p": x["passage"], "q": x["question"], "a": x["answer"], "t": int(x["task"])} for x in hf("Muennighoff/babi", "default", s)]
     te, tr = r("test"), r("train"); random.Random(7).shuffle(te); random.Random(7).shuffle(tr); pick = lambda rows, n: [x for t in range(1, 21) for x in [y for y in rows if y["t"] == t][:n]]
     save("babi", pick(te, 100), pick(tr, 100), 2000)
+def simpleqa():      # kept in the order of its makers: questions 0 to 199 are used to improve the looking up, 200 to 999 only to measure
+    rows = hf("google/simpleqa-verified", "simpleqa_verified", "eval"); assert len(rows) == 1000
+    (H/"simpleqa.test.json").write_text(json.dumps([{"q": r["problem"], "a": [r["answer"]]+[x for x in [re.sub(r"\s*\([^)]*\)", "", r["answer"]).strip(" .")] if x and x != r["answer"]], "t": r["answer_type"]} for r in rows], ensure_ascii=False), encoding="utf-8"); print("simpleqa", len(rows))
+def mmlu():
+    for s, n in (("test", "test"), ("validation", "dev")):
+        t = hf("cais/mmlu", "all", s); random.Random(1).shuffle(t); t = [{"q": r["question"], "o": list(r["choices"]), "k": int(r["answer"]), "s": r["subject"]} for r in t]
+        (H/f"mmlu.{n}.json").write_text(json.dumps(t, ensure_ascii=False), encoding="utf-8"); print("mmlu", n, len(t))
+        if n == "test": (H/"mmlu1000.test.json").write_text(json.dumps(t[:1000], ensure_ascii=False), encoding="utf-8")
 def simlex():
     z = zipfile.ZipFile(io.BytesIO(get("https://fh295.github.io/SimLex-999.zip"))); t = z.read("SimLex-999/SimLex-999.txt").decode().splitlines(); (H/"simlex.json").write_text(json.dumps([[l.split("\t")[0], l.split("\t")[1], float(l.split("\t")[3])] for l in t[1:]])); print("simlex", len(t)-1)
 def wordsim():
@@ -37,4 +45,4 @@ def pictures():
     for n, b in (("mnist", "https://storage.googleapis.com/cvdf-datasets/mnist/"), ("fashion", "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/")):
         for f in ("train-images-idx3-ubyte", "train-labels-idx1-ubyte", "t10k-images-idx3-ubyte", "t10k-labels-idx1-ubyte"): (H/f"{n}-{f}").write_bytes(gzip.decompress(get(b+f+".gz")))
         print(n, "whole")
-for f in (webquestions, nq, triviaqa, arc_easy, arc_challenge, openbookqa, commonsenseqa, boolq, babi, simlex, wordsim, pictures): tryit(f)
+for f in (webquestions, nq, triviaqa, arc_easy, arc_challenge, openbookqa, commonsenseqa, boolq, simpleqa, mmlu, babi, simlex, wordsim, pictures): tryit(f)

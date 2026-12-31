@@ -13,13 +13,16 @@ const ear=(()=>{const N=512,cos=F32(N/2),sin=F32(N/2),win=F32(400);for(let i=0;i
     // two views, so that nothing gets lost: how it changes in time, and which pitches it has on the whole
     const u=F32(PITCH*MOMENT+PITCH),B=PITCH*MOMENT;let all=0;for(let p=0;p<PITCH;p++){let a=0;for(let m=0;m<MOMENT;m++)a+=o[m*PITCH+p]/MOMENT;for(let m=0;m<MOMENT;m++)u[m*PITCH+p]=o[m*PITCH+p]-a;u[B+p]=a;all+=a/PITCH}for(let p=0;p<PITCH;p++)u[B+p]-=all;
     const size=(a,b)=>{let q=0;for(let k=a;k<b;k++)q+=u[k]*u[k];return Math.sqrt(q)||1},g=.8/size(0,B),h=.6/size(B,B+PITCH);return u.map((v,k)=>v*(k<B?g:h))}})();
-// THE EYE FOR PHOTOS. 32 x 32 points in red, green, blue: lines as in eye.js, and colours in pairs that calm each other down, red against green and blue against yellow (Hering 1892)
-const photo=rgb=>{const g=F32(784),c=F32(4*4*3);for(let r=0;r<32;r++)for(let q=0;q<32;q++){const i=(r*32+q)*3,R=rgb[i],G=rgb[i+1],B=rgb[i+2],k=((r>>3)*4+(q>>3))*3;c[k]+=(R-G)/255/64;c[k+1]+=((R+G)/2-B)/255/64;c[k+2]+=((R+G+B)/3-128)/255/64}
-  for(let r=0;r<28;r++)for(let q=0;q<28;q++){const i=(Math.round(r*31/27)*32+Math.round(q*31/27))*3;g[r*28+q]=.3*rgb[i]+.59*rgb[i+1]+.11*rgb[i+2]}const e=edges(g),o=F32(e.length+48);let s=0;for(const v of c)s+=v*v;s=Math.sqrt(s)||1;for(let i=0;i<e.length;i++)o[i]=.85*e[i];for(let i=0;i<48;i++)o[e.length+i]=.5*c[i]/s;return o};
+// THE EYE FOR PHOTOS. 32 x 32 points in red, green, blue. It knows from the start the small pieces that photos are made of (filters.js), looks everywhere for each of them, and keeps in which quarter it saw how much of it, light on dark and dark on light apart
+const LOOKS=PIECES*2*4,PIECEW=(()=>{const b=atob(PIECE),o=F32(b.length);for(let i=0;i<o.length;i++)o[i]=(b.charCodeAt(i)<<24>>24)*STEP;return o})();
+const photo=rgb=>{const o=F32(LOOKS),x=F32(108),soft=.25;for(let r=0;r<27;r++)for(let q=0;q<27;q++){let m=0,k=0;for(let i=0;i<6;i++)for(let j=0;j<18;j++)m+=x[k++]=rgb[((r+i)*32+q)*3+j];m/=108;let v=0;for(k=0;k<108;k++){x[k]-=m;v+=x[k]*x[k]}v=1/Math.sqrt(v/108+10);const at=((r>13)*2+(q>13))*PIECES*2;
+    for(let p=0;p<PIECES;p++){let e=0;const w=p*108;for(k=0;k<108;k++)e+=PIECEW[w+k]*x[k];e*=v;if(e>soft)o[at+p*2]+=e-soft;else if(e<-soft)o[at+p*2+1]-=e+soft}}
+  // what every photo has says nothing: only the difference from the usual counts
+  let s=0;for(let i=0;i<LOOKS;i++){o[i]=Math.sqrt(o[i]);s+=o[i]}s/=LOOKS;let q=0;for(let i=0;i<LOOKS;i++){o[i]-=s;q+=o[i]*o[i]}q=Math.sqrt(q)||1;for(let i=0;i<LOOKS;i++)o[i]/=q;return o};
 // WHAT THINGS LOOK AND SOUND LIKE. Two more skills in the cells that talk: one names what it sees or hears, and the way back paints or plays what a word makes it think of (seeing and imagining share their areas, Kosslyn 1995).
 // It knows only what it was shown. Every name keeps a link from the cells that fire at the word to the points of the picture
 class Sense{
-  constructor(talker,kind){this.t=talker;this.kind=kind;this.names=[];this.last=null;this.b=new Brain({cells:talker.b.cells,senses:kind==="photo"?EDGE*PLACE*PLACE+48:PITCH*(MOMENT+1),actions:64,trace:0,width:.5,active:.1,ms:20,seed:1});this.size=kind==="photo"?3072:PITCH*(MOMENT+1);this.back=new Map}
+  constructor(talker,kind){this.t=talker;this.kind=kind;this.names=[];this.last=null;this.b=new Brain({cells:talker.b.cells,senses:kind==="photo"?LOOKS:PITCH*(MOMENT+1),actions:64,trace:0,width:.5,active:.1,ms:20,seed:1});this.size=kind==="photo"?3072:PITCH*(MOMENT+1);this.back=new Map}
   feel(x){return this.kind==="photo"?photo(x):ear(x)}
   points(x,f){return this.kind==="photo"?Float32Array.from(x,v=>v/255):f}
   // the cells that fire at a word
