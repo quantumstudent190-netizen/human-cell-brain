@@ -29,7 +29,7 @@ header:not(.solid){background:linear-gradient(var(--tone,var(--ground)) 55%,tran
 .scene{position:absolute;top:64px;bottom:44px;width:min(42vw,600px);left:clamp(16px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:16px;pointer-events:none;will-change:transform,opacity;opacity:0;transition:opacity .16s ease-in}.scene.on{opacity:1;transition:opacity .28s ease-out .14s}
 .scene.r{left:auto;right:clamp(16px,4vw,56px)}.scene>*{pointer-events:none}.scene.on>*{pointer-events:auto}
 .scene>p{max-width:32em}@media(min-width:1200px) and (min-height:800px){.scene>p:not(.out){font-size:20px;line-height:1.45}}
-.log{height:clamp(88px,calc(100svh - 610px),420px);overflow:auto;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere;overscroll-behavior:auto}.log::before{content:"";margin-top:auto}
+.log{height:clamp(88px,calc(100svh - 610px),420px);overflow:auto;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere;overscroll-behavior:auto}.log::before{content:"";margin-top:auto}.log{transition:height .35s cubic-bezier(.2,.7,.2,1)}#log:not(:has(.me)){height:34px}
 .check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:400}.check input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--deep)}
 .me,.it{max-width:88%;padding:7px 14px;border-radius:16px}.me{align-self:flex-end;background:var(--deep);color:#fff;border-bottom-right-radius:4px}.it{align-self:flex-start;background:var(--field);border-bottom-left-radius:4px;font-weight:600}.note{color:var(--soft);font-size:16px}
 .out{min-height:1.5em;font-weight:600}
@@ -234,7 +234,7 @@ addEventListener("popstate",()=>go(location.hash.slice(1)));
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();if(a.hash!==location.hash)history.pushState(null,"",a.hash);go(a.hash.slice(1))});
 document.addEventListener("focusin",e=>{const s=e.target.closest(".scene");if(!s||!step)return;const i=scenes.indexOf(s);if(Math.abs(P-i)>.36&&e.target.matches(":focus-visible")){go(s.id,true);P=i;s.style.transform="";for(const x of scenes){x.style.transition="none";x.classList.toggle("on",x===s)}requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const x of scenes)x.style.transition=""}))}});
 let near2=1,close=1;$("closer").onclick=()=>{close=Math.min(3,close*1.35)};$("further").onclick=()=>{close=Math.max(.5,close/1.35)};
-let then=0;function play(t){requestAnimationFrame(play);const dt=Math.min(.1,(t-then)/1000);then=t;const end=step?film.offsetTop+step*far():0;
+let then=0;function play(t){requestAnimationFrame(play);const dt=clamp((t-then)/1000,0,.1);then=t;const end=step?film.offsetTop+step*far():0;
  if(step){const y=chat()?1+clamp((scrollY-film.offsetTop)/step,0,far()):0,u=glide?glide.u=Math.min(1,glide.u+dt/.9):1;if(u===1)glide=null;P=frozen?y:glide?glide.from+(y-glide.from)*Math.min(1,u*u*(3-2*u)):Math.abs(y-P)<.0005?y:P+(y-P)*(1-Math.exp(-dt*11));
   scenes.forEach((s,i)=>{const d=P-i;s.style.transform=`translateY(${(-d*110).toFixed(1)}px)`;s.classList.toggle("on",Math.abs(d)<.5)});$("live").style.opacity=1}
  else{const y=scenes.findIndex(s=>s.getBoundingClientRect().bottom>innerHeight*.4);P=0}
