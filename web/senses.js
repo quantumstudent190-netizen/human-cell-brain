@@ -14,7 +14,7 @@ const ear=(()=>{const N=512,cos=F32(N/2),sin=F32(N/2),win=F32(400);for(let i=0;i
     const u=F32(PITCH*MOMENT+PITCH),B=PITCH*MOMENT;let all=0;for(let p=0;p<PITCH;p++){let a=0;for(let m=0;m<MOMENT;m++)a+=o[m*PITCH+p]/MOMENT;for(let m=0;m<MOMENT;m++)u[m*PITCH+p]=o[m*PITCH+p]-a;u[B+p]=a;all+=a/PITCH}for(let p=0;p<PITCH;p++)u[B+p]-=all;
     const size=(a,b)=>{let q=0;for(let k=a;k<b;k++)q+=u[k]*u[k];return Math.sqrt(q)||1},g=.8/size(0,B),h=.6/size(B,B+PITCH);return u.map((v,k)=>v*(k<B?g:h))}})();
 // THE EYE FOR PHOTOS. 32 x 32 points in red, green, blue. It knows from the start the small pieces that photos are made of (filters.js), looks everywhere for each of them, and keeps in which quarter it saw how much of it, light on dark and dark on light apart
-const LOOKS=PIECES*2*4,PIECEW=(()=>{const b=atob(PIECE),o=F32(b.length);for(let i=0;i<o.length;i++)o[i]=(b.charCodeAt(i)<<24>>24)*STEP;return o})();
+const LOOKS=PIECES*2*4,PIECEW=(()=>{const b=atob(PIECE),o=F32(b.length);for(let i=0;i<o.length;i++)o[i]=(b.charCodeAt(i)<<24>>24)*GRAIN;return o})();
 const photo=rgb=>{const o=F32(LOOKS),x=F32(108),soft=.25;for(let r=0;r<27;r++)for(let q=0;q<27;q++){let m=0,k=0;for(let i=0;i<6;i++)for(let j=0;j<18;j++)m+=x[k++]=rgb[((r+i)*32+q)*3+j];m/=108;let v=0;for(k=0;k<108;k++){x[k]-=m;v+=x[k]*x[k]}v=1/Math.sqrt(v/108+10);const at=((r>13)*2+(q>13))*PIECES*2;
     for(let p=0;p<PIECES;p++){let e=0;const w=p*108;for(k=0;k<108;k++)e+=PIECEW[w+k]*x[k];e*=v;if(e>soft)o[at+p*2]+=e-soft;else if(e<-soft)o[at+p*2+1]-=e+soft}}
   // what every photo has says nothing: only the difference from the usual counts
@@ -38,6 +38,8 @@ const voice=o=>{const n=RATE*.64|0,x=F32(n),B=PITCH*MOMENT,mel=f=>1127*Math.log(
   let max=0;for(const v of x)max=Math.max(max,Math.abs(v));for(let i=0;i<n;i++)x[i]*=.5/(max||1)*Math.min(1,i/200,(n-1-i)/200);return x};
 // what somebody means who shows something: "this is my cat" names it, "what is this?" or no words asks
 const naming=t=>{t=String(t||"").trim();if(!t||/\?\s*$/.test(t)||/^(what|who|which|do you|can you|is (this|that|it)|guess)\b/i.test(t))return"";return clean(t.replace(/^(look|see|listen)[,!.: ]+/i,"").replace(/^(this|that|here|it|these|those)( is|'s| are)?( called| a sound of| the sound of| a picture of| a photo of)? /i,"").replace(/^(a|an|the|my) /i,"")).join(" ").slice(0,40)};
+// after "what is it?": "a dog", "it is my red ball" and "dog" are the answer. a greeting, a yes or "i do not know" are none
+const namesIt=t=>{const w=clean(t);return w.length>0&&w.length<=6&&naming(t)!==""&&(/^(it|its|this|that|thats|a|an|the|my)$/.test(w[0])?w.length>1:w.length<=2&&!/^(i|you|we|he|she|they|hi|hello|hey|bye|goodbye|yes|yeah|no|nope|ok|okay|thanks|thank|please|sorry|good|bad|never|nothing|stop|sleep|draw|play|show|paint|tell|imagine|why|how|when|where|dunno|maybe|cool|nice|wow|lol)$/.test(w[0]))};
 // "draw a cat", "what does a siren sound like?": the thing it shall think of
 const wished=t=>{const s=clean(t).join(" "),p=s.match(/^(?:please |can you |could you )?(?:draw|paint|imagine|show me|make a picture of|what does (?=.* look like$))\s*(?:me )?(?:a |an |the |my )?(.+?)(?: look like)?(?: please)?$/),h=s.match(/^(?:please |can you |could you )?(?:play|make the sound of|what does (?=.* sound like$))\s*(?:me )?(?:a |an |the |my )?(.+?)(?: sound like)?(?: please)?$/);return h?{kind:"sound",name:h[1]}:p?{kind:"photo",name:p[1]}:null};
-if(typeof module!=="undefined")Object.assign(module.exports,{voice,naming,wished,ear,photo,Sense,RATE,PITCH,MOMENT});
+if(typeof module!=="undefined")Object.assign(module.exports,{voice,namesIt,naming,wished,ear,photo,Sense,RATE,PITCH,MOMENT});

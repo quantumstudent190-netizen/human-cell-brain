@@ -26,4 +26,4 @@ X = np.array(P); X = X-X.mean(1, keepdims=True); X = X/np.sqrt(X.var(1, keepdims
 g = np.random.RandomState(1); c = Z[g.choice(len(Z), K, False)]; c /= np.linalg.norm(c, axis=1, keepdims=True)
 for _ in range(25): s = Z@c.T; j = s.argmax(1); n = np.zeros_like(c); np.add.at(n, j, Z*s[np.arange(len(Z)), j][:, None]); n += .1*c; c = n/np.linalg.norm(n, axis=1, keepdims=True)
 F = c@W; q = np.round(F/np.abs(F).max()*127).astype(np.int8); scale = float(np.abs(F).max()/127)
-open("filters.js", "w", newline="\n").write(f'// made by filters.py from {len(L)} photos in the public domain: {K} small pieces of 6 x 6 points that photos are made of\nconst PIECES={K},PIECE="{base64.b64encode(q.tobytes()).decode()}",STEP={scale:.6g};\n'); print(len(L), "photos", len(X), "pieces", os.path.getsize("filters.js"), "bytes")
+open("filters.js", "w", newline="\n").write(f'// made by filters.py from {len(L)} photos in the public domain: {K} small pieces of 6 x 6 points that photos are made of\nconst PIECES={K},PIECE="{base64.b64encode(q.tobytes()).decode()}",GRAIN={scale:.6g};\n'); print(len(L), "photos", len(X), "pieces", os.path.getsize("filters.js"), "bytes")

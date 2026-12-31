@@ -14,4 +14,5 @@ def scores():
     return "<p>Not smart like a big AI. Known public tests, asked on questions it never saw:</p><table><thead><tr><td>Test</td><td>It</td><td>Guessing</td></tr></thead><tbody>"+"".join(f"<tr><td>{n}</td><td>{cell(a[k])}</td><td>{guess(a[k])}</td></tr>" for k, n in names.items() if k in a)+"</tbody></table><p>In the first three it counts as right when the answer stands in the sentence it says.</p>"
 if (H/"page.html").exists():
     code = R("data.js")+R("human.js")+R("engine.js")+R("eye.js")+R("filters.js")+R("senses.js")+R("make.js")+R("rules.js")+R("talk.js").replace("//MEMORY\n",R("memory.js")); assert "</script" not in code.lower()
-    (H/"dist").mkdir(exist_ok=True); W("dist/index.html", R("page.html").replace("//WORKSHOP\n", R("shop.js")).replace("<!-- SCORES -->", scores()).replace("/*ENGINE*/", code)); print((H/"dist/index.html").stat().st_size, "bytes page")
+    subprocess.run(["node", "-e", "new Function(require('fs').readFileSync(0,'utf8'))"], input=code, encoding="utf-8", check=True)      # all parts together: no name twice
+    (H/"dist").mkdir(exist_ok=True); W("dist/index.html", R("page.html").replace("<!-- SCORES -->", scores()).replace("/*ENGINE*/", code)); print((H/"dist/index.html").stat().st_size, "bytes page")
