@@ -95,8 +95,10 @@ Sixteen public tests, on questions it was not improved on. `web/bench.json` hold
 
 Hard science questions are still no better than guessing. For the three question tests an answer counts when it stands in the sentence the brain says. That is easier than "exact match" in papers, so do not compare the two. The sentence chooser was trained on other questions of the same three collections.
 
-## Make something
-In the workshop the same cells that talk learn your drawings, your groups of words, a maze you paint, or to balance a pole. What you made can be saved as a file or a link. It holds your examples, and whoever opens it lets a brain learn them again.
+## Show it something
+It is a chatbot. Add a picture or a sound (or record one) and say "this is a cat": it learns the name. Without words, or with "what is this?", it says what it thinks it is. "Draw a cat" and "what does a siren sound like?" bring back how it imagines what it was shown. It knows only what you showed it, up to 64 names of each kind, and forgets them when the page is closed. Tested on real data it never saw: 44% of small photos of 10 kinds right after 6,000 examples (guessing 10%), 67% of 8 spoken words by voices it never heard (guessing 12.5%). It hears single sounds, it does not understand spoken sentences.
+
+When its library holds no answer, it asks whether it may look on Wikipedia. Only after a yes does your question go there.
 
 ## Which cell is best?
 Four kinds were raced. The page offers the human cell and the evolved one, which it calls "simple cells".

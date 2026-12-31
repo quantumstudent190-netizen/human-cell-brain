@@ -17,7 +17,9 @@ Live: https://human-cell-brain.ablit.workers.dev (the brain is one file and runs
 | web_get.py | fetches the web pages for the robot |
 | words.py, rank.py, rank_dump.mjs | learn the meaning of words from reading (`dist/words.bin`) and which sentence answers |
 | rules.js | finds the rule behind solved examples |
-| eye.js, make.js, shop.js | seeing drawings, the workshop, its side on the page |
+| eye.js, make.js | seeing drawings; skills for the benchmarks (drawings, words, maze, pole) |
+| senses.js, filters.js, filters.py | hearing, seeing photos, naming, imagining; what the eye knows from the start |
+| speed.mjs, qwen.json | how fast it answers; published results of Qwen beside ours |
 | bench_get.py, bench.mjs, ask.mjs | known public tests; `node ask.mjs "a question"` shows what it finds |
 | read.mjs | the robot, started by `.github/workflows/read.yml`; `node test_read.mjs` tests it and the server |
 | server.js, schema.sql, badwords.js | hands out the memory, takes what visitors share (Cloudflare Worker and D1) |
