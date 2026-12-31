@@ -9,8 +9,28 @@ const ear=(()=>{const N=512,cos=F32(N/2),sin=F32(N/2),win=F32(400);for(let i=0;i
     // the loudest 0.64 seconds; each pitch is heard against its own usual loudness, so a hum or a quiet voice does not matter
     const loud=F.map(f=>{let s=0;for(const v of f)s+=v;return s}),low=Math.min(...loud),L=Math.min(F.length,64);let s=0,best=-1,from=0;for(let i=0;i<F.length;i++){s+=loud[i]-low;if(i>=L)s-=loud[i-L]-low;if(i>=L-1&&s>best){best=s;from=i-L+1}}
     const o=F32(PITCH*MOMENT),c=F32(PITCH*MOMENT);for(let i=0;i<L;i++){const m=Math.min(MOMENT-1,i*MOMENT/L|0);for(let p=0;p<PITCH;p++){o[m*PITCH+p]+=F[from+i][p];c[m*PITCH+p]++}}
-    for(let k=0;k<o.length;k++)o[k]=c[k]?o[k]/c[k]:0;for(let p=0;p<PITCH;p++){let a=0;for(let m=0;m<MOMENT;m++)a+=o[m*PITCH+p]/MOMENT;for(let m=0;m<MOMENT;m++)o[m*PITCH+p]-=a}let q=0;for(const v of o)q+=v*v;q=Math.sqrt(q)||1;return o.map(v=>v/q)}})();
+    for(let k=0;k<o.length;k++)o[k]=c[k]?o[k]/c[k]:0;
+    // two views, so that nothing gets lost: how it changes in time, and which pitches it has on the whole
+    const u=F32(PITCH*MOMENT+PITCH),B=PITCH*MOMENT;let all=0;for(let p=0;p<PITCH;p++){let a=0;for(let m=0;m<MOMENT;m++)a+=o[m*PITCH+p]/MOMENT;for(let m=0;m<MOMENT;m++)u[m*PITCH+p]=o[m*PITCH+p]-a;u[B+p]=a;all+=a/PITCH}for(let p=0;p<PITCH;p++)u[B+p]-=all;
+    const size=(a,b)=>{let q=0;for(let k=a;k<b;k++)q+=u[k]*u[k];return Math.sqrt(q)||1},g=.8/size(0,B),h=.6/size(B,B+PITCH);return u.map((v,k)=>v*(k<B?g:h))}})();
 // THE EYE FOR PHOTOS. 32 x 32 points in red, green, blue: lines as in eye.js, and colours in pairs that calm each other down, red against green and blue against yellow (Hering 1892)
 const photo=rgb=>{const g=F32(784),c=F32(4*4*3);for(let r=0;r<32;r++)for(let q=0;q<32;q++){const i=(r*32+q)*3,R=rgb[i],G=rgb[i+1],B=rgb[i+2],k=((r>>3)*4+(q>>3))*3;c[k]+=(R-G)/255/64;c[k+1]+=((R+G)/2-B)/255/64;c[k+2]+=((R+G+B)/3-128)/255/64}
   for(let r=0;r<28;r++)for(let q=0;q<28;q++){const i=(Math.round(r*31/27)*32+Math.round(q*31/27))*3;g[r*28+q]=.3*rgb[i]+.59*rgb[i+1]+.11*rgb[i+2]}const e=edges(g),o=F32(e.length+48);let s=0;for(const v of c)s+=v*v;s=Math.sqrt(s)||1;for(let i=0;i<e.length;i++)o[i]=.85*e[i];for(let i=0;i<48;i++)o[e.length+i]=.5*c[i]/s;return o};
-if(typeof module!=="undefined")Object.assign(module.exports,{ear,photo,RATE,PITCH,MOMENT});
+// WHAT THINGS LOOK AND SOUND LIKE. Two more skills in the cells that talk: one names what it sees or hears, and the way back paints or plays what a word makes it think of (seeing and imagining share their areas, Kosslyn 1995).
+// It knows only what it was shown. Every name keeps a link from the cells that fire at the word to the points of the picture
+class Sense{
+  constructor(talker,kind){this.t=talker;this.kind=kind;this.names=[];this.last=null;this.b=new Brain({cells:talker.b.cells,senses:kind==="photo"?EDGE*PLACE*PLACE+48:PITCH*(MOMENT+1),actions:64,trace:0,width:.5,active:.1,ms:20,seed:1});this.size=kind==="photo"?3072:PITCH*(MOMENT+1);this.back=new Map}
+  feel(x){return this.kind==="photo"?photo(x):ear(x)}
+  points(x,f){return this.kind==="photo"?Float32Array.from(x,v=>v/255):f}
+  // the cells that fire at a word
+  thought(name){const p=this.t.b.think(this.t.sense(name),false);return[...p.i]}
+  learn(x,name){name=clean(name).join(" ").slice(0,40);if(!name)return"";let a=this.names.findIndex(n=>n.name===name);if(a<0){if(this.names.length===64)return"full";a=this.names.push({name,seen:0})-1}const f=this.feel(x),n=this.names[a];this.b.show(f,a,.3);this.b.show(f,a,.3);n.seen++;
+    // the picture grows in the links of this word: what it already thinks of moves towards what it sees
+    const p=this.points(x,f),was=this.imagine(name,true)||F32(this.size),cells=this.thought(name),r=1/Math.min(n.seen,8)/cells.length;for(const j of cells){let w=this.back.get(j);if(!w)this.back.set(j,w=F32(this.size));for(let i=0;i<w.length;i++)w[i]+=r*(p[i]-was[i])}return name}
+  name(x){if(!this.names.length)return null;const p=this.b.think(this.feel(x),false),v=this.names.map((_,a)=>Math.exp(6*this.b.dot(this.b.skill,a,p))),s=v.reduce((a,b)=>a+b),i=v.indexOf(Math.max(...v));return{name:this.names[i].name,sure:v[i]/s,strange:p.novel}}
+  imagine(name,raw=false){name=clean(name).join(" ");if(!raw&&!this.names.some(n=>n.name===name))return null;const o=F32(this.size);let k=0;for(const j of this.thought(name)){const w=this.back.get(j);if(w){k++;for(let i=0;i<o.length;i++)o[i]+=w[i]}}return k?o:null}}
+// what somebody means who shows something: "this is my cat" names it, "what is this?" or no words asks
+const naming=t=>{t=String(t||"").trim();if(!t||/\?\s*$/.test(t)||/^(what|who|which|do you|can you|is (this|that|it)|guess)\b/i.test(t))return"";return clean(t.replace(/^(look|see|listen)[,!.: ]+/i,"").replace(/^(this|that|here|it|these|those)( is|'s| are)?( called| a sound of| the sound of| a picture of| a photo of)? /i,"").replace(/^(a|an|the|my) /i,"")).join(" ").slice(0,40)};
+// "draw a cat", "what does a siren sound like?": the thing it shall think of
+const wished=t=>{const s=clean(t).join(" "),p=s.match(/^(?:please |can you |could you )?(?:draw|paint|imagine|show me|make a picture of|what does (?=.* look like$))\s*(?:me )?(?:a |an |the |my )?(.+?)(?: look like)?(?: please)?$/),h=s.match(/^(?:please |can you |could you )?(?:play|make the sound of|what does (?=.* sound like$))\s*(?:me )?(?:a |an |the |my )?(.+?)(?: sound like)?(?: please)?$/);return h?{kind:"sound",name:h[1]}:p?{kind:"photo",name:p[1]}:null};
+if(typeof module!=="undefined")Object.assign(module.exports,{naming,wished,ear,photo,Sense,RATE,PITCH,MOMENT});
