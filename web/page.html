@@ -235,7 +235,7 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
 document.addEventListener("focusin",e=>{const s=e.target.closest(".scene");if(!s||!step)return;const i=scenes.indexOf(s);if(Math.abs(P-i)>.36&&e.target.matches(":focus-visible")){go(s.id,true);P=i;s.style.transform="";for(const x of scenes){x.style.transition="none";x.classList.toggle("on",x===s)}requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const x of scenes)x.style.transition=""}))}});
 let near2=1,close=1;$("closer").onclick=()=>{close=Math.min(3,close*1.35)};$("further").onclick=()=>{close=Math.max(.5,close/1.35)};
 let then=0;function play(t){requestAnimationFrame(play);const dt=Math.min(.1,(t-then)/1000);then=t;const end=step?film.offsetTop+step*far():0;
- if(step){const y=chat()?1+clamp((scrollY-film.offsetTop)/step,0,far()):0,u=glide?glide.u=Math.min(1,glide.u+dt/.9):1;if(u===1)glide=null;P=frozen?y:glide?glide.from+(y-glide.from)*u*u*(3-2*u):Math.abs(y-P)<.0005?y:P+(y-P)*(1-Math.exp(-dt*11));
+ if(step){const y=chat()?1+clamp((scrollY-film.offsetTop)/step,0,far()):0,u=glide?glide.u=Math.min(1,glide.u+dt/.9):1;if(u===1)glide=null;P=frozen?y:glide?glide.from+(y-glide.from)*Math.min(1,u*u*(3-2*u)):Math.abs(y-P)<.0005?y:P+(y-P)*(1-Math.exp(-dt*11));
   scenes.forEach((s,i)=>{const d=P-i;s.style.transform=`translateY(${(-d*110).toFixed(1)}px)`;s.classList.toggle("on",Math.abs(d)<.5)});$("live").style.opacity=1}
  else{const y=scenes.findIndex(s=>s.getBoundingClientRect().bottom>innerHeight*.4);P=0}
  if(P>1.15&&!$("hint").hidden)hint(false);if(Math.abs(P-Math.round(P))>.12)close=1;near2+=(close-near2)*(frozen?1:1-Math.exp(-dt*8));$("near").style.opacity=clamp(1.6-Math.abs(P-Math.round(P))*6);
