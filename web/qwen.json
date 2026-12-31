@@ -1,0 +1,5 @@
+{"model":"Qwen4-35B-A3B","read":"2026-12-31","note":"Published results of others, not measured here. Qwen answers from its own head; our brain may look things up. The way of counting differs: see each line.",
+"tests":{
+ "mmlu":{"qwen":90.47,"source":"https://huggingface.co/RedHatAI/Qwen4-35B-A3B-NVFP4","how":"BF16, 5 examples shown first, all 14,015 questions","brain":27.5,"brainHow":"1,000 of the questions drawn by lot, no examples shown","guessing":25},
+ "simpleqa_verified":{"qwen":12.9,"source":"https://www.benchmarkalmanac.com/models/qwen4-35b-a3b/","how":"Epoch AI run, 1,000 questions, no web","brain":1.9,"brainHow":"own library; counted when the answer stands in the sentence it says, which is easier than the real rule","guessing":0},
+ "gpqa_diamond":{"qwen":83.84,"source":"https://huggingface.co/RedHatAI/Qwen4-35B-A3B-NVFP4","how":"BF16, 198 questions","brain":null,"brainHow":"not run yet","guessing":25}}}
