@@ -17,7 +17,7 @@ button{min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-ra
 button:hover{border-color:var(--ink)}button:active{transform:scale(.96)}button:disabled{opacity:.5;cursor:default;transform:none;border-color:var(--line)}
 button.main,button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
 input[type=text],textarea,select{resize:vertical;width:100%;min-width:0;min-height:48px;padding:8px 14px;border:1.5px solid #7d70a8;border-radius:12px;background:var(--field)}
-::placeholder{color:#6b5f95;opacity:1}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+::placeholder{color:var(--soft);opacity:1}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--deep)}input[type=checkbox]{width:20px;height:20px;accent-color:var(--deep);vertical-align:-4px}
 .num{font-variant-numeric:tabular-nums}.soft{color:var(--soft)}.row{display:flex;gap:8px;flex-wrap:wrap}form.row{flex-wrap:nowrap}.grow{flex:1 1 0;min-width:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -47,7 +47,7 @@ details{border-top:1.5px solid var(--line)}summary{cursor:pointer;min-height:48p
 table{border-collapse:collapse;font-size:15px;width:100%}td{padding:7px 10px 7px 0;vertical-align:top;border-top:1px solid var(--line);overflow-wrap:anywhere}
 footer{border-top:1.5px solid var(--line);padding:28px clamp(16px,4vw,56px) 44px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer p{margin-right:auto;max-width:44em}footer>a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:860px) and (max-aspect-ratio:4/3),(max-aspect-ratio:1/1){
- body{font-size:16px}h1{font-size:32px}h2{font-size:29px}header{height:52px;padding:0 16px}header b{font-size:17px}header .far{display:none}
+ body{font-size:16px}h1{font-size:32px}h2{font-size:29px}header{height:52px;padding:0 16px}header b{font-size:17px}header a[href="#real"]{display:none}
  #hero{top:52px}header .name{font-size:17px}#talk{top:calc(52px + 44dvh);justify-content:flex-end;transition:top .5s cubic-bezier(.2,.7,.2,1),opacity .28s ease-out}#talk:has(.me),#talk.teaching{top:calc(52px + 18dvh)}#react{flex-wrap:nowrap;gap:6px}#react button{font-size:14px;padding:6px 10px;white-space:nowrap}#talk{left:12px;right:12px;bottom:12px;width:auto;max-width:640px;margin:auto}button{padding:6px 12px}header :is(a:not(.name),button){font-size:15px}header{gap:10px}html:not(.chat) header a[href="#real"]{display:none}dialog{padding:20px}.two{grid-template-columns:minmax(0,1fr)}}
 /* two pages in one: the start (brain, then explanations) and the chat with all one can do */
 html:not(.chat) .lab,.chat .after,.chat footer{display:none}.chat #stage{height:100dvh}html:not(.chat) #sky{pointer-events:none}
