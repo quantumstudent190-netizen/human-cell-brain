@@ -1,0 +1,8 @@
+// node speed.mjs [QUESTIONS] : how fast does it answer? The time from the question to the whole answer, one question at a time, library on this disk (on the page the net comes on top).
+// Tokens per second alone would flatter it: it finds finished sentences and does not make them word by word. So three numbers: the wait, the words per second, and right answers per minute
+import fs from"fs";import os from"os";import{Library,M}from"./read.mjs";import{open}from"./build_mind.mjs";
+const n=+process.argv[2]||200,here=new URL(".",import.meta.url),l=new Library(open(process.env.MEM||"bench/live"));l.mean=new M.Meaning(new Uint8Array(fs.readFileSync(new URL("dist/words.bin",here))));
+const Q=JSON.parse(fs.readFileSync(new URL("bench/nq.test.json",here),"utf8")).slice(0,n),norm=t=>String(t).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/\b(a|an|the)\b/g," ").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+const T=[];let words=0,right=0,said=0;for(const x of Q){const t=performance.now(),r=await l.find(x.q);T.push(performance.now()-t);if(r){said++;words+=r.say.split(/\s+/).length;const s=" "+norm(r.say)+" ";right+=x.a.some(a=>norm(a)&&s.includes(" "+norm(a)+" "))}}
+const all=T.reduce((a,b)=>a+b),S=[...T].sort((a,b)=>a-b),at=q=>Math.round(S[Math.min(S.length-1,S.length*q|0)]);
+console.log(JSON.stringify({cpu:os.cpus()[0].model.trim(),graphicsCard:"not used",questions:Q.length,waitMsMiddle:at(.5),waitMsSlowest5Percent:at(.95),answered:said,wordsPerSecond:Math.round(words/all*1000),rightPerMinute:+(right/all*60000).toFixed(1),rightPercent:+(100*right/Q.length).toFixed(1)},null,1));process.exit(0);
