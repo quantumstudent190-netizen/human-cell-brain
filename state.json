@@ -1,0 +1,60 @@
+{
+ "book": 24,
+ "trips": 5,
+ "rounds": 0,
+ "least": 24,
+ "facts": 561222,
+ "exam": {
+  "asked": 400,
+  "right": 0.9975,
+  "invented": 0
+ },
+ "log": [
+  {
+   "at": "2026-12-30T21:43:47.935Z",
+   "read": "simplewiki_content-20261227-00000.json.bz2 enwiki_content-20261227-00000.json.bz2 enwiki_content-20261227-00001.json.bz2 enwiki_content-20261227-00002.json.bz2 enwiki_content-20261227-00003.json.bz2 enwiki_content-20261227-00004.json.bz2",
+   "pages": 1854864,
+   "facts": 557045,
+   "right": 0.985
+  },
+  {
+   "at": "2026-12-31T01:17:30.130Z",
+   "read": "enwiki_content-20261227-00005.json.bz2 enwiki_content-20261227-00006.json.bz2 enwiki_content-20261227-00007.json.bz2 enwiki_content-20261227-00008.json.bz2 enwiki_content-20261227-00009.json.bz2 enwiki_content-20261227-00010.json.bz2",
+   "pages": 1739803,
+   "facts": 551374,
+   "right": 0.955
+  },
+  {
+   "at": "2026-12-31T01:58:40.148Z",
+   "read": "enwiki_content-20261227-00011.json.bz2 enwiki_content-20261227-00012.json.bz2 enwiki_content-20261227-00013.json.bz2 enwiki_content-20261227-00014.json.bz2",
+   "pages": 1159889,
+   "facts": 584197,
+   "right": 0.935
+  },
+  {
+   "at": "2026-12-31T11:31:42.448Z",
+   "read": "enwiki_content-20261227-00015.json.bz2 enwiki_content-20261227-00016.json.bz2 enwiki_content-20261227-00017.json.bz2 enwiki_content-20261227-00018.json.bz2",
+   "pages": 1159920,
+   "facts": 607656,
+   "right": 0.995
+  },
+  {
+   "at": "2026-12-31T21:40:58.796Z",
+   "read": "enwiki_content-20261227-00019.json.bz2 enwiki_content-20261227-00020.json.bz2 enwiki_content-20261227-00021.json.bz2 enwiki_content-20261227-00022.json.bz2",
+   "pages": 1159891,
+   "facts": 561222,
+   "right": 0.9975
+  }
+ ],
+ "mind": {
+  "lessons": [],
+  "rates": [],
+  "wanted": []
+ },
+ "rated": {},
+ "web": 5,
+ "books": 68,
+ "webPages": 145914,
+ "webFiles": 2410,
+ "last": "2026-12-31T21:40:58.796Z"
+}
