@@ -11,3 +11,6 @@
 - SimpleQA 200-999 with Wikipedia: 21.9% (Qwen4-35B-A3B 12.9% without web, stricter counting).
 - Sharing: a lesson reaches others only after three different connections gave it alike; the filter still lets "john smith lives here" into the store. Census name lists lie in bench/names for the cure.
 - bench/webdev: 539 practice pages, collecting stopped with the session; not needed when the library goes.
+- Owner, 31 Dec: "time speed per word as well, while we're below 1 word per second ( faster ) then its ok" (read as: at most 1 second per word). hold_read.mjs prints seconds per word read and said.
+- Owner, 31 Dec: "check out the human brain itself ... 86B neurons ... while using only 20W, i mean, the answer sheet is there you just gotta read it". Next tries from the brain, each measured by hold_read.mjs on new questions, sources to be read first: 1 guess the next word and learn from the surprise; 2 replay in sleep, so that single memories become general knowledge; 3 attention: the words that matter push harder; 4 few cells fire at a time.
+- Keeper still has to hear these two messages.
