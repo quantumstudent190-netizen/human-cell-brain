@@ -1,4 +1,6 @@
 # A small brain to talk to
+
+> **Discontinued side project, stored on 31 December 2026.** The page stays online as it is. State and how to go on: `web/NEXT.md`.
 Live: https://human-cell-brain.ablit.workers.dev (the brain is one file and runs on the visitor's computer; it fetches facts from `/memory/`, and sends something only after the visitor switched sharing on).
 
 - Build: `python build.py` (needs zig). Publish: `npx wrangler deploy` (Worker `human-cell-brain`, folder `dist`; `dist/_headers` holds the safety rules).

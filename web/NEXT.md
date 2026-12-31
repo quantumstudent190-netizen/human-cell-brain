@@ -1,3 +1,11 @@
+# DISCONTINUED, stored on 31 Dec 2026
+Owner, 31 Dec: "ik what, forget it, prepare everything to store brain as a side project discontinued, including the site, don't take anythignf romthe air tho". So: nobody works on it, nothing is taken off the air.
+- Online and staying: https://human-cell-brain.ablit.workers.dev, built from commit 641f7129 (sha256 of the page starts 0292abed), old cells with the library.
+- In main but NOT online: Art's Tests section and slider look (the slider still counts cells, not seconds), two small page fixes. Do not deploy main without finishing or taking out the slider.
+- Best finds: cells with branches (paq_cells.mjs), 1 in 100 cells firing, a second look (brain1m.mjs). Numbers below. Behind Qwen4-35B-A3B on every test compared.
+- Stopped unread: job brain1m2 (1 million cells with the second look). To repeat: ACTIVE=.01 SECOND=5 node brain1m.mjs 50 11000 1000 20000 7
+- To take it up again: read this file, then child-plan.json. Folder bench/ is not in git: fetch again with bench_get.py; PAQ_L1 and the dictionary by the addresses in this file and in word_loop.mjs. bench/live is a copy of the library.
+
 # State (31 Dec, midday)
 - What this is, in the owner's words: "this is a research on the human brain evolution", "this is not an ai development job". Cells learn by their own rules.
 - Newest wish: no library, one brain of 1,000,000 simple cells for everybody, more cells per answer, the best for its size (goals 294, 295, 296). Personal facts only in a memory on the visitor's device.

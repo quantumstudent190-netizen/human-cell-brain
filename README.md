@@ -1,4 +1,6 @@
 # Human Cell Brain
+
+> **Discontinued side project, stored on 31 December 2026.** The page stays online as it is. State and how to go on: `web/NEXT.md`.
 A small brain to talk to, wired after the human one. It thinks with fast evolved cells, or with detailed models of real human brain cells: you pick. The brain runs in your browser, on your own computer. Its big memory is on the net, and a robot renews it every day.
 
 **Try it:** https://human-cell-brain.ablit.workers.dev
