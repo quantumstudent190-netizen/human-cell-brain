@@ -12,7 +12,8 @@
   - Exact match, no cells, questions 200-399 (only measured), 29,026 sentences: answer read 94, among the 30 recalled 46, chosen 25 = 12.5% (first match alone 21 = 10.5%). Questions 0-199: 99, 50, 31 = 15.5% (26 = 13%). Questions 200-399 are used once now.
   - 100,000 cells, 3 x 60 questions (200-379), about 860 sentences each: answer read 49, among the 30 recalled 20 (exact match: 20 too), chosen 5, first match alone 6 of 180. The cells recall as well as the exact match; the chooser gave them no gain here.
   - Losses: about half of the read answers never reach the 30, then about half of those are chosen wrongly. 1024 or 2048 senses: no help. Not run: cells with the 29,000 sentences.
-  - Next: recall by meaning as well as by word sound (words.bin), and the title pushing harder; then the chooser learned again on what the cells recall.
+  - Tried on questions 0-199 (exact match): meaning beside sound (MEAN=0.5): among recalled 50 -> 54, right 31 -> 33 of 200, within luck. Title pushing harder (TITLE 1.5, 2): 31, 30, no gain. Not measured on fresh questions, not run with the cells.
+  - Next: recall that is LEARNED (which question words lead to which sentence words, from many practice pairs), not set by hand. Setting by hand is used up.
 - Learning is 4.6 times faster (loosen in engine.js).
 - SimpleQA 200-999 with Wikipedia: 21.9% (Qwen4-35B-A3B 12.9% without web, stricter counting).
 - Sharing: a lesson reaches others only after three different connections gave it alike; the filter still lets "john smith lives here" into the store. Census name lists lie in bench/names for the cure.
